@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://d1wxgcfeoysr"]
+
+[ext_resource type="Texture2D" uid="uid://cchsbtt5kpism" path="res://Sprites/Tile_BW.png" id="1_iku4y"]
+[ext_resource type="Script" path="res://Entities/lap.gd" id="1_pdrjo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2gghp"]
+size = Vector3(20, 5, 1)
+
+[node name="Lap" type="Node3D"]
+script = ExtResource("1_pdrjo")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("BoxShape3D_2gghp")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(100, 0, 0, 0, -4.37114e-07, -1, 0, 10, -4.37114e-08, 0, 0, 0)
+texture = ExtResource("1_iku4y")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

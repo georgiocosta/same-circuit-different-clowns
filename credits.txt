@@ -7,4 +7,14 @@ Running list of assets - come back later and cull
 	Fonts
 		* Mitochondria by Dino Raz - https://www.dafont.com/mitochondria.font (NOT MONOSPACE)
 		* Lychee Soda by Jeti - https://www.dafont.com/lycheesoda.font (NOT MONOSPACE)
-		* 8-Bitanco by Damien Gosset - https://www.dafont.com/8-bitanco.font
+		* 8-Bitanco by Damien Gosset - https://www.dafont.com/8-bitanco.font (NOT MONOSPACE)
+		* Awfully Digital by Aryel Filipe - https://www.dafont.com/awfullydigital.font (NOT MONOSPACE)
+		* janyk by memesbruh03 - https://www.dafont.com/janyk.font (NOT MONOSPACE)
+		* Smacky Formula by Hazel Abbiati - https://www.dafont.com/smacky-formula.font?l[]=10&l[]=1 (NOT MONOSPACE)
+		* Cooper Bits by Elli Sho - https://www.dafont.com/cooperbits.font (NOT MONOSPACE)
+		* Grape Soda by jeti - https://www.dafont.com/grapesoda-2.font (NOT MONOSPACE)
+		* Slap and Crumbly by Hazel Abbiati - https://www.dafont.com/slap-and-crumbly.font (NOT MONOSPACE)
+	
+	Shaders
+		* 4-Level Posterization (Fragment) by jodie - https://godotshaders.com/shader/4-level-posterization-fragment/ based on:
+			* 4 Level Posterization by LiathTheCrow - https://godotshaders.com/shader/4-level-posterization/

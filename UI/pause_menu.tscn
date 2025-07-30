@@ -1,7 +1,18 @@
-[gd_scene load_steps=3 format=3 uid="uid://cxj8l858cwg4"]
+[gd_scene load_steps=5 format=3 uid="uid://cxj8l858cwg4"]
 
 [ext_resource type="Script" path="res://UI/pause_menu.gd" id="1_scneq"]
 [ext_resource type="Theme" uid="uid://bvsponfjm57s" path="res://UI/label_theme.tres" id="1_u7gmd"]
+[ext_resource type="Shader" path="res://Shaders/posterize.gdshader" id="2_0cixs"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_124av"]
+shader = ExtResource("2_0cixs")
+shader_parameter/level1 = Color(0.831373, 0.262745, 0.262745, 1)
+shader_parameter/level2 = Color(1, 0.705882, 0, 1)
+shader_parameter/level3 = Color(0.564706, 0.407843, 0.831373, 1)
+shader_parameter/level4 = Color(0.619608, 0.831373, 0.313726, 1)
+shader_parameter/threshold1 = 0.15
+shader_parameter/threshold2 = 0.3
+shader_parameter/threshold3 = 0.45
 
 [node name="PauseMenu" type="Control"]
 process_mode = 3
@@ -14,13 +25,14 @@ grow_vertical = 2
 script = ExtResource("1_scneq")
 
 [node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_124av")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.392157)
+color = Color(0.439216, 0.439216, 0.439216, 0.505882)
 
 [node name="CenterContainer" type="CenterContainer" parent="."]
 unique_name_in_owner = true

@@ -16,8 +16,8 @@ albedo_texture = ExtResource("2_odbik")
 [sub_resource type="SphereMesh" id="SphereMesh_wlaqo"]
 material = SubResource("StandardMaterial3D_4gbxd")
 
-[node name="Player" type="RigidBody3D" node_paths=PackedStringArray("camera")]
-gravity_scale = 2.0
+[node name="Player" type="RigidBody3D" node_paths=PackedStringArray("camera") groups=["player"]]
+mass = 5.0
 script = ExtResource("1_0eppl")
 camera = NodePath("Pivot/Camera")
 
@@ -28,10 +28,6 @@ shape = SubResource("SphereShape3D_48mol")
 visible = false
 mesh = SubResource("SphereMesh_wlaqo")
 
-[node name="Sprite3D" type="Sprite3D" parent="."]
-billboard = 2
-texture = ExtResource("3_t8g1i")
-
 [node name="Pivot" type="Node3D" parent="."]
 top_level = true
 script = ExtResource("4_6ecxx")
@@ -39,5 +35,15 @@ script = ExtResource("4_6ecxx")
 [node name="Camera" parent="Pivot" node_paths=PackedStringArray("player") instance=ExtResource("5_riwar")]
 offset = Vector3(0, 1, 5)
 player = NodePath("../..")
+
+[node name="Sprite3D" type="Sprite3D" parent="Pivot"]
+unique_name_in_owner = true
+texture = ExtResource("3_t8g1i")
+
+[node name="GroundRay" type="RayCast3D" parent="."]
+unique_name_in_owner = true
+target_position = Vector3(0, -2, 0)
+
+[node name="Node3D" type="Node3D" parent="."]
 
 [editable path="Pivot/Camera"]
