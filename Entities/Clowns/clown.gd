@@ -3,6 +3,7 @@ extends CharacterBody3D
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 @onready var sprite = $Sprite3D
+@onready var honk = %Honk
 
 var is_active = true
 
@@ -23,4 +24,6 @@ func _on_pickup_area_body_entered(body):
 		tween.parallel().tween_property(sprite, "scale", Vector3.ZERO, .1).set_trans(Tween.TRANS_CUBIC)
 		await tween.finished
 		get_tree().get_first_node_in_group("ui").increase_clownter()
+		honk.play()
+		await honk.finished
 		queue_free()
