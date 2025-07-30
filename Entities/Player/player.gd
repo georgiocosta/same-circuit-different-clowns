@@ -6,7 +6,7 @@ extends RigidBody3D
 
 var acceleration = 6.0
 var steering = 18.0
-var steer_speed = 0.001
+var steer_speed = 0.01
 var steer_turn_limit = 0.45
 
 @export var camera : Camera3D

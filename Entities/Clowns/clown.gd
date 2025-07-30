@@ -1,0 +1,26 @@
+extends CharacterBody3D
+
+var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
+
+@onready var sprite = $Sprite3D
+
+var is_active = true
+
+func _physics_process(delta):
+	if is_active:
+		# Add the gravity.
+		if not is_on_floor():
+			velocity.y -= gravity * delta
+
+		move_and_slide()
+
+func _on_pickup_area_body_entered(body):
+	if body.is_in_group("player"):
+		is_active = false
+		%CollisionShape3D.disabled = true
+		var tween = get_tree().create_tween()
+		tween.parallel().tween_property(sprite, "global_position", body.global_position, .1).set_trans(Tween.TRANS_ELASTIC)
+		tween.parallel().tween_property(sprite, "scale", Vector3.ZERO, .1).set_trans(Tween.TRANS_CUBIC)
+		await tween.finished
+		get_tree().get_first_node_in_group("ui").increase_clownter()
+		queue_free()

@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://cwxhhpego5h28"]
+
+[ext_resource type="Texture2D" uid="uid://byi3n31n3dkwq" path="res://Sprites/clown_base.png" id="1_r3fkm"]
+[ext_resource type="Script" path="res://Entities/Clowns/clown.gd" id="1_x1bro"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f51wp"]
+size = Vector3(0.5, 0.75, 0.5)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ddd3x"]
+radius = 1.0
+
+[node name="Clown" type="CharacterBody3D"]
+script = ExtResource("1_x1bro")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+billboard = 2
+texture = ExtResource("1_r3fkm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0540913, 0)
+shape = SubResource("BoxShape3D_f51wp")
+
+[node name="PickupArea" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickupArea"]
+shape = SubResource("SphereShape3D_ddd3x")
+
+[connection signal="body_entered" from="PickupArea" to="." method="_on_pickup_area_body_entered"]

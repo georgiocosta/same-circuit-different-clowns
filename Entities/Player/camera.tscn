@@ -4,5 +4,6 @@
 
 [node name="Camera" type="Camera3D"]
 transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0, 0)
+current = true
 script = ExtResource("1_sp5wg")
 offset = Vector3(0, 15, 5)
