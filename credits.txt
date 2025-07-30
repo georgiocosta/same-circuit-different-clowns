@@ -1,5 +1,10 @@
-Running list of assets
+Running list of assets - come back later and cull
 
 	Freesound
 		* Squeaky Toy #1 by Breviceps -- https://freesound.org/s/468443/ 
 		* Bike Horn double toot.wav by Stickinthemud -- https://freesound.org/s/27882/
+		
+	Fonts
+		* Mitochondria by Dino Raz - https://www.dafont.com/mitochondria.font (NOT MONOSPACE)
+		* Lychee Soda by Jeti - https://www.dafont.com/lycheesoda.font (NOT MONOSPACE)
+		* 8-Bitanco by Damien Gosset - https://www.dafont.com/8-bitanco.font
