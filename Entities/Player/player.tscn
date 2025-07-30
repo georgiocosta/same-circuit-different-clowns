@@ -1,0 +1,42 @@
+[gd_scene load_steps=9 format=3 uid="uid://dk8tc37nspm1g"]
+
+[ext_resource type="Script" path="res://Entities/Player/player.gd" id="1_0eppl"]
+[ext_resource type="Texture2D" uid="uid://drvg8dqmqcp1d" path="res://icon.svg" id="2_odbik"]
+[ext_resource type="Texture2D" uid="uid://bfe5ihqnqexap" path="res://Sprites/car.png" id="2_tnqyd"]
+[ext_resource type="Script" path="res://Entities/Player/pivot.gd" id="4_6ecxx"]
+[ext_resource type="PackedScene" uid="uid://bpmitu4i2thnm" path="res://Entities/Player/camera.tscn" id="5_riwar"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_48mol"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4gbxd"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.392157)
+albedo_texture = ExtResource("2_odbik")
+
+[sub_resource type="SphereMesh" id="SphereMesh_wlaqo"]
+material = SubResource("StandardMaterial3D_4gbxd")
+
+[node name="Player" type="RigidBody3D" node_paths=PackedStringArray("camera")]
+script = ExtResource("1_0eppl")
+camera = NodePath("Pivot/Camera")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_48mol")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_wlaqo")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+billboard = 2
+texture = ExtResource("2_tnqyd")
+
+[node name="Pivot" type="Node3D" parent="."]
+top_level = true
+script = ExtResource("4_6ecxx")
+
+[node name="Camera" parent="Pivot" node_paths=PackedStringArray("player") instance=ExtResource("5_riwar")]
+offset = Vector3(0, 1, 5)
+player = NodePath("../..")
+
+[editable path="Pivot/Camera"]
