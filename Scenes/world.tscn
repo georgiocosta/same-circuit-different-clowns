@@ -146,6 +146,42 @@ stream = ExtResource("6_i7q5r")
 [node name="Clown8" parent="." instance=ExtResource("5_vyoll")]
 transform = Transform3D(0.862169, 0, 0.506621, 0, 1, 0, -0.506621, 0, 0.862169, -17.1799, 2.13398, -13.9735)
 
+[node name="Clown9" parent="." instance=ExtResource("5_vyoll")]
+transform = Transform3D(0.862169, 0, 0.506621, 0, 1, 0, -0.506621, 0, 0.862169, -12.2141, 2.13398, -13.9735)
+
+[node name="Clown10" parent="." instance=ExtResource("5_vyoll")]
+transform = Transform3D(0.862169, 0, 0.506621, 0, 1, 0, -0.506621, 0, 0.862169, -2.18949, 2.13398, -13.9735)
+
+[node name="Clown11" parent="." instance=ExtResource("5_vyoll")]
+transform = Transform3D(0.862169, 0, 0.506621, 0, 1, 0, -0.506621, 0, 0.862169, -2.18949, 2.13398, -5.07065)
+
+[node name="Clown12" parent="." instance=ExtResource("5_vyoll")]
+transform = Transform3D(0.862169, 0, 0.506621, 0, 1, 0, -0.506621, 0, 0.862169, -11.6427, 2.13398, -5.07065)
+
+[node name="Clown13" parent="." instance=ExtResource("5_vyoll")]
+transform = Transform3D(0.862169, 0, 0.506621, 0, 1, 0, -0.506621, 0, 0.862169, -11.6427, 2.13398, -9.80489)
+
+[node name="Clown14" parent="." instance=ExtResource("5_vyoll")]
+transform = Transform3D(0.862169, 0, 0.506621, 0, 1, 0, -0.506621, 0, 0.862169, -11.6427, 2.13398, -28.5856)
+
+[node name="Clown15" parent="." instance=ExtResource("5_vyoll")]
+transform = Transform3D(0.862169, 0, 0.506621, 0, 1, 0, -0.506621, 0, 0.862169, -5.65078, 2.13398, -28.5856)
+
+[node name="Clown16" parent="." instance=ExtResource("5_vyoll")]
+transform = Transform3D(0.862169, 0, 0.506621, 0, 1, 0, -0.506621, 0, 0.862169, -5.65078, 2.13398, -11.5907)
+
+[node name="Clown17" parent="." instance=ExtResource("5_vyoll")]
+transform = Transform3D(0.862169, 0, 0.506621, 0, 1, 0, -0.506621, 0, 0.862169, -5.65078, 2.13398, -6.71144)
+
+[node name="Clown18" parent="." instance=ExtResource("5_vyoll")]
+transform = Transform3D(0.862169, 0, 0.506621, 0, 1, 0, -0.506621, 0, 0.862169, -5.65078, 2.13398, -1.44856)
+
+[node name="Clown19" parent="." instance=ExtResource("5_vyoll")]
+transform = Transform3D(0.862169, 0, 0.506621, 0, 1, 0, -0.506621, 0, 0.862169, -10.3751, 2.13398, -1.44856)
+
+[node name="Clown20" parent="." instance=ExtResource("5_vyoll")]
+transform = Transform3D(0.862169, 0, 0.506621, 0, 1, 0, -0.506621, 0, 0.862169, -10.3751, 2.13398, -6.5268)
+
 [editable path="Sketchfab_Scene"]
 [editable path="Clown"]
 [editable path="Clown4"]

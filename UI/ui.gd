@@ -4,7 +4,7 @@ extends CanvasLayer
 const HUD_CLOWN = preload("res://Entities/hud_clown.tscn")
 const CLOWN = preload("res://Entities/Clowns/clown.tscn")
 
-@onready var hud_clowns = $HUDClowns
+@onready var hud_clowns = %HUDClowns
 @onready var new_clown_panel = %NewClownPanel
 
 @export var player : RigidBody3D
@@ -54,6 +54,12 @@ func _process(delta):
 func add_clown(clown_data):
 	clownt += 1
 	
+	if clownt > max_clowns:
+		var surplus_clown = hud_clowns.get_children().pick_random()
+		remove_clown(surplus_clown)
+		Global.discard_clown(surplus_clown.clown_data)
+		surplus_clown.call_deferred("queue_free")
+	
 	var hud_clown = HUD_CLOWN.instantiate()
 	hud_clowns.add_child(hud_clown)
 	hud_clown.clown_data = clown_data.copy()
@@ -62,6 +68,7 @@ func add_clown(clown_data):
 	hud_clown.quiet_honk.stream = clown_data.honk
 	hud_clown.global_position = %HUDCar.global_position + %HUDCar.size / 2
 	hud_clown.ui = self
+	
 	#show_new_clown_panel(clown_data)
 
 func remove_clown(clown):

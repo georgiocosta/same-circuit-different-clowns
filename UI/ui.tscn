@@ -346,3 +346,4 @@ rotation = 0.314159
 shape = SubResource("RectangleShape2D_s7mrg")
 
 [node name="HUDClowns" type="Node2D" parent="."]
+unique_name_in_owner = true
