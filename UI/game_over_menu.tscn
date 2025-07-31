@@ -33,9 +33,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0.439216, 0.439216, 0.439216, 0.505882)
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="CenterContainer" type="Control" parent="."]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -43,16 +44,25 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
 layout_mode = 2
+offset_left = 341.0
+offset_top = 236.0
+offset_right = 810.0
+offset_bottom = 412.0
 
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer"]
+[node name="Label" type="RichTextLabel" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
+size_flags_vertical = 6
 theme = ExtResource("2_a2y55")
 theme_override_constants/outline_size = 15
-theme_override_font_sizes/font_size = 100
-text = "GAME OVER"
+theme_override_font_sizes/normal_font_size = 80
+bbcode_enabled = true
+text = " [wave amp=5.0 freq=5.0 connected=1][center]game over[/center][/wave]"
+fit_content = true
 
 [node name="RestartButton" parent="CenterContainer/VBoxContainer" instance=ExtResource("4_2jh80")]
 layout_mode = 2

@@ -2,11 +2,15 @@ extends Node
 
 var dragging = false
 
+var player
+
+const CLOWN = preload("res://Entities/Clowns/clown.tscn")
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	pass # Replace with function body.
+	player = get_tree().get_first_node_in_group("player")
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
-	pass
+func discard_clown():
+	var clown = CLOWN.instantiate()
+	player.get_parent().add_child(clown)
+	clown.global_position = player.global_position + Vector3(3, 0, 3)

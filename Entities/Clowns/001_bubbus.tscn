@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://coj5g0q3i1e0r"]
+
+[ext_resource type="PackedScene" uid="uid://cwxhhpego5h28" path="res://Entities/Clowns/clown.tscn" id="1_iybt8"]
+
+[node name="Clown" instance=ExtResource("1_iybt8")]
+clown_name = "Bubbus"
+perk_description = "his name is bubbus"

@@ -7,6 +7,8 @@ const CLOWN = preload("res://Entities/Clowns/clown.tscn")
 @onready var hud_clowns = $HUDClowns
 @onready var new_clown_panel = %NewClownPanel
 
+@export var player : RigidBody3D
+
 #time variables
 var time = 1000
 var time_offset
@@ -23,6 +25,7 @@ func _ready():
 	last_tick = Time.get_ticks_msec()
 	clown_panel_position = new_clown_panel.position
 	%HUDClown.ui = self
+	player.on_jump.connect(jump_hud_car)
 
 
 func _process(delta):
@@ -42,6 +45,9 @@ func _process(delta):
 		%TimerLabel.text = str_elapsed
 		
 		var last_tick = Time.get_ticks_msec()
+		
+		%HUDCar.scale.x = player.sprite.scale.x
+		%HUDCar.scale.y = player.sprite.scale.y
 	else:
 		display_game_over()
 
@@ -53,6 +59,7 @@ func add_clown(clown):
 		hud_clowns.add_child(hud_clown)
 		hud_clown.sprite.frame = clown.sprite_atlas
 		hud_clown.honk.stream = clown.honk.stream
+		hud_clown.quiet_honk.stream = clown.honk.stream
 		hud_clown.global_position = %HUDCar.global_position + %HUDCar.size / 2
 		hud_clown.ui = self
 		show_new_clown_panel(clown)
@@ -97,3 +104,6 @@ func _set_clownt(value):
 	var shake_rate = (float(clownt) / float(max_clowns)) * 20
 	var shake_level = (float(clownt) / float(max_clowns)) * 15
 	%ClownterLabel.text = "  [shake rate=" + str(shake_rate) + " level=" + str(shake_level) + "]" + str(clownt) + "/" + str(max_clowns) + "[/shake]"
+
+func jump_hud_car():
+	%HUDCarAnimationPlayer.play("jump")

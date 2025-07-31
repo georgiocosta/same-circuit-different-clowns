@@ -6,7 +6,7 @@ extends Camera3D
 @onready var camera_3d = $Camera3D
 
 var follow_speed = 50
-var turn_follow_speed = 10
+var turn_follow_speed = 5
 
 # Called when the node enters the scene tree for the first time.
 func _ready():

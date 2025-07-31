@@ -2,8 +2,10 @@ extends RigidBody2D
 
 @onready var sprite = %Sprite2D
 @onready var honk = %Honk
+@onready var quiet_honk = %QuietHonk
 
 var dragging : set = _set_dragging
+var focus = false
 
 var ui
 
@@ -28,12 +30,21 @@ func _on_tree_entered():
 func _on_area_2d_input_event(viewport, event, shape_idx):
 	#mouse drag
 	if event is InputEventMouseMotion and event.button_mask == 1 and !Global.dragging:
-		%Honk.play()
+		honk.play()
 		dragging = true
 		global_position = event.global_position
 	elif event is InputEventMouseButton and event.button_mask == 0 and dragging:
 		dragging = false
 		check_in_car()
+	elif event is InputEventMouseMotion and !focus:
+		focus = true
+		%QuietHonk.play()
+		var tween = get_tree().create_tween()
+		tween.tween_property(sprite, "scale", Vector2.ONE * 0.95, .05).set_trans(Tween.TRANS_ELASTIC)
+		tween.tween_property(sprite, "scale", Vector2.ONE * 1.05, .1).set_trans(Tween.TRANS_ELASTIC)
+		#tween.tween_interval(.1)
+		tween.tween_property(sprite, "scale", Vector2.ONE * 1, .05).set_trans(Tween.TRANS_ELASTIC)
+		await tween.finished
 
 func _set_dragging(is_dragging):
 	print("dragging: " + str(is_dragging))
@@ -49,4 +60,8 @@ func check_in_car():
 			print("hud car found")
 			return
 	ui.remove_clown(self)
+	Global.discard_clown()
 	queue_free()
+
+func _on_area_2d_mouse_exited():
+	focus = false

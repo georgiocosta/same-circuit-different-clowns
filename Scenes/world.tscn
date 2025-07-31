@@ -95,7 +95,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.493423, 1.57202, 1.39504)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 
-[node name="UI" parent="." instance=ExtResource("3_pcm04")]
+[node name="UI" parent="." node_paths=PackedStringArray("player") instance=ExtResource("3_pcm04")]
+player = NodePath("../Player")
 
 [node name="Lap" parent="." instance=ExtResource("4_1agw0")]
 transform = Transform3D(0.862169, 0, 0.506621, 0, 1, 0, -0.506621, 0, 0.862169, 3.69011, 1.09769, 4.34184)
