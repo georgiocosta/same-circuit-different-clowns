@@ -9,21 +9,30 @@ var steering = 18.0
 var steer_speed = 0.01
 var steer_turn_limit = 0.45
 
+#input variables
+var steer_direction = 0.0
+var drive_direction = 0.0
+
 @export var camera : Camera3D
 
 func _ready():
 	pass
 
 func _process(delta):
-	var steer_direction = Input.get_axis("right", "left")
-	var drive_direction = Input.get_axis("accelerate", "reverse")
+	steer_direction = Input.get_axis("right", "left")
+	drive_direction = Input.get_axis("accelerate", "reverse")
 	
+	#steer the opposite way in reverse
+	if drive_direction > 0:
+		steer_direction *= -1
+	
+func _physics_process(delta):
 	accelerate(drive_direction)
 	steer(steer_direction)
 	update_sprite()
 
 func accelerate(drive_direction):
-		apply_force(pivot.global_basis.z * drive_direction * acceleration)
+	apply_force(pivot.global_basis.z * drive_direction * acceleration)
 
 func steer(steer_direction):
 	pivot.rotation.y += steer_direction * steer_speed * (linear_velocity.length() / acceleration)
