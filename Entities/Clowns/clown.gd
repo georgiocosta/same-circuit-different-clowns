@@ -7,6 +7,11 @@ var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 var is_active = true
 
+var sprite_atlas
+
+func _ready():
+	sprite_atlas = sprite.frame
+
 func _physics_process(delta):
 	if is_active:
 		# Add the gravity.
@@ -24,7 +29,7 @@ func _on_pickup_area_body_entered(body):
 		tween.parallel().tween_property(sprite, "scale", Vector3.ZERO, .1).set_trans(Tween.TRANS_CUBIC)
 		await tween.finished
 		var ui = get_tree().get_first_node_in_group("ui")
-		ui.increase_clownter()
+		ui.add_clown(self)
 		ui.time += 10
 		honk.play()
 		await honk.finished

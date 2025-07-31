@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://Entities/Clowns/clown.gd" id="1_x1bro"]
 [ext_resource type="Texture2D" uid="uid://cqcllpfm60uf7" path="res://Sprites/clown_sheet.png" id="2_vjh68"]
-[ext_resource type="AudioStream" uid="uid://bkmhqlqu8nfck" path="res://Audio/SFX/27882__stickinthemud__bike-horn-double-toot.wav" id="3_muqxx"]
+[ext_resource type="AudioStream" uid="uid://5f2imjmnpdgq" path="res://Audio/SFX/Honks/27882__stickinthemud__bike-horn-double-toot-01.mp3" id="3_tfupm"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f51wp"]
 size = Vector3(0.5, 0.75, 0.5)
@@ -31,6 +31,6 @@ shape = SubResource("SphereShape3D_ddd3x")
 
 [node name="Honk" type="AudioStreamPlayer3D" parent="."]
 unique_name_in_owner = true
-stream = ExtResource("3_muqxx")
+stream = ExtResource("3_tfupm")
 
 [connection signal="body_entered" from="PickupArea" to="." method="_on_pickup_area_body_entered"]

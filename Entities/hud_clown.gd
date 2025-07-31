@@ -1,5 +1,7 @@
 extends RigidBody2D
 
+@onready var sprite = %Sprite2D
+
 var dragging = false
 
 # Called when the node enters the scene tree for the first time.

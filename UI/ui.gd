@@ -37,12 +37,13 @@ func _process(delta):
 	else:
 		display_game_over()
 
-func increase_clownter():
+func add_clown(clown):
 	clownt += 1
 	%ClownterLabel.text = str(clownt)
 	
 	var hud_clown = HUD_CLOWN.instantiate()
 	hud_clowns.add_child(hud_clown)
+	hud_clown.sprite.frame = clown.sprite_atlas
 	hud_clown.global_position = %HUDCar.global_position + %HUDCar.size / 2
 
 func display_game_over():

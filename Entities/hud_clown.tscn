@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://Entities/hud_clown.gd" id="1_are3e"]
 [ext_resource type="Texture2D" uid="uid://cqcllpfm60uf7" path="res://Sprites/clown_sheet.png" id="1_idtkp"]
-[ext_resource type="AudioStream" uid="uid://bkmhqlqu8nfck" path="res://Audio/SFX/27882__stickinthemud__bike-horn-double-toot.wav" id="3_c53gp"]
+[ext_resource type="AudioStream" uid="uid://5f2imjmnpdgq" path="res://Audio/SFX/Honks/27882__stickinthemud__bike-horn-double-toot-01.mp3" id="3_uilu2"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f2w5n"]
 radius = 11.0
@@ -27,7 +27,7 @@ shape = SubResource("CapsuleShape2D_f2w5n")
 
 [node name="Honk" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true
-stream = ExtResource("3_c53gp")
+stream = ExtResource("3_uilu2")
 
 [node name="Area2D" type="Area2D" parent="."]
 
