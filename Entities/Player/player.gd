@@ -3,6 +3,7 @@ extends RigidBody3D
 #onready vars
 @onready var pivot = $Pivot
 @onready var sprite = %Sprite3D
+@onready var animation_player = %AnimationPlayer
 
 #car properties
 var acceleration = 35.0
@@ -48,6 +49,15 @@ func brake(delta):
 
 func steer(steer_direction):
 	pivot.rotation.y += steer_direction * steer_speed * (linear_velocity.length() / acceleration)
+	print(steer_direction)
+	if steer_direction:
+		animation_player.play("turn")
+		if steer_direction < 0:
+			sprite.flip_h = true
+		else:
+			sprite.flip_h = false
+	else:
+		animation_player.play("idle")
 
 func jump():
 	if Input.is_action_just_pressed("jump") and %GroundRay.is_colliding():
