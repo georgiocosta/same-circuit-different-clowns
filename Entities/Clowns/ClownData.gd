@@ -11,3 +11,6 @@ func _init(_clown_name, _perk_description, _sprite_atlas, _honk):
 	perk_description = _perk_description
 	sprite_atlas = _sprite_atlas
 	honk = _honk
+
+func copy():
+	return ClownData.new(clown_name, perk_description, sprite_atlas, honk)

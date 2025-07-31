@@ -12,6 +12,15 @@ func _ready():
 
 func discard_clown(clown_data):
 	var clown = CLOWN.instantiate()
-	clown.clown_data = clown_data
 	player.get_parent().add_child(clown)
+	clown.clown_data = clown_data.copy()
 	clown.global_position = player.global_position + Vector3(3, 0, 3)
+	
+	clown.sprite.scale = Vector3.ZERO
+	clown.sprite.global_position = player.global_position
+	
+	var tween = get_tree().create_tween()
+	tween.parallel().tween_property(clown.sprite, "global_position", clown.global_position, .5).set_trans(Tween.TRANS_ELASTIC)
+	tween.parallel().tween_property(clown.sprite, "scale", Vector3.ONE, .5).set_trans(Tween.TRANS_CUBIC)
+	await tween.finished
+	#clown.setup()

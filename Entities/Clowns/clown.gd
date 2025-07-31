@@ -13,17 +13,21 @@ var is_active = true
 
 var sprite_atlas
 
-var clown_data
+var clown_data : set = setup
 
 func _ready():
+	clown_data = ClownDB.clowns[0]
 	#sprite_atlas = sprite.frame
-	if !clown_data:
-		clown_data = ClownDB.clowns.pick_random()
-	clown_name = clown_data.clown_name
-	perk_description = clown_data.perk_description
-	sprite_atlas = clown_data.sprite_atlas
-	sprite.frame = sprite_atlas
-	honk.stream = clown_data.honk
+
+func setup(_clown_data):
+	clown_data = _clown_data
+	if is_instance_valid(self):
+		print(clown_data)
+		clown_name = clown_data.clown_name
+		perk_description = clown_data.perk_description
+		sprite_atlas = clown_data.sprite_atlas
+		sprite.frame = sprite_atlas
+		honk.stream = clown_data.honk
 
 func _physics_process(delta):
 	if is_active:
@@ -42,8 +46,10 @@ func _on_pickup_area_body_entered(body):
 		tween.parallel().tween_property(sprite, "scale", Vector3.ZERO, .1).set_trans(Tween.TRANS_CUBIC)
 		await tween.finished
 		var ui = get_tree().get_first_node_in_group("ui")
-		ui.add_clown(self)
+		ui.add_clown(clown_data)
 		ui.time += 10
 		honk.play()
 		await honk.finished
-		queue_free()
+		call_deferred("queue_free")
+
+

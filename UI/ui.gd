@@ -20,13 +20,13 @@ var max_clowns = 10
 var clown_panel_position
 
 func _ready():
-	add_clown(null)
+	%HUDCarAnimationPlayer.play("RESET")
 	time_offset = Time.get_ticks_msec()
 	last_tick = Time.get_ticks_msec()
 	clown_panel_position = new_clown_panel.position
-	%HUDClown.ui = self
 	player.on_jump.connect(jump_hud_car)
-
+	await get_tree().create_timer(.1).timeout
+	add_clown(ClownDB.clowns[1])
 
 func _process(delta):
 	if time >= 0:
@@ -51,30 +51,29 @@ func _process(delta):
 	else:
 		display_game_over()
 
-func add_clown(clown):
+func add_clown(clown_data):
 	clownt += 1
 	
-	if clown:
-		var hud_clown = HUD_CLOWN.instantiate()
-		hud_clowns.add_child(hud_clown)
-		hud_clown.clown_data = clown.clown_data
-		hud_clown.setup()
-		hud_clown.honk.stream = clown.honk.stream
-		hud_clown.quiet_honk.stream = clown.honk.stream
-		hud_clown.global_position = %HUDCar.global_position + %HUDCar.size / 2
-		hud_clown.ui = self
-		show_new_clown_panel(clown)
+	var hud_clown = HUD_CLOWN.instantiate()
+	hud_clowns.add_child(hud_clown)
+	hud_clown.clown_data = clown_data.copy()
+	hud_clown.setup()
+	hud_clown.honk.stream = clown_data.honk
+	hud_clown.quiet_honk.stream = clown_data.honk
+	hud_clown.global_position = %HUDCar.global_position + %HUDCar.size / 2
+	hud_clown.ui = self
+	#show_new_clown_panel(clown_data)
 
 func remove_clown(clown):
 	clownt -= 1
 
-func show_new_clown_panel(clown):
+func show_new_clown_panel(clown_data):
 	if new_clown_panel.visible == false:
 		new_clown_panel.visible = true
 		new_clown_panel.position = clown_panel_position + Vector2(1000, 0)
-		%NewClownLabel.text = " [pulse freq=5.0 color=#ffffffCC ease=-2.0]got " + clown.clown_name + "!![/pulse]"
-		%NewClownSprite.frame = clown.sprite_atlas
-		%NewClownDesc.text = " " + clown.perk_description
+		%NewClownLabel.text = " [pulse freq=5.0 color=#ffffffCC ease=-2.0]got " + clown_data.clown_name + "!![/pulse]"
+		%NewClownSprite.frame = clown_data.sprite_atlas
+		%NewClownDesc.text = " " + clown_data.perk_description
 		%NewClownDesc.visible_ratio = 0
 		
 		#tween in

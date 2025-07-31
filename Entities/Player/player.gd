@@ -52,9 +52,9 @@ func brake(delta):
 		linear_velocity *= brake_force
 
 func steer(steer_direction):
-	print(linear_velocity.length() / acceleration)
+	#print(linear_velocity.length() / acceleration)
 	pivot.rotation.y += steer_direction * steer_speed * (linear_velocity.length() / acceleration)
-	print(steer_direction)
+	#print(steer_direction)
 	if steer_direction:
 		await get_tree().create_timer(0.2).timeout
 		animation_player.play("turn")
