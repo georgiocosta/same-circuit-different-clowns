@@ -5,6 +5,8 @@ extends RigidBody2D
 
 var dragging : set = _set_dragging
 
+var ui
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	dragging = false
@@ -31,6 +33,7 @@ func _on_area_2d_input_event(viewport, event, shape_idx):
 		global_position = event.global_position
 	elif event is InputEventMouseButton and event.button_mask == 0 and dragging:
 		dragging = false
+		check_in_car()
 
 func _set_dragging(is_dragging):
 	print("dragging: " + str(is_dragging))
@@ -38,4 +41,12 @@ func _set_dragging(is_dragging):
 	Global.dragging = dragging
 	freeze = dragging
 	%CollisionShape2D.disabled = dragging
-	
+
+func check_in_car():
+	for area in %Area2D.get_overlapping_areas():
+		print(area.name)
+		if area.is_in_group("hud_car"):
+			print("hud car found")
+			return
+	ui.remove_clown(self)
+	queue_free()

@@ -90,7 +90,7 @@ theme = ExtResource("1_gkhql")
 theme_override_constants/outline_size = 16
 theme_override_font_sizes/normal_font_size = 40
 bbcode_enabled = true
-text = " [shake rate=10 level=10]1/10[/shake]"
+text = " [shake rate=0 level=0]1/10[/shake]"
 fit_content = true
 
 [node name="NewClownPanel" type="Control" parent="."]
@@ -158,7 +158,7 @@ texture = ExtResource("7_yyq32")
 hframes = 10
 vframes = 10
 
-[node name="HUDCar" type="TextureRect" parent="."]
+[node name="HUDCar" type="TextureRect" parent="." groups=["hud_car"]]
 unique_name_in_owner = true
 anchors_preset = 3
 anchor_left = 1.0
@@ -172,6 +172,12 @@ offset_bottom = -25.0
 grow_horizontal = 0
 grow_vertical = 0
 texture = ExtResource("6_v1agk")
+
+[node name="Area2D" type="Area2D" parent="HUDCar" groups=["hud_car"]]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="HUDCar/Area2D"]
+position = Vector2(33, 34)
+polygon = PackedVector2Array(7, -16, 44, -31, 84, -33, 110, -24, 120, -18, 127, -8, 156, -3, 192, 16, 202, 42, 184, 48, 150, 49, 93, 52, 33, 51, -1, 50, -26, 45, -21, 21)
 
 [node name="CarBorders" type="Node2D" parent="."]
 
@@ -226,13 +232,5 @@ shape = SubResource("RectangleShape2D_s7mrg")
 [node name="HUDClowns" type="Node2D" parent="."]
 
 [node name="HUDClown" parent="HUDClowns" instance=ExtResource("7_612yv")]
+unique_name_in_owner = true
 position = Vector2(960, 572)
-
-[node name="HUDClown2" parent="HUDClowns" instance=ExtResource("7_612yv")]
-position = Vector2(1015, 565)
-
-[node name="HUDClown3" parent="HUDClowns" instance=ExtResource("7_612yv")]
-position = Vector2(1015, 565)
-
-[node name="HUDClown4" parent="HUDClowns" instance=ExtResource("7_612yv")]
-position = Vector2(1015, 564)
