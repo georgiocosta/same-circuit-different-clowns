@@ -28,6 +28,7 @@ shape = SubResource("CapsuleShape2D_f2w5n")
 [node name="Honk" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true
 stream = ExtResource("3_uilu2")
+bus = &"SFX"
 
 [node name="Area2D" type="Area2D" parent="."]
 

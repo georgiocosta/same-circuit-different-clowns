@@ -1,12 +1,14 @@
-[gd_scene load_steps=14 format=3 uid="uid://do875tvsu36it"]
+[gd_scene load_steps=16 format=3 uid="uid://do875tvsu36it"]
 
 [ext_resource type="Script" path="res://UI/ui.gd" id="1_ec2qy"]
 [ext_resource type="Theme" uid="uid://bvsponfjm57s" path="res://UI/label_theme.tres" id="1_gkhql"]
 [ext_resource type="PackedScene" uid="uid://cus7ut4pp2310" path="res://UI/game_over_menu.tscn" id="3_5wfdr"]
 [ext_resource type="PackedScene" uid="uid://cxj8l858cwg4" path="res://UI/pause_menu.tscn" id="3_v5n2t"]
 [ext_resource type="Texture2D" uid="uid://b4qmumxtc8dng" path="res://Sprites/clown_icon.png" id="4_lh8nl"]
+[ext_resource type="Texture2D" uid="uid://b7aad4fseqd01" path="res://Sprites/textbox2.png" id="6_pdb4a"]
 [ext_resource type="Texture2D" uid="uid://b7c8lqvk7i1gp" path="res://Sprites/car_hud.png" id="6_v1agk"]
 [ext_resource type="PackedScene" uid="uid://0oysts0ny0tl" path="res://Entities/hud_clown.tscn" id="7_612yv"]
+[ext_resource type="Texture2D" uid="uid://cqcllpfm60uf7" path="res://Sprites/clown_sheet.png" id="7_yyq32"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_itjtt"]
 size = Vector2(238, 20)
@@ -88,6 +90,71 @@ theme = ExtResource("1_gkhql")
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="NewClownPanel" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -252.0
+offset_top = 20.0
+offset_right = -52.0
+offset_bottom = 100.0
+grow_horizontal = 0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="NewClownPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_pdb4a")
+region_rect = Rect2(0, 0, 48, 48)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="NewClownLabel" type="RichTextLabel" parent="NewClownPanel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = -35.0
+offset_right = 75.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_gkhql")
+bbcode_enabled = true
+text = " [pulse freq=5.0 color=#ffffffCC ease=-2.0]got clown![/pulse]"
+
+[node name="NewClownDesc" type="RichTextLabel" parent="NewClownPanel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 70.0
+offset_top = 25.0
+offset_right = 195.0
+offset_bottom = 75.0
+theme = ExtResource("1_gkhql")
+bbcode_enabled = true
+text = "ththththtththththt ththththth ththt thththththt ththth"
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="NewClownSprite" type="Sprite2D" parent="NewClownPanel"]
+unique_name_in_owner = true
+position = Vector2(38, 40)
+texture = ExtResource("7_yyq32")
+hframes = 10
+vframes = 10
 
 [node name="HUDCar" type="TextureRect" parent="."]
 unique_name_in_owner = true

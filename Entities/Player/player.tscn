@@ -33,6 +33,7 @@ top_level = true
 script = ExtResource("4_6ecxx")
 
 [node name="Camera" parent="Pivot" node_paths=PackedStringArray("player") instance=ExtResource("5_riwar")]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0, 0)
 top_level = true
 offset = Vector3(0, 0.5, 2.5)
 player = NodePath("../..")
@@ -41,9 +42,9 @@ player = NodePath("../..")
 unique_name_in_owner = true
 texture = ExtResource("3_t8g1i")
 
-[node name="GroundRay" type="RayCast3D" parent="."]
+[node name="GroundRay" type="RayCast3D" parent="Pivot/Sprite3D"]
 unique_name_in_owner = true
-target_position = Vector3(0, -2, 0)
+target_position = Vector3(0, -0.5, 0)
 
 [node name="Node3D" type="Node3D" parent="."]
 

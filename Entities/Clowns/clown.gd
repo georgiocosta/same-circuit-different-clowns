@@ -5,6 +5,10 @@ var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 @onready var sprite = $Sprite3D
 @onready var honk = %Honk
 
+#clown properties
+@export var clown_name : String
+@export var perk_description : String
+
 var is_active = true
 
 var sprite_atlas

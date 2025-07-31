@@ -16,9 +16,9 @@ func _ready():
 	print(target.name)
 	#call_deferred("setup")
 	connect_signals()
+	setup()
 
 func connect_signals():
-	target.resized.connect(setup)
 	target.mouse_entered.connect(on_hover)
 	target.mouse_exited.connect(on_hover_end)
 

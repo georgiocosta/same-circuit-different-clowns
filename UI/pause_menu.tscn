@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://cxj8l858cwg4"]
+[gd_scene load_steps=7 format=3 uid="uid://cxj8l858cwg4"]
 
 [ext_resource type="Script" path="res://UI/pause_menu.gd" id="1_scneq"]
 [ext_resource type="Theme" uid="uid://bvsponfjm57s" path="res://UI/label_theme.tres" id="1_u7gmd"]
 [ext_resource type="Shader" path="res://Shaders/posterize.gdshader" id="2_0cixs"]
 [ext_resource type="AudioStream" uid="uid://xb63rt0gdstm" path="res://Audio/SFX/pause.wav" id="4_hnv5b"]
+[ext_resource type="PackedScene" uid="uid://b7j170o36cg7u" path="res://UI/default_button.tscn" id="4_wexo1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_124av"]
 shader = ExtResource("2_0cixs")
@@ -35,7 +36,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.439216, 0.439216, 0.439216, 0.505882)
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="Container" type="Control" parent="."]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -44,13 +45,39 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="CenterContainer"]
-layout_mode = 2
+[node name="Label" type="RichTextLabel" parent="Container"]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 458.0
+offset_bottom = 136.0
+size_flags_horizontal = 0
 theme = ExtResource("1_u7gmd")
-theme_override_constants/outline_size = 15
-theme_override_font_sizes/font_size = 100
-text = "PAUSED"
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/normal_font_size = 50
+bbcode_enabled = true
+text = " [wave amp=5.0 freq=5.0 connected=1]paused[/wave]"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Button" parent="Container" instance=ExtResource("4_wexo1")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -96.0
+offset_top = -122.0
+offset_right = 96.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "resume"
 
 [node name="PauseSound" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true
 stream = ExtResource("4_hnv5b")
+bus = &"SFX"
+
+[connection signal="button_up" from="Container/Button" to="." method="_on_button_button_up"]

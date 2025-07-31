@@ -4,6 +4,7 @@ extends CanvasLayer
 const HUD_CLOWN = preload("res://Entities/hud_clown.tscn")
 
 @onready var hud_clowns = $HUDClowns
+@onready var new_clown_panel = %NewClownPanel
 
 #time variables
 var time = 1000
@@ -12,9 +13,12 @@ var last_tick
 
 var clownt = 0
 
+var clown_panel_position
+
 func _ready():
 	time_offset = Time.get_ticks_msec()
 	last_tick = Time.get_ticks_msec()
+	clown_panel_position = new_clown_panel.position
 
 
 func _process(delta):
@@ -44,7 +48,37 @@ func add_clown(clown):
 	var hud_clown = HUD_CLOWN.instantiate()
 	hud_clowns.add_child(hud_clown)
 	hud_clown.sprite.frame = clown.sprite_atlas
+	hud_clown.honk.stream = clown.honk.stream
 	hud_clown.global_position = %HUDCar.global_position + %HUDCar.size / 2
+	show_new_clown_panel(clown)
+
+func show_new_clown_panel(clown):
+	if new_clown_panel.visible == false:
+		new_clown_panel.visible = true
+		new_clown_panel.position = clown_panel_position + Vector2(1000, 0)
+		%NewClownLabel.text = " [pulse freq=5.0 color=#ffffffCC ease=-2.0]got " + clown.clown_name + "!![/pulse]"
+		%NewClownSprite.frame = clown.sprite_atlas
+		%NewClownDesc.text = " " + clown.perk_description
+		%NewClownDesc.visible_ratio = 0
+		
+		#tween in
+		var clown_panel_tween = get_tree().create_tween()
+		clown_panel_tween.parallel().tween_property(new_clown_panel, "position", clown_panel_position, .5).set_trans(Tween.TRANS_ELASTIC)
+		clown_panel_tween.parallel().tween_property(Engine, "time_scale", 0.5, .5)
+		await clown_panel_tween.finished
+		
+		var clown_desc_tween = get_tree().create_tween()
+		clown_desc_tween.tween_property(%NewClownDesc, "visible_ratio", 1, .25)
+		
+		await get_tree().create_timer(1).timeout
+		
+		#tween out
+		var clown_panel_tween_out = get_tree().create_tween()
+		clown_panel_tween_out.parallel().tween_property(new_clown_panel, "position", clown_panel_position + Vector2(1000, 0), .5).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+		clown_panel_tween_out.parallel().tween_property(Engine, "time_scale", 1, .5)
+		await clown_panel_tween_out.finished
+		
+		new_clown_panel.visible = false
 
 func display_game_over():
 	%GameOverMenu.visible = true
