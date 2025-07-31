@@ -1,10 +1,13 @@
-[gd_scene load_steps=9 format=3 uid="uid://dk8tc37nspm1g"]
+[gd_scene load_steps=12 format=3 uid="uid://dk8tc37nspm1g"]
 
 [ext_resource type="Script" path="res://Entities/Player/player.gd" id="1_0eppl"]
 [ext_resource type="Texture2D" uid="uid://drvg8dqmqcp1d" path="res://icon.svg" id="2_odbik"]
 [ext_resource type="Texture2D" uid="uid://dtqjg0yfe8gdg" path="res://Sprites/player.png" id="3_t8g1i"]
 [ext_resource type="Script" path="res://Entities/Player/pivot.gd" id="4_6ecxx"]
 [ext_resource type="PackedScene" uid="uid://bpmitu4i2thnm" path="res://Entities/Player/camera.tscn" id="5_riwar"]
+[ext_resource type="AudioStream" uid="uid://cxc0t6q264jyr" path="res://Audio/SFX/537060__suzenako__boing-01.mp3" id="6_2cfw1"]
+[ext_resource type="AudioStream" uid="uid://8x8wag4yel6t" path="res://Audio/SFX/537060__suzenako__boing-02.mp3" id="7_6tnw2"]
+[ext_resource type="AudioStream" uid="uid://bjvcd6hqsplbo" path="res://Audio/SFX/motor01.mp3" id="8_eacsw"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_48mol"]
 
@@ -46,8 +49,22 @@ texture = ExtResource("3_t8g1i")
 [node name="GroundRay" type="RayCast3D" parent="Pivot/Sprite3D"]
 unique_name_in_owner = true
 
-[node name="Node3D" type="Node3D" parent="."]
-
 [node name="Sounds" type="Node" parent="."]
+
+[node name="Boing1" type="AudioStreamPlayer" parent="Sounds"]
+unique_name_in_owner = true
+stream = ExtResource("6_2cfw1")
+bus = &"SFX"
+
+[node name="Boing2" type="AudioStreamPlayer" parent="Sounds"]
+unique_name_in_owner = true
+stream = ExtResource("7_6tnw2")
+bus = &"SFX"
+
+[node name="MotorSound" type="AudioStreamPlayer" parent="Sounds"]
+unique_name_in_owner = true
+stream = ExtResource("8_eacsw")
+autoplay = true
+bus = &"SFX"
 
 [editable path="Pivot/Camera"]

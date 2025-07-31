@@ -30,13 +30,15 @@ func _process(delta):
 		steer_direction *= -1
 	
 func _physics_process(delta):
-	accelerate(drive_direction)
+	accelerate(drive_direction, delta)
 	steer(steer_direction)
 	jump()
 	update_sprite(delta)
 
-func accelerate(drive_direction):
+func accelerate(drive_direction, delta):
 	apply_central_force(pivot.global_basis.z * drive_direction * acceleration)
+	%MotorSound.volume_db = lerp(%MotorSound.volume_db, -30 + clampf(abs(drive_direction) * linear_velocity.length() * 5, 0, 20), delta)
+	%MotorSound.pitch_scale = lerp(%MotorSound.pitch_scale, clampf(linear_velocity.length() * 10 / acceleration, .5, 1.5),delta)
 
 func steer(steer_direction):
 	pivot.rotation.y += steer_direction * steer_speed * (linear_velocity.length() / acceleration)
@@ -44,6 +46,7 @@ func steer(steer_direction):
 func jump():
 	if Input.is_action_just_pressed("jump") and %GroundRay.is_colliding():
 		apply_central_force(%GroundRay.get_collision_normal() * jump_force)
+		[%Boing1, %Boing2].pick_random().play()
 
 func update_sprite(delta):
 	#if %GroundRay.is_colliding():
