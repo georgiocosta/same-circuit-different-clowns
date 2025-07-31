@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://0oysts0ny0tl"]
+
+[ext_resource type="Script" path="res://Entities/hud_clown.gd" id="1_are3e"]
+[ext_resource type="Texture2D" uid="uid://cqcllpfm60uf7" path="res://Sprites/clown_sheet.png" id="1_idtkp"]
+[ext_resource type="AudioStream" uid="uid://bkmhqlqu8nfck" path="res://Audio/SFX/27882__stickinthemud__bike-horn-double-toot.wav" id="3_c53gp"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f2w5n"]
+radius = 11.0
+height = 46.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gjou4"]
+size = Vector2(49, 74)
+
+[node name="HUDClown" type="RigidBody2D"]
+script = ExtResource("1_are3e")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -4)
+texture = ExtResource("1_idtkp")
+hframes = 10
+vframes = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+unique_name_in_owner = true
+shape = SubResource("CapsuleShape2D_f2w5n")
+
+[node name="Honk" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("3_c53gp")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-0.5, -4)
+shape = SubResource("RectangleShape2D_gjou4")
+
+[connection signal="tree_entered" from="." to="." method="_on_tree_entered"]
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

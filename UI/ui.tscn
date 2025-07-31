@@ -1,10 +1,30 @@
-[gd_scene load_steps=6 format=3 uid="uid://do875tvsu36it"]
+[gd_scene load_steps=14 format=3 uid="uid://do875tvsu36it"]
 
 [ext_resource type="Script" path="res://UI/ui.gd" id="1_ec2qy"]
 [ext_resource type="Theme" uid="uid://bvsponfjm57s" path="res://UI/label_theme.tres" id="1_gkhql"]
 [ext_resource type="PackedScene" uid="uid://cus7ut4pp2310" path="res://UI/game_over_menu.tscn" id="3_5wfdr"]
 [ext_resource type="PackedScene" uid="uid://cxj8l858cwg4" path="res://UI/pause_menu.tscn" id="3_v5n2t"]
 [ext_resource type="Texture2D" uid="uid://b4qmumxtc8dng" path="res://Sprites/clown_icon.png" id="4_lh8nl"]
+[ext_resource type="Texture2D" uid="uid://b7c8lqvk7i1gp" path="res://Sprites/car_hud.png" id="6_v1agk"]
+[ext_resource type="PackedScene" uid="uid://0oysts0ny0tl" path="res://Entities/hud_clown.tscn" id="7_612yv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_itjtt"]
+size = Vector2(238, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1il7j"]
+size = Vector2(81.5278, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p5pgg"]
+size = Vector2(65.8016, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ebd2o"]
+size = Vector2(76.9906, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57g4o"]
+size = Vector2(38.1424, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7mrg"]
+size = Vector2(81.9337, 20)
 
 [node name="UI" type="CanvasLayer" groups=["ui"]]
 script = ExtResource("1_ec2qy")
@@ -68,3 +88,82 @@ theme = ExtResource("1_gkhql")
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="HUDCar" type="TextureRect" parent="."]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -275.0
+offset_top = -125.0
+offset_right = -25.0
+offset_bottom = -25.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("6_v1agk")
+
+[node name="CarBorders" type="Node2D" parent="."]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="CarBorders"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CarBorders/StaticBody2D"]
+position = Vector2(999, 612)
+shape = SubResource("RectangleShape2D_itjtt")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="CarBorders"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CarBorders/StaticBody2D2"]
+position = Vector2(884.824, 578.407)
+rotation = -1.16064
+shape = SubResource("RectangleShape2D_1il7j")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="CarBorders"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CarBorders/StaticBody2D3"]
+position = Vector2(925, 529)
+rotation = -0.462512
+shape = SubResource("RectangleShape2D_p5pgg")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="CarBorders"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CarBorders/StaticBody2D4"]
+position = Vector2(991.593, 518.146)
+rotation = 0.0261799
+shape = SubResource("RectangleShape2D_ebd2o")
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="CarBorders"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CarBorders/StaticBody2D5"]
+position = Vector2(1033, 529)
+rotation = 1.06465
+shape = SubResource("RectangleShape2D_57g4o")
+
+[node name="StaticBody2D6" type="StaticBody2D" parent="CarBorders"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CarBorders/StaticBody2D6"]
+position = Vector2(1115, 580)
+rotation = 1.06465
+shape = SubResource("RectangleShape2D_57g4o")
+
+[node name="StaticBody2D7" type="StaticBody2D" parent="CarBorders"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CarBorders/StaticBody2D7"]
+position = Vector2(1073, 552)
+rotation = 0.314159
+shape = SubResource("RectangleShape2D_s7mrg")
+
+[node name="HUDClowns" type="Node2D" parent="."]
+
+[node name="HUDClown" parent="HUDClowns" instance=ExtResource("7_612yv")]
+position = Vector2(960, 572)
+
+[node name="HUDClown2" parent="HUDClowns" instance=ExtResource("7_612yv")]
+position = Vector2(1015, 565)
+
+[node name="HUDClown3" parent="HUDClowns" instance=ExtResource("7_612yv")]
+position = Vector2(1015, 565)
+
+[node name="HUDClown4" parent="HUDClowns" instance=ExtResource("7_612yv")]
+position = Vector2(1015, 564)

@@ -1,6 +1,10 @@
 class_name UI
 extends CanvasLayer
 
+const HUD_CLOWN = preload("res://Entities/hud_clown.tscn")
+
+@onready var hud_clowns = $HUDClowns
+
 #time variables
 var time = 1000
 var time_offset
@@ -36,6 +40,10 @@ func _process(delta):
 func increase_clownter():
 	clownt += 1
 	%ClownterLabel.text = str(clownt)
+	
+	var hud_clown = HUD_CLOWN.instantiate()
+	hud_clowns.add_child(hud_clown)
+	hud_clown.global_position = %HUDCar.global_position + %HUDCar.size / 2
 
 func display_game_over():
 	%GameOverMenu.visible = true
