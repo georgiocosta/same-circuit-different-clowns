@@ -75,7 +75,7 @@ offset_right = 40.0
 grow_vertical = 0
 texture = ExtResource("4_lh8nl")
 
-[node name="ClownterLabel" type="Label" parent="Clownter"]
+[node name="ClownterLabel" type="RichTextLabel" parent="Clownter"]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 2
@@ -83,13 +83,15 @@ anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 42.0
 offset_top = -38.0
-offset_right = 82.0
+offset_right = 142.0
 offset_bottom = 2.0
 grow_vertical = 0
 theme = ExtResource("1_gkhql")
-text = "0"
-horizontal_alignment = 1
-vertical_alignment = 1
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = " [shake rate=10 level=10]1/10[/shake]"
+fit_content = true
 
 [node name="NewClownPanel" type="Control" parent="."]
 unique_name_in_owner = true

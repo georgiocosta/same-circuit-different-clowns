@@ -51,8 +51,8 @@ func update_sprite(delta):
 	sprite.global_position = global_position
 	
 	if !%GroundRay.is_colliding():
-		sprite.scale.x = lerp(sprite.scale.x, 1 / clampf(abs(linear_velocity.y), 1, 1.5), delta * squash_speed)
-		sprite.scale.y = lerp(sprite.scale.y, 1 * clampf(abs(linear_velocity.y), 1, 1.5), delta * squash_speed)
+		sprite.scale.x = lerp(sprite.scale.x, 1 / clampf(abs(linear_velocity.y), .8, 1.5), delta * squash_speed)
+		sprite.scale.y = lerp(sprite.scale.y, 1 * clampf(abs(linear_velocity.y), .8, 1.5), delta * squash_speed)
 	else:
 		sprite.scale.x = lerp(sprite.scale.x, 1.0, delta * squash_speed)
 		sprite.scale.y = lerp(sprite.scale.y, 1.0, delta * squash_speed)

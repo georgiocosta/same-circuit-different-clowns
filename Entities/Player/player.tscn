@@ -18,6 +18,7 @@ material = SubResource("StandardMaterial3D_4gbxd")
 
 [node name="Player" type="RigidBody3D" node_paths=PackedStringArray("camera") groups=["player"]]
 mass = 5.0
+gravity_scale = 2.0
 script = ExtResource("1_0eppl")
 camera = NodePath("Pivot/Camera")
 
@@ -44,8 +45,9 @@ texture = ExtResource("3_t8g1i")
 
 [node name="GroundRay" type="RayCast3D" parent="Pivot/Sprite3D"]
 unique_name_in_owner = true
-target_position = Vector3(0, -0.5, 0)
 
 [node name="Node3D" type="Node3D" parent="."]
+
+[node name="Sounds" type="Node" parent="."]
 
 [editable path="Pivot/Camera"]

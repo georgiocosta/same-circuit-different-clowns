@@ -12,10 +12,12 @@ var time_offset
 var last_tick
 
 var clownt = 0
+var max_clowns = 10
 
 var clown_panel_position
 
 func _ready():
+	add_clown(null)
 	time_offset = Time.get_ticks_msec()
 	last_tick = Time.get_ticks_msec()
 	clown_panel_position = new_clown_panel.position
@@ -43,14 +45,17 @@ func _process(delta):
 
 func add_clown(clown):
 	clownt += 1
-	%ClownterLabel.text = str(clownt)
+	var shake_rate = (float(clownt) / float(max_clowns)) * 20
+	var shake_level = (float(clownt) / float(max_clowns)) * 15
+	%ClownterLabel.text = "  [shake rate=" + str(shake_rate) + " level=" + str(shake_level) + "]" + str(clownt) + "/" + str(max_clowns) + "[/shake]"
 	
-	var hud_clown = HUD_CLOWN.instantiate()
-	hud_clowns.add_child(hud_clown)
-	hud_clown.sprite.frame = clown.sprite_atlas
-	hud_clown.honk.stream = clown.honk.stream
-	hud_clown.global_position = %HUDCar.global_position + %HUDCar.size / 2
-	show_new_clown_panel(clown)
+	if clown:
+		var hud_clown = HUD_CLOWN.instantiate()
+		hud_clowns.add_child(hud_clown)
+		hud_clown.sprite.frame = clown.sprite_atlas
+		hud_clown.honk.stream = clown.honk.stream
+		hud_clown.global_position = %HUDCar.global_position + %HUDCar.size / 2
+		show_new_clown_panel(clown)
 
 func show_new_clown_panel(clown):
 	if new_clown_panel.visible == false:
