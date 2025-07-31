@@ -8,7 +8,7 @@
 shader = ExtResource("2_0cixs")
 shader_parameter/level1 = Color(0.831373, 0.262745, 0.262745, 1)
 shader_parameter/level2 = Color(1, 0.705882, 0, 1)
-shader_parameter/level3 = Color(0.564706, 0.407843, 0.831373, 1)
+shader_parameter/level3 = Color(1, 1, 1, 1)
 shader_parameter/level4 = Color(0.619608, 0.831373, 0.313726, 1)
 shader_parameter/threshold1 = 0.15
 shader_parameter/threshold2 = 0.3

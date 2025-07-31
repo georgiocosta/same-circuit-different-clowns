@@ -23,7 +23,9 @@ func _on_pickup_area_body_entered(body):
 		tween.parallel().tween_property(sprite, "global_position", body.global_position, .1).set_trans(Tween.TRANS_ELASTIC)
 		tween.parallel().tween_property(sprite, "scale", Vector3.ZERO, .1).set_trans(Tween.TRANS_CUBIC)
 		await tween.finished
-		get_tree().get_first_node_in_group("ui").increase_clownter()
+		var ui = get_tree().get_first_node_in_group("ui")
+		ui.increase_clownter()
+		ui.time += 10
 		honk.play()
 		await honk.finished
 		queue_free()
