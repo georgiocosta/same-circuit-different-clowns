@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://cwxhhpego5h28"]
 
-[ext_resource type="Texture2D" uid="uid://byi3n31n3dkwq" path="res://Sprites/clown_base.png" id="1_r3fkm"]
 [ext_resource type="Script" path="res://Entities/Clowns/clown.gd" id="1_x1bro"]
+[ext_resource type="Texture2D" uid="uid://cqcllpfm60uf7" path="res://Sprites/clown_sheet.png" id="2_vjh68"]
 [ext_resource type="AudioStream" uid="uid://bkmhqlqu8nfck" path="res://Audio/SFX/27882__stickinthemud__bike-horn-double-toot.wav" id="3_muqxx"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f51wp"]
@@ -15,7 +15,9 @@ script = ExtResource("1_x1bro")
 
 [node name="Sprite3D" type="Sprite3D" parent="."]
 billboard = 2
-texture = ExtResource("1_r3fkm")
+texture = ExtResource("2_vjh68")
+hframes = 10
+vframes = 10
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 unique_name_in_owner = true

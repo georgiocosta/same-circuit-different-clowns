@@ -16,4 +16,5 @@ Running list of assets - come back later and cull
 		* Slap and Crumbly by Hazel Abbiati - https://www.dafont.com/slap-and-crumbly.font (NOT MONOSPACE)
 	
 	Shaders
-		* 4 Level Posterization by LiathTheCrow - https://godotshaders.com/shader/4-level-posterization/
+		* 4-Level Posterization (Fragment) by jodie - https://godotshaders.com/shader/4-level-posterization-fragment/ based on:
+			* 4 Level Posterization by LiathTheCrow - https://godotshaders.com/shader/4-level-posterization/
