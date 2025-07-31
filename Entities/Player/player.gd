@@ -11,6 +11,7 @@ var steer_speed = .05
 var steer_turn_limit = 0.75
 var jump_force = 5000.0
 var squash_speed = 5.0
+var brake_force = 0.95
 
 #input variables
 var steer_direction = 0.0
@@ -30,6 +31,7 @@ func _process(delta):
 		steer_direction *= -1
 	
 func _physics_process(delta):
+	brake(delta)
 	accelerate(drive_direction, delta)
 	steer(steer_direction)
 	jump()
@@ -39,6 +41,10 @@ func accelerate(drive_direction, delta):
 	apply_central_force(pivot.global_basis.z * drive_direction * acceleration)
 	%MotorSound.volume_db = lerp(%MotorSound.volume_db, -30 + clampf(abs(drive_direction) * linear_velocity.length() * 5, 0, 20), delta)
 	%MotorSound.pitch_scale = lerp(%MotorSound.pitch_scale, clampf(linear_velocity.length() * 10 / acceleration, .5, 1.5),delta)
+
+func brake(delta):
+	if Input.is_action_pressed("brake"):
+		linear_velocity *= brake_force
 
 func steer(steer_direction):
 	pivot.rotation.y += steer_direction * steer_speed * (linear_velocity.length() / acceleration)
