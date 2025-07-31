@@ -2,7 +2,7 @@ class_name UI
 extends CanvasLayer
 
 #time variables
-var time = 100
+var time = 1000
 var time_offset
 var last_tick
 

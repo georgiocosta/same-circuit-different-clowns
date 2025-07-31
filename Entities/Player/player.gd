@@ -4,10 +4,11 @@ extends RigidBody3D
 @onready var pivot = $Pivot
 @onready var sprite = %Sprite3D
 
-var acceleration = 6.0
+#car properties
+var acceleration = 35.0
 var steering = 18.0
-var steer_speed = 0.01
-var steer_turn_limit = 0.45
+var steer_speed = .05
+var steer_turn_limit = 0.75
 
 #input variables
 var steer_direction = 0.0
@@ -32,7 +33,7 @@ func _physics_process(delta):
 	update_sprite()
 
 func accelerate(drive_direction):
-	apply_force(pivot.global_basis.z * drive_direction * acceleration)
+	apply_central_force(pivot.global_basis.z * drive_direction * acceleration)
 
 func steer(steer_direction):
 	pivot.rotation.y += steer_direction * steer_speed * (linear_velocity.length() / acceleration)

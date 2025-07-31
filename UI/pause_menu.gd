@@ -7,6 +7,7 @@ func _process(delta):
 		pause()
 
 func pause():
+	%PauseSound.play()
 	if is_paused:
 		get_tree().paused = false
 		is_paused = false

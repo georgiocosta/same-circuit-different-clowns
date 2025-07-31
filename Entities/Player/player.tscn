@@ -33,7 +33,8 @@ top_level = true
 script = ExtResource("4_6ecxx")
 
 [node name="Camera" parent="Pivot" node_paths=PackedStringArray("player") instance=ExtResource("5_riwar")]
-offset = Vector3(0, 1, 2.5)
+top_level = true
+offset = Vector3(0, 0.5, 2.5)
 player = NodePath("../..")
 
 [node name="Sprite3D" type="Sprite3D" parent="Pivot"]

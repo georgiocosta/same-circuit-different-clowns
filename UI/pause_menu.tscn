@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://cxj8l858cwg4"]
+[gd_scene load_steps=6 format=3 uid="uid://cxj8l858cwg4"]
 
 [ext_resource type="Script" path="res://UI/pause_menu.gd" id="1_scneq"]
 [ext_resource type="Theme" uid="uid://bvsponfjm57s" path="res://UI/label_theme.tres" id="1_u7gmd"]
 [ext_resource type="Shader" path="res://Shaders/posterize.gdshader" id="2_0cixs"]
+[ext_resource type="AudioStream" uid="uid://xb63rt0gdstm" path="res://Audio/SFX/pause.wav" id="4_hnv5b"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_124av"]
 shader = ExtResource("2_0cixs")
@@ -49,3 +50,7 @@ theme = ExtResource("1_u7gmd")
 theme_override_constants/outline_size = 15
 theme_override_font_sizes/font_size = 100
 text = "PAUSED"
+
+[node name="PauseSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("4_hnv5b")
