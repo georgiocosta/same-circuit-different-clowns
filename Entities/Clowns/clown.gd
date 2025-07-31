@@ -13,8 +13,17 @@ var is_active = true
 
 var sprite_atlas
 
+var clown_data
+
 func _ready():
-	sprite_atlas = sprite.frame
+	#sprite_atlas = sprite.frame
+	if !clown_data:
+		clown_data = ClownDB.clowns.pick_random()
+	clown_name = clown_data.clown_name
+	perk_description = clown_data.perk_description
+	sprite_atlas = clown_data.sprite_atlas
+	sprite.frame = sprite_atlas
+	honk.stream = clown_data.honk
 
 func _physics_process(delta):
 	if is_active:

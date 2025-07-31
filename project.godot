@@ -18,6 +18,7 @@ config/icon="res://Sprites/gmtk-game-jam-2025-icon.png"
 [autoload]
 
 Global="*res://Global.gd"
+ClownDB="*res://Entities/Clowns/ClownDB.gd"
 
 [display]
 

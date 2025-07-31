@@ -57,7 +57,8 @@ func add_clown(clown):
 	if clown:
 		var hud_clown = HUD_CLOWN.instantiate()
 		hud_clowns.add_child(hud_clown)
-		hud_clown.sprite.frame = clown.sprite_atlas
+		hud_clown.clown_data = clown.clown_data
+		hud_clown.setup()
 		hud_clown.honk.stream = clown.honk.stream
 		hud_clown.quiet_honk.stream = clown.honk.stream
 		hud_clown.global_position = %HUDCar.global_position + %HUDCar.size / 2

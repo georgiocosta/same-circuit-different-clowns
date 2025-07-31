@@ -4,6 +4,8 @@ extends RigidBody2D
 @onready var honk = %Honk
 @onready var quiet_honk = %QuietHonk
 
+var clown_data
+
 var dragging : set = _set_dragging
 var focus = false
 
@@ -13,6 +15,8 @@ var ui
 func _ready():
 	dragging = false
 
+func setup():
+	sprite.frame = clown_data.sprite_atlas
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
@@ -60,7 +64,7 @@ func check_in_car():
 			print("hud car found")
 			return
 	ui.remove_clown(self)
-	Global.discard_clown()
+	Global.discard_clown(clown_data)
 	queue_free()
 
 func _on_area_2d_mouse_exited():
