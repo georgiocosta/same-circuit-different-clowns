@@ -35,6 +35,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0.439216, 0.439216, 0.439216, 0.505882)
 
 [node name="Container" type="Control" parent="."]
@@ -61,20 +62,29 @@ text = " [wave amp=5.0 freq=5.0 connected=1]paused[/wave]"
 fit_content = true
 autowrap_mode = 0
 
-[node name="Button" parent="Container" instance=ExtResource("4_wexo1")]
+[node name="HBoxContainer" type="HBoxContainer" parent="Container"]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
+anchors_preset = 12
 anchor_top = 1.0
-anchor_right = 0.5
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -96.0
-offset_top = -122.0
-offset_right = 96.0
-offset_bottom = -50.0
+offset_top = -153.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="ResumeButton" parent="Container/HBoxContainer" instance=ExtResource("4_wexo1")]
+layout_mode = 2
 text = "resume"
+
+[node name="RestartButton" parent="Container/HBoxContainer" instance=ExtResource("4_wexo1")]
+layout_mode = 2
+text = "restart"
+
+[node name="QuitButton" parent="Container/HBoxContainer" instance=ExtResource("4_wexo1")]
+layout_mode = 2
+text = "quit"
 
 [node name="ClownThumbContainer" type="GridContainer" parent="Container"]
 unique_name_in_owner = true
@@ -129,4 +139,7 @@ unique_name_in_owner = true
 stream = ExtResource("4_hnv5b")
 bus = &"SFX"
 
-[connection signal="button_up" from="Container/Button" to="." method="_on_button_button_up"]
+[connection signal="button_up" from="Container/HBoxContainer/ResumeButton" to="." method="_on_resume_button_button_up"]
+[connection signal="button_up" from="Container/HBoxContainer/ResumeButton" to="." method="_on_button_button_up"]
+[connection signal="button_up" from="Container/HBoxContainer/RestartButton" to="." method="_on_restart_button_button_up"]
+[connection signal="button_up" from="Container/HBoxContainer/QuitButton" to="." method="_on_quit_button_button_up"]

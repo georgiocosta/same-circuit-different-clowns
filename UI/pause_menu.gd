@@ -6,6 +6,8 @@ var is_paused = false
 
 var music
 
+var prev_timescale = 1
+
 func _ready():
 	music = get_tree().get_first_node_in_group("music")
 
@@ -27,8 +29,11 @@ func pause():
 		await tween.finished
 		#quit_confirm_dialog.visible = false
 		visible = false
+		Engine.time_scale = prev_timescale
 	#Pausing
 	else:
+		prev_timescale = Engine.time_scale
+		Engine.time_scale = 1
 		get_tree().paused = true
 		is_paused = true
 		music.volume_db = -10
@@ -41,6 +46,13 @@ func pause():
 		tween.parallel().tween_property(%Container, "position", Vector2.ZERO, .1).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_IN_OUT)
 		#%ResumeButton.grab_focus()
 
-
-func _on_button_button_up():
+func _on_resume_button_button_up():
 	pause()
+
+func _on_restart_button_button_up():
+	pause()
+	get_tree().reload_current_scene()
+
+func _on_quit_button_button_up():
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://UI/title_screen.tscn")

@@ -239,13 +239,14 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -25.0
 offset_top = -35.0
-offset_right = 75.0
+offset_right = 125.0
 offset_bottom = 5.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_gkhql")
 bbcode_enabled = true
 text = " [pulse freq=5.0 color=#ffffffCC ease=-2.0]got clown![/pulse]"
+fit_content = true
 
 [node name="NewClownDesc" type="RichTextLabel" parent="NewClownPanel"]
 unique_name_in_owner = true

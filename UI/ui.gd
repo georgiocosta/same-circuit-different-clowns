@@ -54,9 +54,7 @@ func _process(delta):
 		display_game_over()
 
 func add_clown(clown_data):
-	clownt += 1
-	
-	if clownt > max_clowns:
+	if clownt + 1 > max_clowns:
 		var surplus_clown = hud_clowns.get_children().pick_random()
 		remove_clown(surplus_clown)
 		Global.discard_clown(surplus_clown.clown_data)
@@ -82,6 +80,8 @@ func add_clown(clown_data):
 	hud_clown.ui = self
 	
 	Perks.call_perk(clown_data.perk_name, true)
+	
+	clownt += 1
 	
 	if clownt > 1:
 		show_new_clown_panel(clown_data)

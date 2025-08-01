@@ -104,7 +104,7 @@ func steer(steer_direction, delta):
 		animation_player.play("idle")
 	pivot.rotation.y += steering
 	apply_central_force(-pivot.global_basis.x * steering * 500)
-	print(pivot.rotation.y)
+	#print(pivot.rotation.y)
 
 func jump():
 	if Input.is_action_just_pressed("jump") and (%GroundRay.is_colliding() or jumps > 0):
@@ -136,7 +136,7 @@ func update_sprite(delta):
 		
 		if %GroundRay.get_collider().is_in_group("offroad"):
 			if !is_off_road:
-				print("off road")
+				#print("off road")
 				linear_velocity.x *= offroad_speed
 				linear_velocity.z *= offroad_speed
 				angular_velocity = Vector3.ZERO
