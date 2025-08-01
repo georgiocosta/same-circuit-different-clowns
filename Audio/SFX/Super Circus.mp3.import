@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c7krladmnsr71"
+path="res://.godot/imported/Super Circus.mp3-cb314ff56871b72c20148b6a7c9678a5.mp3str"
+
+[deps]
+
+source_file="res://Audio/SFX/Super Circus.mp3"
+dest_files=["res://.godot/imported/Super Circus.mp3-cb314ff56871b72c20148b6a7c9678a5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -2,16 +2,22 @@ extends Control
 
 var is_paused = false
 
+var music
+
+func _ready():
+	music = get_tree().get_first_node_in_group("music")
+
 func _process(delta):
 	if Input.is_action_just_pressed("pause"):
 		pause()
 
 func pause():
 	%PauseSound.play()
+	#Unpausing
 	if is_paused:
 		get_tree().paused = false
 		is_paused = false
-		#music.volume_db = -10
+		music.volume_db = 0
 		var tween = get_tree().create_tween()
 		tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 		tween.parallel().tween_property(self, "modulate", Color(1,1,1,0), .1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
@@ -19,10 +25,11 @@ func pause():
 		await tween.finished
 		#quit_confirm_dialog.visible = false
 		visible = false
+	#Pausing
 	else:
 		get_tree().paused = true
 		is_paused = true
-		#music.volume_db = -20
+		music.volume_db = -10
 		visible = true
 		modulate = Color(1,1,1,0)
 		%Container.position = Vector2(0, 1000)
