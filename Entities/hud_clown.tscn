@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://0oysts0ny0tl"]
+[gd_scene load_steps=7 format=3 uid="uid://0oysts0ny0tl"]
 
 [ext_resource type="Script" path="res://Entities/hud_clown.gd" id="1_are3e"]
 [ext_resource type="Texture2D" uid="uid://cqcllpfm60uf7" path="res://Sprites/clown_sheet.png" id="1_idtkp"]
 [ext_resource type="AudioStream" uid="uid://5f2imjmnpdgq" path="res://Audio/SFX/Honks/27882__stickinthemud__bike-horn-double-toot-01.mp3" id="3_uilu2"]
+[ext_resource type="AudioStream" uid="uid://bpc7vhp46qqts" path="res://Audio/SFX/110390__soundscalpelcom__cartoon_siren_whistle_001.mp3" id="4_uq5rc"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f2w5n"]
 radius = 11.0
@@ -35,6 +36,10 @@ unique_name_in_owner = true
 stream = ExtResource("3_uilu2")
 volume_db = -40.0
 bus = &"SFX"
+
+[node name="SlipSound" type="AudioStreamPlayer2D" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("4_uq5rc")
 
 [node name="Area2D" type="Area2D" parent="."]
 unique_name_in_owner = true

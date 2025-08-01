@@ -58,7 +58,17 @@ func add_clown(clown_data):
 		var surplus_clown = hud_clowns.get_children().pick_random()
 		remove_clown(surplus_clown)
 		Global.discard_clown(surplus_clown.clown_data)
-		surplus_clown.call_deferred("queue_free")
+		surplus_clown.area_2d.monitoring = false
+		surplus_clown.collision_shape.disabled = true
+		surplus_clown.linear_velocity = Vector2(randf_range(-1000, 1000), randf_range(-500, -1500))
+		surplus_clown.slip_sound.play()
+		
+		var tween = get_tree().create_tween()
+		tween.tween_property(surplus_clown.sprite, "scale", Vector2.ZERO, .2).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_IN)
+		await tween.finished
+		
+		if is_instance_valid(surplus_clown):
+			surplus_clown.call_deferred("queue_free")
 	
 	var hud_clown = HUD_CLOWN.instantiate()
 	hud_clowns.add_child(hud_clown)

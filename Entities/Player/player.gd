@@ -8,7 +8,7 @@ extends RigidBody3D
 @onready var animation_player = %AnimationPlayer
 
 #car properties
-var acceleration = 35.0
+var acceleration = 35.0 / 2
 var steering = 18.0
 var steer_speed = .01
 var steer_turn_limit = 0.75

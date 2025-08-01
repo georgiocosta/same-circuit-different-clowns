@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bpmitu4i2thnm" path="res://Entities/Player/camera.tscn" id="5_riwar"]
 [ext_resource type="AudioStream" uid="uid://cxc0t6q264jyr" path="res://Audio/SFX/537060__suzenako__boing-01.mp3" id="6_2cfw1"]
 [ext_resource type="AudioStream" uid="uid://8x8wag4yel6t" path="res://Audio/SFX/537060__suzenako__boing-02.mp3" id="7_6tnw2"]
-[ext_resource type="AudioStream" uid="uid://bjvcd6hqsplbo" path="res://Audio/SFX/motor01.mp3" id="8_eacsw"]
+[ext_resource type="AudioStream" uid="uid://crr7vppd0uuca" path="res://Audio/SFX/tone.mp3" id="8_eiqbc"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_48mol"]
 
@@ -142,7 +142,8 @@ bus = &"SFX"
 
 [node name="MotorSound" type="AudioStreamPlayer" parent="Sounds"]
 unique_name_in_owner = true
-stream = ExtResource("8_eacsw")
+stream = ExtResource("8_eiqbc")
+volume_db = -30.0
 autoplay = true
 bus = &"SFX"
 
