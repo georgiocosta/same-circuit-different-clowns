@@ -2,7 +2,12 @@ extends Node
 
 var laps
 
+var clown_queue
+
+const CLOWN = preload("res://Entities/Clowns/clown.tscn")
+
 func _ready():
+	init_clown_queue()
 	laps = get_children()
 	laps[0].is_active = true
 	for lap in laps:
@@ -15,5 +20,19 @@ func switch_laps():
 			lap.is_active = false
 			laps.remove_at(i)
 			laps.push_back(lap)
+			send_in_the_clowns(lap)
 		i += 1
 	laps[0].is_active = true
+
+func send_in_the_clowns(lap):
+	for clown_spawn in lap.clown_spawns:
+		if clown_queue.size() <= 0:
+			init_clown_queue()
+		var clown = CLOWN.instantiate()
+		get_parent().add_child(clown)
+		clown.clown_data = clown_queue.pop_front().copy()
+		clown.global_position = clown_spawn.global_position + Global.random_direction() * 25
+
+func init_clown_queue():
+	clown_queue = ClownDB.clowns.duplicate()
+	clown_queue.shuffle()
