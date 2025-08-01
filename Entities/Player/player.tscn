@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://dk8tc37nspm1g"]
+[gd_scene load_steps=23 format=3 uid="uid://dk8tc37nspm1g"]
 
 [ext_resource type="Script" path="res://Entities/Player/player.gd" id="1_0eppl"]
 [ext_resource type="Texture2D" uid="uid://drvg8dqmqcp1d" path="res://icon.svg" id="2_odbik"]
@@ -10,6 +10,7 @@
 [ext_resource type="AudioStream" uid="uid://crr7vppd0uuca" path="res://Audio/SFX/tone.mp3" id="8_eiqbc"]
 [ext_resource type="AudioStream" uid="uid://ilikov7ch276" path="res://Audio/SFX/765811__owethanjames__balloon-deflate.wav" id="9_tfgca"]
 [ext_resource type="Script" path="res://Entities/Player/player_perks.gd" id="9_wap1t"]
+[ext_resource type="Texture2D" uid="uid://dx2pn8buoyulj" path="res://Sprites/particle.png" id="11_kn5rb"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_48mol"]
 
@@ -52,22 +53,6 @@ tracks/0/keys = {
 "values": [0]
 }
 
-[sub_resource type="Animation" id="Animation_5ub42"]
-resource_name = "steer"
-length = 0.2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [1, 0, 1]
-}
-
 [sub_resource type="Animation" id="Animation_m3boe"]
 resource_name = "turn"
 length = 0.1
@@ -84,13 +69,48 @@ tracks/0/keys = {
 "values": [1]
 }
 
+[sub_resource type="Animation" id="Animation_5gvjc"]
+resource_name = "turn_hard"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_irv0k"]
 _data = {
 "RESET": SubResource("Animation_02ewx"),
 "idle": SubResource("Animation_2fm86"),
-"steer": SubResource("Animation_5ub42"),
-"turn": SubResource("Animation_m3boe")
+"turn": SubResource("Animation_m3boe"),
+"turn_hard": SubResource("Animation_5gvjc")
 }
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_43rbf"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("11_kn5rb")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7xv34"]
+material = SubResource("StandardMaterial3D_43rbf")
+size = Vector2(0.25, 0.25)
+orientation = 2
+
+[sub_resource type="Curve" id="Curve_3lmv8"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [node name="Player" type="RigidBody3D" node_paths=PackedStringArray("camera") groups=["player"]]
 mass = 2.5
@@ -119,7 +139,7 @@ player = NodePath("../..")
 [node name="Sprite3D" type="Sprite3D" parent="Pivot"]
 unique_name_in_owner = true
 texture = ExtResource("3_t8g1i")
-hframes = 2
+hframes = 3
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Pivot/Sprite3D"]
 unique_name_in_owner = true
@@ -129,6 +149,21 @@ libraries = {
 
 [node name="GroundRay" type="RayCast3D" parent="Pivot"]
 unique_name_in_owner = true
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="Pivot"]
+unique_name_in_owner = true
+transform = Transform3D(0.999436, 0, 0.0335913, 0, 1, 0, -0.0335913, 0, 0.999436, 0, -0.5, 0.75)
+amount = 4
+lifetime = 0.3
+fixed_fps = 30
+local_coords = true
+mesh = SubResource("PlaneMesh_7xv34")
+direction = Vector3(1, 1, 1)
+gravity = Vector3(0, 4.9, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 2.0
+scale_amount_min = 0.0
+scale_amount_curve = SubResource("Curve_3lmv8")
 
 [node name="Sounds" type="Node" parent="."]
 
@@ -157,7 +192,5 @@ bus = &"SFX"
 [node name="PlayerPerks" type="Node" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("9_wap1t")
 player = NodePath("..")
-
-[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
 
 [editable path="Pivot/Camera"]

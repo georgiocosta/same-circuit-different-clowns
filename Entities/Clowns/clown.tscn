@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://cwxhhpego5h28"]
+[gd_scene load_steps=7 format=3 uid="uid://cwxhhpego5h28"]
 
 [ext_resource type="Script" path="res://Entities/Clowns/clown.gd" id="1_x1bro"]
 [ext_resource type="Texture2D" uid="uid://cqcllpfm60uf7" path="res://Sprites/clown_sheet.png" id="2_vjh68"]
 [ext_resource type="AudioStream" uid="uid://5f2imjmnpdgq" path="res://Audio/SFX/Honks/27882__stickinthemud__bike-horn-double-toot-01.mp3" id="3_tfupm"]
+[ext_resource type="Texture2D" uid="uid://cu32nw46maljt" path="res://Sprites/clown_shadow.png" id="4_fefoq"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f51wp"]
 size = Vector3(0.5, 0.75, 0.5)
@@ -16,6 +17,7 @@ clown_name = "Clown"
 perk_description = "no special effect!"
 
 [node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 billboard = 2
 texture = ExtResource("2_vjh68")
 hframes = 10
@@ -35,5 +37,11 @@ shape = SubResource("SphereShape3D_ddd3x")
 unique_name_in_owner = true
 stream = ExtResource("3_tfupm")
 bus = &"SFX"
+
+[node name="Shadow" type="Sprite3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.26, 0)
+axis = 1
+texture = ExtResource("4_fefoq")
 
 [connection signal="body_entered" from="PickupArea" to="." method="_on_pickup_area_body_entered"]

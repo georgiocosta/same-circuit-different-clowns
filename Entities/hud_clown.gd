@@ -63,6 +63,8 @@ func check_in_car():
 			return
 	ui.remove_clown(self)
 	Global.discard_clown(clown_data)
+	if honk.playing:
+		await honk.finished
 	queue_free()
 
 func pulse_sprite():

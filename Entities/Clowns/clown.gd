@@ -41,6 +41,7 @@ func _on_pickup_area_body_entered(body):
 	if body.is_in_group("player"):
 		is_active = false
 		%CollisionShape3D.disabled = true
+		%Shadow.visible = false
 		var tween = get_tree().create_tween()
 		tween.parallel().tween_property(sprite, "global_position", body.global_position, .1).set_trans(Tween.TRANS_ELASTIC)
 		tween.parallel().tween_property(sprite, "scale", Vector3.ZERO, .1).set_trans(Tween.TRANS_CUBIC)

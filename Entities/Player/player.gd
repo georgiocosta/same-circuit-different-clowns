@@ -6,6 +6,7 @@ extends RigidBody3D
 @onready var pivot = $Pivot
 @onready var sprite = %Sprite3D
 @onready var animation_player = %AnimationPlayer
+@onready var dust_particles = %CPUParticles3D
 
 #car properties
 var acceleration = 35.0
@@ -31,6 +32,7 @@ var is_grounded = true
 var is_off_road = false
 
 var shake_amount = 0
+const TURN_SHAKE_AMOUNT = 0.01
 var is_shaking = false
 
 signal on_jump
@@ -48,7 +50,8 @@ func _process(delta):
 		steer_direction *= -1
 		
 	%GroundRay.global_position = global_position
-	pivot.global_position = global_position
+	pivot.global_position.x = global_position.x
+	pivot.global_position.z = global_position.z
 
 func _physics_process(delta):
 	brake(delta)
@@ -73,7 +76,8 @@ func brake(delta):
 		linear_velocity *= brake_force
 	else:
 		%BrakeSound.stop()
-		is_shaking = false
+		if shake_amount != TURN_SHAKE_AMOUNT:
+			is_shaking = false
 
 func steer(steer_direction, delta):
 	#print(linear_velocity.length() / acceleration)
@@ -82,7 +86,14 @@ func steer(steer_direction, delta):
 	if steer_direction:
 		steering = move_toward(steering, steer_direction * steer_speed, steer_acceleration * delta)
 		await get_tree().create_timer(0.2).timeout
-		animation_player.play("turn")
+		if abs(steering) > (steer_speed * .25):
+			is_shaking = true
+			shake_amount = TURN_SHAKE_AMOUNT
+			animation_player.play("turn_hard")
+		else:
+			animation_player.play("turn")
+			if !Input.is_action_pressed("brake"):
+				is_shaking = false
 		if steer_direction < 0:
 			sprite.flip_h = true
 		else:
@@ -92,6 +103,7 @@ func steer(steer_direction, delta):
 		await get_tree().create_timer(0.2).timeout
 		animation_player.play("idle")
 	pivot.rotation.y += steering
+	apply_central_force(-pivot.global_basis.x * steering * 500)
 	print(pivot.rotation.y)
 
 func jump():
@@ -108,6 +120,9 @@ func update_sprite(delta):
 	
 	if is_shaking:
 		sprite.global_position += Vector3(randf_range(-1, 1) * shake_amount, randf_range(-1, 1) * shake_amount, 0)
+		dust_particles.emitting = true
+	else:
+		dust_particles.emitting = false
 	
 	if !%GroundRay.is_colliding():
 		is_grounded = false

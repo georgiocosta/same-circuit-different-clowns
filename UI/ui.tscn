@@ -199,7 +199,7 @@ theme = ExtResource("1_gkhql")
 theme_override_constants/outline_size = 16
 theme_override_font_sizes/normal_font_size = 40
 bbcode_enabled = true
-text = " [shake rate=0 level=0]1/10[/shake]"
+text = " [center][shake rate=0 level=0]1/10[/shake][/center]"
 fit_content = true
 
 [node name="NewClownPanel" type="Control" parent="."]

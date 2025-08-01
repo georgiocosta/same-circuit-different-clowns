@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cchsbtt5kpism" path="res://Sprites/Tile_BW.png" id="1_iku4y"]
 [ext_resource type="Script" path="res://Entities/lap.gd" id="1_pdrjo"]
-[ext_resource type="AudioStream" uid="uid://5f2imjmnpdgq" path="res://Audio/SFX/Honks/27882__stickinthemud__bike-horn-double-toot-01.mp3" id="3_sp0u8"]
+[ext_resource type="AudioStream" uid="uid://xky4lv2hjndr" path="res://Audio/SFX/lap.mp3" id="3_ns140"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2gghp"]
 size = Vector3(25, 100, 1)
@@ -22,6 +22,6 @@ texture = ExtResource("1_iku4y")
 
 [node name="LapSound" type="AudioStreamPlayer3D" parent="."]
 unique_name_in_owner = true
-stream = ExtResource("3_sp0u8")
+stream = ExtResource("3_ns140")
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

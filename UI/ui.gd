@@ -28,7 +28,7 @@ func _ready():
 	player.on_jump.connect(quiet_honk)
 	player.on_land.connect(quiet_honk)
 	await get_tree().create_timer(.1).timeout
-	add_clown(ClownDB.clowns[4])
+	add_clown(ClownDB.clowns[0])
 
 func _process(delta):
 	if time >= 0:
@@ -54,6 +54,8 @@ func _process(delta):
 		display_game_over()
 
 func add_clown(clown_data):
+	clownt += 1
+	
 	if clownt > max_clowns:
 		var surplus_clown = hud_clowns.get_children().pick_random()
 		remove_clown(surplus_clown)
@@ -81,14 +83,15 @@ func add_clown(clown_data):
 	
 	Perks.call_perk(clown_data.perk_name, true)
 	
-	clownt += 1
-	
 	if clownt > 1:
 		show_new_clown_panel(clown_data)
 
 func remove_clown(clown):
 	clownt -= 1
 	Perks.call_perk(clown.clown_data.copy().perk_name, false)
+	if clownt <= 0:
+		await clown.tree_exited
+		display_game_over()
 
 func show_new_clown_panel(clown_data):
 	if new_clown_panel.visible == false:
@@ -108,7 +111,7 @@ func show_new_clown_panel(clown_data):
 		var clown_desc_tween = get_tree().create_tween()
 		clown_desc_tween.tween_property(%NewClownDesc, "visible_ratio", 1, .025)
 		
-		await get_tree().create_timer(.075).timeout
+		await get_tree().create_timer(.1).timeout
 		
 		#tween out
 		var clown_panel_tween_out = get_tree().create_tween()
@@ -126,12 +129,14 @@ func _set_clownt(value):
 	clownt = value
 	var shake_rate = (float(clownt) / float(max_clowns)) * 20
 	var shake_level = (float(clownt) / float(max_clowns)) * 15
-	%ClownterLabel.text = "  [shake rate=" + str(shake_rate) + " level=" + str(shake_level) + "]" + str(clownt) + "/" + str(max_clowns) + "[/shake]"
-	update_clown_thumbnails()
+	%ClownterLabel.text = "  [center][shake rate=" + str(shake_rate) + " level=" + str(shake_level) + "]" + str(clownt) + "/" + str(max_clowns) + "[/shake][/center]"
+	if clownt <= max_clowns:
+		update_clown_thumbnails()
 
 func update_clown_thumbnails():
 	var i = 0
 	for clown in hud_clowns.get_children():
+		#if %PauseMenu.clown_thumb_container.get_children().size() < i:
 		%PauseMenu.clown_thumb_container.get_children()[i].setup(clown.clown_data.copy())
 		i += 1
 

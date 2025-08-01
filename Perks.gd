@@ -31,3 +31,11 @@ func nothing(call):
 #005 - 10% extra speed
 func speed_up(call):
 	_speed_up.emit(call)
+
+#006 - Copy all other abilities
+
+#011 - Jester 1
+#012 - Jester 2
+#013 - Jester 3
+#014 - Jester 4
+#015 - Jester 5
