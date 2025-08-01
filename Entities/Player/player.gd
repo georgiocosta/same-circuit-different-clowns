@@ -9,9 +9,9 @@ extends RigidBody3D
 
 #car properties
 var acceleration = 35.0
-var steering = 18.0
-var steer_speed = .01
-var steer_turn_limit = 0.75
+var steering = 0
+var steer_speed = .02
+var steer_acceleration = .001
 var jump_force = 2000.0
 var squash_speed = 5.0
 var brake_force = 0.975
@@ -25,6 +25,7 @@ var speed_mult = 1
 #input variables
 var steer_direction = 0.0
 var drive_direction = 0.0
+var drive_force = 0.0
 
 var is_grounded = true
 var is_off_road = false
@@ -47,16 +48,17 @@ func _process(delta):
 		steer_direction *= -1
 		
 	%GroundRay.global_position = global_position
-	
+	pivot.global_position = global_position
+
 func _physics_process(delta):
 	brake(delta)
 	accelerate(drive_direction, delta)
-	steer(steer_direction)
+	steer(steer_direction, delta)
 	jump()
 	update_sprite(delta)
 
 func accelerate(drive_direction, delta):
-	var drive_force = pivot.global_basis.z * drive_direction * acceleration * speed_mult
+	drive_force = pivot.global_basis.z * drive_direction * acceleration * speed_mult
 	if is_off_road:
 		drive_force *= offroad_speed
 	apply_central_force(drive_force)
@@ -73,11 +75,12 @@ func brake(delta):
 		%BrakeSound.stop()
 		is_shaking = false
 
-func steer(steer_direction):
+func steer(steer_direction, delta):
 	#print(linear_velocity.length() / acceleration)
-	pivot.rotation.y += steer_direction * steer_speed * (linear_velocity.length() / acceleration)
+	#pivot.rotation.y += steer_direction * steer_speed * (linear_velocity.length() / acceleration)
 	#print(steer_direction)
 	if steer_direction:
+		steering = move_toward(steering, steer_direction * steer_speed, steer_acceleration * delta)
 		await get_tree().create_timer(0.2).timeout
 		animation_player.play("turn")
 		if steer_direction < 0:
@@ -85,8 +88,11 @@ func steer(steer_direction):
 		else:
 			sprite.flip_h = false
 	else:
+		steering = 0
 		await get_tree().create_timer(0.2).timeout
 		animation_player.play("idle")
+	pivot.rotation.y += steering
+	print(pivot.rotation.y)
 
 func jump():
 	if Input.is_action_just_pressed("jump") and (%GroundRay.is_colliding() or jumps > 0):

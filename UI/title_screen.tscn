@@ -1,0 +1,222 @@
+[gd_scene load_steps=6 format=3 uid="uid://c1vu0ff2b8cms"]
+
+[ext_resource type="Script" path="res://UI/title_screen.gd" id="1_bihea"]
+[ext_resource type="Theme" uid="uid://bvsponfjm57s" path="res://UI/label_theme.tres" id="2_u2sno"]
+[ext_resource type="PackedScene" uid="uid://b7j170o36cg7u" path="res://UI/default_button.tscn" id="3_w36k6"]
+[ext_resource type="Texture2D" uid="uid://b7c8lqvk7i1gp" path="res://Sprites/car_hud.png" id="4_iun11"]
+[ext_resource type="Texture2D" uid="uid://cqcllpfm60uf7" path="res://Sprites/clown_sheet.png" id="5_m5r0l"]
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bihea")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.94902, 0.254902, 0.133333, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+offset_left = 100.0
+offset_top = 100.0
+offset_right = 784.0
+offset_bottom = 255.0
+theme = ExtResource("2_u2sno")
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/normal_font_size = 50
+bbcode_enabled = true
+text = " [wave amp=15.0 freq=5.0 connected=1]same circuit, 
+                 different clowns[/wave]"
+
+[node name="StartButton" parent="." instance=ExtResource("3_w36k6")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -406.0
+offset_top = -172.0
+offset_right = -200.0
+offset_bottom = -100.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 40
+text = "get clowning"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(219, 298)
+texture = ExtResource("4_iun11")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(365, 260)
+texture = ExtResource("5_m5r0l")
+hframes = 10
+vframes = 10
+frame = 2
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+position = Vector2(448, 278)
+texture = ExtResource("5_m5r0l")
+hframes = 10
+vframes = 10
+frame = 3
+
+[node name="Sprite2D4" type="Sprite2D" parent="."]
+position = Vector2(529, 309)
+texture = ExtResource("5_m5r0l")
+hframes = 10
+vframes = 10
+
+[node name="Sprite2D5" type="Sprite2D" parent="."]
+position = Vector2(644, 285)
+texture = ExtResource("5_m5r0l")
+hframes = 10
+vframes = 10
+frame = 2
+
+[node name="Sprite2D6" type="Sprite2D" parent="."]
+position = Vector2(742, 231)
+texture = ExtResource("5_m5r0l")
+hframes = 10
+vframes = 10
+frame = 4
+
+[node name="Sprite2D7" type="Sprite2D" parent="."]
+position = Vector2(859, 320)
+texture = ExtResource("5_m5r0l")
+hframes = 10
+vframes = 10
+frame = 2
+
+[node name="Sprite2D8" type="Sprite2D" parent="."]
+position = Vector2(962, 228)
+texture = ExtResource("5_m5r0l")
+hframes = 10
+vframes = 10
+
+[node name="Sprite2D9" type="Sprite2D" parent="."]
+position = Vector2(962, 228)
+texture = ExtResource("5_m5r0l")
+hframes = 10
+vframes = 10
+frame = 2
+
+[node name="Sprite2D10" type="Sprite2D" parent="."]
+position = Vector2(782, 354)
+texture = ExtResource("5_m5r0l")
+hframes = 10
+vframes = 10
+frame = 3
+
+[node name="Sprite2D11" type="Sprite2D" parent="."]
+position = Vector2(494, 453)
+texture = ExtResource("5_m5r0l")
+hframes = 10
+vframes = 10
+frame = 2
+
+[node name="Sprite2D12" type="Sprite2D" parent="."]
+position = Vector2(408, 394)
+texture = ExtResource("5_m5r0l")
+hframes = 10
+vframes = 10
+frame = 3
+
+[node name="Sprite2D13" type="Sprite2D" parent="."]
+position = Vector2(310, 483)
+texture = ExtResource("5_m5r0l")
+hframes = 10
+vframes = 10
+frame = 4
+
+[node name="Sprite2D14" type="Sprite2D" parent="."]
+position = Vector2(235, 419)
+texture = ExtResource("5_m5r0l")
+hframes = 10
+vframes = 10
+frame = 2
+
+[node name="Sprite2D15" type="Sprite2D" parent="."]
+position = Vector2(119, 517)
+texture = ExtResource("5_m5r0l")
+hframes = 10
+vframes = 10
+
+[node name="Sprite2D16" type="Sprite2D" parent="."]
+position = Vector2(79, 418)
+texture = ExtResource("5_m5r0l")
+hframes = 10
+vframes = 10
+
+[node name="Sprite2D18" type="Sprite2D" parent="."]
+position = Vector2(618, 394)
+texture = ExtResource("5_m5r0l")
+hframes = 10
+vframes = 10
+frame = 1
+
+[node name="Sprite2D22" type="Sprite2D" parent="."]
+position = Vector2(1006, 135)
+texture = ExtResource("5_m5r0l")
+hframes = 10
+vframes = 10
+frame = 4
+
+[node name="Sprite2D25" type="Sprite2D" parent="."]
+position = Vector2(816, 442)
+texture = ExtResource("5_m5r0l")
+hframes = 10
+vframes = 10
+
+[node name="Sprite2D17" type="Sprite2D" parent="."]
+position = Vector2(225, 527)
+texture = ExtResource("5_m5r0l")
+hframes = 10
+vframes = 10
+frame = 2
+
+[node name="Sprite2D19" type="Sprite2D" parent="."]
+position = Vector2(590, 492)
+texture = ExtResource("5_m5r0l")
+hframes = 10
+vframes = 10
+frame = 4
+
+[node name="Sprite2D20" type="Sprite2D" parent="."]
+position = Vector2(709, 410)
+texture = ExtResource("5_m5r0l")
+hframes = 10
+vframes = 10
+frame = 3
+
+[node name="Sprite2D21" type="Sprite2D" parent="."]
+position = Vector2(852, 204)
+texture = ExtResource("5_m5r0l")
+hframes = 10
+vframes = 10
+
+[node name="Sprite2D23" type="Sprite2D" parent="."]
+position = Vector2(1051, 261)
+texture = ExtResource("5_m5r0l")
+hframes = 10
+vframes = 10
+frame = 4
+
+[node name="Sprite2D24" type="Sprite2D" parent="."]
+position = Vector2(939, 368)
+texture = ExtResource("5_m5r0l")
+hframes = 10
+vframes = 10
+
+[connection signal="button_up" from="StartButton" to="." method="_on_start_button_button_up"]

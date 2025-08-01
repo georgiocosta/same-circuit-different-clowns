@@ -107,6 +107,7 @@ visible = false
 mesh = SubResource("SphereMesh_wlaqo")
 
 [node name="Pivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.166275, 0)
 top_level = true
 script = ExtResource("4_6ecxx")
 
@@ -117,7 +118,6 @@ player = NodePath("../..")
 
 [node name="Sprite3D" type="Sprite3D" parent="Pivot"]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.138015, 0)
 texture = ExtResource("3_t8g1i")
 hframes = 2
 
