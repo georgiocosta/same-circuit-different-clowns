@@ -1,5 +1,7 @@
 extends Control
 
+@onready var clown_thumb_container = %ClownThumbContainer
+
 var is_paused = false
 
 var music

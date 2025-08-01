@@ -29,15 +29,6 @@ func _ready():
 	player.on_land.connect(quiet_honk)
 	await get_tree().create_timer(.1).timeout
 	add_clown(ClownDB.clowns[4])
-	add_clown(ClownDB.clowns[4])
-	add_clown(ClownDB.clowns[4])
-	add_clown(ClownDB.clowns[4])
-	add_clown(ClownDB.clowns[4])
-	add_clown(ClownDB.clowns[4])
-	add_clown(ClownDB.clowns[4])
-	add_clown(ClownDB.clowns[4])
-	add_clown(ClownDB.clowns[4])
-	add_clown(ClownDB.clowns[4])
 
 func _process(delta):
 	if time >= 0:
@@ -63,8 +54,6 @@ func _process(delta):
 		display_game_over()
 
 func add_clown(clown_data):
-	clownt += 1
-	
 	if clownt > max_clowns:
 		var surplus_clown = hud_clowns.get_children().pick_random()
 		remove_clown(surplus_clown)
@@ -91,6 +80,8 @@ func add_clown(clown_data):
 	hud_clown.ui = self
 	
 	Perks.call_perk(clown_data.perk_name, true)
+	
+	clownt += 1
 	
 	if clownt > 1:
 		show_new_clown_panel(clown_data)
@@ -136,6 +127,13 @@ func _set_clownt(value):
 	var shake_rate = (float(clownt) / float(max_clowns)) * 20
 	var shake_level = (float(clownt) / float(max_clowns)) * 15
 	%ClownterLabel.text = "  [shake rate=" + str(shake_rate) + " level=" + str(shake_level) + "]" + str(clownt) + "/" + str(max_clowns) + "[/shake]"
+	update_clown_thumbnails()
+
+func update_clown_thumbnails():
+	var i = 0
+	for clown in hud_clowns.get_children():
+		%PauseMenu.clown_thumb_container.get_children()[i].setup(clown.clown_data.copy())
+		i += 1
 
 func jump_hud_car():
 	%HUDCarAnimationPlayer.play("jump")

@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://cxj8l858cwg4"]
+[gd_scene load_steps=8 format=3 uid="uid://cxj8l858cwg4"]
 
 [ext_resource type="Script" path="res://UI/pause_menu.gd" id="1_scneq"]
 [ext_resource type="Theme" uid="uid://bvsponfjm57s" path="res://UI/label_theme.tres" id="1_u7gmd"]
 [ext_resource type="Shader" path="res://Shaders/posterize.gdshader" id="2_0cixs"]
 [ext_resource type="AudioStream" uid="uid://xb63rt0gdstm" path="res://Audio/SFX/pause.wav" id="4_hnv5b"]
 [ext_resource type="PackedScene" uid="uid://b7j170o36cg7u" path="res://UI/default_button.tscn" id="4_wexo1"]
+[ext_resource type="PackedScene" uid="uid://ba8ue2eytkvp3" path="res://UI/clown_thumbnail.tscn" id="5_45nsh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_124av"]
 shader = ExtResource("2_0cixs")
@@ -74,6 +75,54 @@ offset_bottom = -50.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "resume"
+
+[node name="ClownThumbContainer" type="GridContainer" parent="Container"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 60
+theme_override_constants/v_separation = 85
+columns = 5
+
+[node name="ClownThumbnail" parent="Container/ClownThumbContainer" instance=ExtResource("5_45nsh")]
+layout_mode = 2
+
+[node name="ClownThumbnail2" parent="Container/ClownThumbContainer" instance=ExtResource("5_45nsh")]
+layout_mode = 2
+
+[node name="ClownThumbnail3" parent="Container/ClownThumbContainer" instance=ExtResource("5_45nsh")]
+layout_mode = 2
+
+[node name="ClownThumbnail4" parent="Container/ClownThumbContainer" instance=ExtResource("5_45nsh")]
+layout_mode = 2
+
+[node name="ClownThumbnail5" parent="Container/ClownThumbContainer" instance=ExtResource("5_45nsh")]
+layout_mode = 2
+
+[node name="ClownThumbnail6" parent="Container/ClownThumbContainer" instance=ExtResource("5_45nsh")]
+layout_mode = 2
+
+[node name="ClownThumbnail7" parent="Container/ClownThumbContainer" instance=ExtResource("5_45nsh")]
+layout_mode = 2
+
+[node name="ClownThumbnail8" parent="Container/ClownThumbContainer" instance=ExtResource("5_45nsh")]
+layout_mode = 2
+
+[node name="ClownThumbnail9" parent="Container/ClownThumbContainer" instance=ExtResource("5_45nsh")]
+layout_mode = 2
+
+[node name="ClownThumbnail10" parent="Container/ClownThumbContainer" instance=ExtResource("5_45nsh")]
+layout_mode = 2
 
 [node name="PauseSound" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true

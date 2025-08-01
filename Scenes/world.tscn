@@ -1,7 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://7s7wdvn72hvs"]
+[gd_scene load_steps=11 format=3 uid="uid://7s7wdvn72hvs"]
 
 [ext_resource type="PackedScene" uid="uid://dk8tc37nspm1g" path="res://Entities/Player/player.tscn" id="2_5b6d7"]
 [ext_resource type="PackedScene" uid="uid://do875tvsu36it" path="res://UI/ui.tscn" id="3_pcm04"]
+[ext_resource type="PackedScene" uid="uid://crnrj5p1omo2m" path="res://Entities/lap_handler.tscn" id="3_xhaqb"]
 [ext_resource type="PackedScene" uid="uid://d1wxgcfeoysr" path="res://Entities/lap.tscn" id="4_1agw0"]
 [ext_resource type="PackedScene" uid="uid://cwxhhpego5h28" path="res://Entities/Clowns/clown.tscn" id="5_vyoll"]
 [ext_resource type="AudioStream" uid="uid://b2fueotnpxavr" path="res://Audio/SFX/Honks/468443__breviceps__squeaky-toy-1.wav" id="6_i7q5r"]
@@ -17,7 +18,7 @@ data = PackedVector3Array(-2.7932, 0, 2.7932, 2.7932, 0, -2.7932, 2.7932, 0, 2.7
 [node name="World" type="Node3D"]
 
 [node name="Player" parent="." instance=ExtResource("2_5b6d7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.493423, 1.16159, -55.4482)
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.493423, 1.16159, -55.4482)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 
@@ -26,13 +27,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.493423, 1.16159, -55.4482)
 [node name="UI" parent="." node_paths=PackedStringArray("player") instance=ExtResource("3_pcm04")]
 player = NodePath("../Player")
 
-[node name="Lap" parent="." instance=ExtResource("4_1agw0")]
-transform = Transform3D(0.862169, 0, 0.506621, 0, 1, 0, -0.506621, 0, 0.862169, 3.69011, 1.09769, 4.34184)
-visible = false
+[node name="LapHandler" parent="." instance=ExtResource("3_xhaqb")]
 
-[node name="Lap2" parent="." instance=ExtResource("4_1agw0")]
-transform = Transform3D(0.82381, 0, -0.566867, 0, 1, 0, 0.566867, 0, 0.82381, -1.13035, 19.513, 4.34184)
-visible = false
+[node name="Lap1" parent="LapHandler" instance=ExtResource("4_1agw0")]
+transform = Transform3D(-0.0699074, 0, 0.999747, 0, 1, 0, -3.10921, 0, -0.0224783, 7.39958, 0.208362, -61.7228)
+
+[node name="Lap2" parent="LapHandler" instance=ExtResource("4_1agw0")]
+transform = Transform3D(-0.0699074, 0, 0.999747, 0, 1, 0, -3.10921, 0, -0.0224783, 7.39958, 0.226462, 55.9478)
 
 [node name="Clown" parent="." instance=ExtResource("5_vyoll")]
 transform = Transform3D(0.862169, 0, 0.506621, 0, 1, 0, -0.506621, 0, 0.862169, 3.69011, 2.13398, -3.53009)
@@ -131,6 +132,7 @@ stream = ExtResource("7_34ujk")
 autoplay = true
 bus = &"Music"
 
+[editable path="LapHandler/Lap1"]
 [editable path="Clown"]
 [editable path="Clown4"]
 [editable path="Clown7"]
