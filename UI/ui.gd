@@ -25,6 +25,8 @@ func _ready():
 	last_tick = Time.get_ticks_msec()
 	clown_panel_position = new_clown_panel.position
 	player.on_jump.connect(jump_hud_car)
+	player.on_jump.connect(quiet_honk)
+	player.on_land.connect(quiet_honk)
 	await get_tree().create_timer(.1).timeout
 	add_clown(ClownDB.clowns[1])
 
@@ -126,3 +128,10 @@ func _set_clownt(value):
 
 func jump_hud_car():
 	%HUDCarAnimationPlayer.play("jump")
+	for clown in hud_clowns.get_children():
+		clown.linear_velocity.y -= 1000
+
+func quiet_honk():
+	for clown in hud_clowns.get_children():
+		clown.quiet_honk.play()
+		clown.pulse_sprite()

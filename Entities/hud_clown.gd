@@ -46,12 +46,7 @@ func _on_area_2d_input_event(viewport, event, shape_idx):
 	elif event is InputEventMouseMotion and !focus:
 		focus = true
 		%QuietHonk.play()
-		var tween = get_tree().create_tween()
-		tween.tween_property(sprite, "scale", Vector2.ONE * 0.95, .05).set_trans(Tween.TRANS_ELASTIC)
-		tween.tween_property(sprite, "scale", Vector2.ONE * 1.05, .1).set_trans(Tween.TRANS_ELASTIC)
-		#tween.tween_interval(.1)
-		tween.tween_property(sprite, "scale", Vector2.ONE * 1, .05).set_trans(Tween.TRANS_ELASTIC)
-		await tween.finished
+		pulse_sprite()
 
 func _set_dragging(is_dragging):
 	print("dragging: " + str(is_dragging))
@@ -69,6 +64,14 @@ func check_in_car():
 	ui.remove_clown(self)
 	Global.discard_clown(clown_data)
 	queue_free()
+
+func pulse_sprite():
+	var tween = get_tree().create_tween()
+	tween.tween_property(sprite, "scale", Vector2.ONE * 0.95, .05).set_trans(Tween.TRANS_ELASTIC)
+	tween.tween_property(sprite, "scale", Vector2.ONE * 1.05, .1).set_trans(Tween.TRANS_ELASTIC)
+	#tween.tween_interval(.1)
+	tween.tween_property(sprite, "scale", Vector2.ONE * 1, .05).set_trans(Tween.TRANS_ELASTIC)
+	await tween.finished
 
 func _on_area_2d_mouse_exited():
 	focus = false

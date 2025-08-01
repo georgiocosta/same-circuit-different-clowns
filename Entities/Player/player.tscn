@@ -144,7 +144,7 @@ bus = &"SFX"
 [node name="MotorSound" type="AudioStreamPlayer" parent="Sounds"]
 unique_name_in_owner = true
 stream = ExtResource("8_eiqbc")
-volume_db = -30.0
+volume_db = -50.0
 autoplay = true
 bus = &"SFX"
 

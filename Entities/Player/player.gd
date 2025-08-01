@@ -15,6 +15,7 @@ var steer_turn_limit = 0.75
 var jump_force = 2000.0
 var squash_speed = 5.0
 var brake_force = 0.975
+var offroad_speed = .25
 
 var max_jumps = 0
 var jumps = max_jumps
@@ -23,7 +24,11 @@ var jumps = max_jumps
 var steer_direction = 0.0
 var drive_direction = 0.0
 
+var is_grounded = true
+var is_off_road = false
+
 signal on_jump
+signal on_land
 
 func _ready():
 	pass
@@ -46,8 +51,11 @@ func _physics_process(delta):
 	update_sprite(delta)
 
 func accelerate(drive_direction, delta):
-	apply_central_force(pivot.global_basis.z * drive_direction * acceleration)
-	%MotorSound.volume_db = lerp(%MotorSound.volume_db, -30 + clampf(abs(drive_direction) * linear_velocity.length() * 5, 0, 20), delta)
+	var drive_force = pivot.global_basis.z * drive_direction * acceleration
+	if is_off_road:
+		drive_force *= offroad_speed
+	apply_central_force(drive_force)
+	%MotorSound.volume_db = lerp(%MotorSound.volume_db, -50 + clampf(abs(drive_direction) * linear_velocity.length() * 5, 0, 20), delta)
 	%MotorSound.pitch_scale = lerp(%MotorSound.pitch_scale, clampf(linear_velocity.length() * 10 / acceleration, .5, 1.5),delta)
 
 func brake(delta):
@@ -82,10 +90,24 @@ func update_sprite(delta):
 	sprite.global_position = global_position
 	
 	if !%GroundRay.is_colliding():
+		is_grounded = false
 		sprite.scale.x = lerp(sprite.scale.x, 1 / clampf(abs(linear_velocity.y), .8, 1.5), delta * squash_speed)
 		sprite.scale.y = lerp(sprite.scale.y, 1 * clampf(abs(linear_velocity.y), .8, 1.5), delta * squash_speed)
 	else:
+		if !is_grounded:
+			on_land.emit()
 		jumps = max_jumps
+		is_grounded = true
+		
+		if %GroundRay.get_collider().is_in_group("offroad"):
+			if !is_off_road:
+				print("off road")
+				linear_velocity.x *= offroad_speed
+				linear_velocity.z *= offroad_speed
+				angular_velocity = Vector3.ZERO
+			is_off_road = true
+		else:
+			is_off_road = false
 		#sprite.global_basis.y = %GroundRay.get_collision_normal()
 		#sprite.basis = Basis(Quaternion(sprite.basis.y, %GroundRay.get_collision_normal()) * sprite.basis.get_rotation_quaternion())
 		
