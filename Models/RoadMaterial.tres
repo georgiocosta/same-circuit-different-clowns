@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://bukybm8maq5ld"]
+
+[ext_resource type="Texture2D" uid="uid://cgidr2kh3c01y" path="res://Models/tutorial_mesh_tut_roat_texture.png" id="1_bkc53"]
+
+[resource]
+resource_name = "RoadMaterial"
+cull_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("1_bkc53")
+texture_filter = 0

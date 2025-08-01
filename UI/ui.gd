@@ -28,7 +28,16 @@ func _ready():
 	player.on_jump.connect(quiet_honk)
 	player.on_land.connect(quiet_honk)
 	await get_tree().create_timer(.1).timeout
-	add_clown(ClownDB.clowns[1])
+	add_clown(ClownDB.clowns[4])
+	add_clown(ClownDB.clowns[4])
+	add_clown(ClownDB.clowns[4])
+	add_clown(ClownDB.clowns[4])
+	add_clown(ClownDB.clowns[4])
+	add_clown(ClownDB.clowns[4])
+	add_clown(ClownDB.clowns[4])
+	add_clown(ClownDB.clowns[4])
+	add_clown(ClownDB.clowns[4])
+	add_clown(ClownDB.clowns[4])
 
 func _process(delta):
 	if time >= 0:
@@ -82,7 +91,9 @@ func add_clown(clown_data):
 	hud_clown.ui = self
 	
 	Perks.call_perk(clown_data.perk_name, true)
-	#show_new_clown_panel(clown_data)
+	
+	if clownt > 1:
+		show_new_clown_panel(clown_data)
 
 func remove_clown(clown):
 	clownt -= 1
@@ -94,19 +105,19 @@ func show_new_clown_panel(clown_data):
 		new_clown_panel.position = clown_panel_position + Vector2(1000, 0)
 		%NewClownLabel.text = " [pulse freq=5.0 color=#ffffffCC ease=-2.0]got " + clown_data.clown_name + "!![/pulse]"
 		%NewClownSprite.frame = clown_data.sprite_atlas
-		%NewClownDesc.text = " " + clown_data.perk_description
+		%NewClownDesc.text = " [center]" + clown_data.perk_description + "[/center]"
 		%NewClownDesc.visible_ratio = 0
 		
 		#tween in
 		var clown_panel_tween = get_tree().create_tween()
 		clown_panel_tween.parallel().tween_property(new_clown_panel, "position", clown_panel_position, .5).set_trans(Tween.TRANS_ELASTIC)
-		clown_panel_tween.parallel().tween_property(Engine, "time_scale", 0.5, .5)
+		clown_panel_tween.parallel().tween_property(Engine, "time_scale", 0.1, .5)
 		await clown_panel_tween.finished
 		
 		var clown_desc_tween = get_tree().create_tween()
-		clown_desc_tween.tween_property(%NewClownDesc, "visible_ratio", 1, .25)
+		clown_desc_tween.tween_property(%NewClownDesc, "visible_ratio", 1, .025)
 		
-		await get_tree().create_timer(1).timeout
+		await get_tree().create_timer(.075).timeout
 		
 		#tween out
 		var clown_panel_tween_out = get_tree().create_tween()

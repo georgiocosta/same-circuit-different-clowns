@@ -6,6 +6,10 @@ Running list of assets - come back later and cull
 		* Mouseover by ryusa - https://freesound.org/people/ryusa/sounds/467560/
 		* boing by suzenako - https://freesound.org/people/suzenako/sounds/537060/
 		* cartoon_siren_whistle_001.wav by soundscalpel.com - https://freesound.org/people/soundscalpel.com/sounds/110390/
+		* Balloon Deflate by Ow.ethan.james - https://freesound.org/people/Ow.ethan.james/sounds/765811/
+		
+	Music
+		* Super Circus by Kevin MacLeod
 		
 	Fonts
 		* Mitochondria by Dino Raz - https://www.dafont.com/mitochondria.font (NOT MONOSPACE)

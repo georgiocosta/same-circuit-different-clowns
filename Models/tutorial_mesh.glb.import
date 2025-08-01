@@ -31,9 +31,13 @@ animation/remove_immutable_tracks=true
 import_script/path=""
 _subresources={
 "materials": {
+"OffRoadMaterial": {
+"use_external/enabled": true,
+"use_external/path": "res://Models/OffRoadMaterial.tres"
+},
 "RoadMaterial": {
 "use_external/enabled": true,
-"use_external/path": ""
+"use_external/path": "res://Models/RoadMaterial.tres"
 }
 }
 }

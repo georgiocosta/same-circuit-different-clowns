@@ -2,6 +2,8 @@ extends Node
 
 signal _lap_time_bonus(call)
 signal _extra_jump(call)
+signal _friction_down(call)
+signal _speed_up(call)
 
 func call_perk(perk, call):
 	var callable = Callable(self, perk)
@@ -10,9 +12,22 @@ func call_perk(perk, call):
 #001 - extra 30 sec per lap
 func lap_time_bonus(call):
 	_lap_time_bonus.emit(call)
-	print("lap_time_bonus")
+	#print("lap_time_bonus")
 	
 #002 - player gets an extra jump
 func extra_jump(call):
 	_extra_jump.emit(call)
-	print("extra jump")
+	#print("extra jump")
+
+#003 - halves player friction
+func friction_down(call):
+	_friction_down.emit(call)
+	#print("friction down")
+
+#004 - does nothing
+func nothing(call):
+	pass
+
+#005 - 10% extra speed
+func speed_up(call):
+	_speed_up.emit(call)

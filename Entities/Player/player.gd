@@ -8,7 +8,7 @@ extends RigidBody3D
 @onready var animation_player = %AnimationPlayer
 
 #car properties
-var acceleration = 35.0 / 2
+var acceleration = 35.0
 var steering = 18.0
 var steer_speed = .01
 var steer_turn_limit = 0.75
@@ -17,8 +17,10 @@ var squash_speed = 5.0
 var brake_force = 0.975
 var offroad_speed = .25
 
+#perk-based properties
 var max_jumps = 0
 var jumps = max_jumps
+var speed_mult = 1
 
 #input variables
 var steer_direction = 0.0
@@ -26,6 +28,9 @@ var drive_direction = 0.0
 
 var is_grounded = true
 var is_off_road = false
+
+var shake_amount = 0
+var is_shaking = false
 
 signal on_jump
 signal on_land
@@ -51,7 +56,7 @@ func _physics_process(delta):
 	update_sprite(delta)
 
 func accelerate(drive_direction, delta):
-	var drive_force = pivot.global_basis.z * drive_direction * acceleration
+	var drive_force = pivot.global_basis.z * drive_direction * acceleration * speed_mult
 	if is_off_road:
 		drive_force *= offroad_speed
 	apply_central_force(drive_force)
@@ -59,8 +64,14 @@ func accelerate(drive_direction, delta):
 	%MotorSound.pitch_scale = lerp(%MotorSound.pitch_scale, clampf(linear_velocity.length() * 10 / acceleration, .5, 1.5),delta)
 
 func brake(delta):
+	if Input.is_action_just_pressed("brake"):
+		%BrakeSound.play()
+		shake(1.89, .05)
 	if Input.is_action_pressed("brake"):
 		linear_velocity *= brake_force
+	else:
+		%BrakeSound.stop()
+		is_shaking = false
 
 func steer(steer_direction):
 	#print(linear_velocity.length() / acceleration)
@@ -88,6 +99,9 @@ func update_sprite(delta):
 	#if %GroundRay.is_colliding():
 	#	sprite.global_basis.y = %GroundRay.get_collision_normal()
 	sprite.global_position = global_position
+	
+	if is_shaking:
+		sprite.global_position += Vector3(randf_range(-1, 1) * shake_amount, randf_range(-1, 1) * shake_amount, 0)
 	
 	if !%GroundRay.is_colliding():
 		is_grounded = false
@@ -118,3 +132,9 @@ func update_sprite(delta):
 		
 		sprite.scale.x = lerp(sprite.scale.x, 1.0, delta * squash_speed)
 		sprite.scale.y = lerp(sprite.scale.y, 1.0, delta * squash_speed)
+
+func shake(time : float, amount : float):
+	shake_amount = amount
+	is_shaking = true
+	await get_tree().create_timer(time).timeout
+	is_shaking = false
