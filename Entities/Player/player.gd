@@ -16,6 +16,9 @@ var jump_force = 2000.0
 var squash_speed = 5.0
 var brake_force = 0.975
 
+var max_jumps = 0
+var jumps = max_jumps
+
 #input variables
 var steer_direction = 0.0
 var drive_direction = 0.0
@@ -67,7 +70,8 @@ func steer(steer_direction):
 		animation_player.play("idle")
 
 func jump():
-	if Input.is_action_just_pressed("jump") and %GroundRay.is_colliding():
+	if Input.is_action_just_pressed("jump") and (%GroundRay.is_colliding() or jumps > 0):
+		jumps -= 1
 		apply_central_force(%GroundRay.get_collision_normal() * jump_force)
 		[%Boing1, %Boing2].pick_random().play()
 		on_jump.emit()
@@ -81,6 +85,7 @@ func update_sprite(delta):
 		sprite.scale.x = lerp(sprite.scale.x, 1 / clampf(abs(linear_velocity.y), .8, 1.5), delta * squash_speed)
 		sprite.scale.y = lerp(sprite.scale.y, 1 * clampf(abs(linear_velocity.y), .8, 1.5), delta * squash_speed)
 	else:
+		jumps = max_jumps
 		#sprite.global_basis.y = %GroundRay.get_collision_normal()
 		#sprite.basis = Basis(Quaternion(sprite.basis.y, %GroundRay.get_collision_normal()) * sprite.basis.get_rotation_quaternion())
 		

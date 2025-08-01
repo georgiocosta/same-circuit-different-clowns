@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://dk8tc37nspm1g"]
+[gd_scene load_steps=18 format=3 uid="uid://dk8tc37nspm1g"]
 
 [ext_resource type="Script" path="res://Entities/Player/player.gd" id="1_0eppl"]
 [ext_resource type="Texture2D" uid="uid://drvg8dqmqcp1d" path="res://icon.svg" id="2_odbik"]
@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://cxc0t6q264jyr" path="res://Audio/SFX/537060__suzenako__boing-01.mp3" id="6_2cfw1"]
 [ext_resource type="AudioStream" uid="uid://8x8wag4yel6t" path="res://Audio/SFX/537060__suzenako__boing-02.mp3" id="7_6tnw2"]
 [ext_resource type="AudioStream" uid="uid://crr7vppd0uuca" path="res://Audio/SFX/tone.mp3" id="8_eiqbc"]
+[ext_resource type="Script" path="res://Entities/Player/player_perks.gd" id="9_wap1t"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_48mol"]
 
@@ -146,5 +147,9 @@ stream = ExtResource("8_eiqbc")
 volume_db = -30.0
 autoplay = true
 bus = &"SFX"
+
+[node name="PlayerPerks" type="Node" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("9_wap1t")
+player = NodePath("..")
 
 [editable path="Pivot/Camera"]

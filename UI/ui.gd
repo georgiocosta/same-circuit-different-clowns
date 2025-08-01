@@ -79,10 +79,12 @@ func add_clown(clown_data):
 	hud_clown.global_position = %HUDCar.global_position + %HUDCar.size / 2
 	hud_clown.ui = self
 	
+	Perks.call_perk(clown_data.perk_name, true)
 	#show_new_clown_panel(clown_data)
 
 func remove_clown(clown):
 	clownt -= 1
+	Perks.call_perk(clown.clown_data.copy().perk_name, false)
 
 func show_new_clown_panel(clown_data):
 	if new_clown_panel.visible == false:

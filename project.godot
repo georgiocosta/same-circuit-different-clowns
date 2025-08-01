@@ -19,6 +19,7 @@ config/icon="res://Sprites/gmtk-game-jam-2025-icon.png"
 
 Global="*res://Global.gd"
 ClownDB="*res://Entities/Clowns/ClownDB.gd"
+Perks="*res://Perks.gd"
 
 [display]
 
