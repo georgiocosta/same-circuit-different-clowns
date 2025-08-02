@@ -6,6 +6,7 @@ func _ready():
 	Perks._extra_jump.connect(extra_jump)
 	Perks._friction_down.connect(friction_down)
 	Perks._speed_up.connect(speed_up)
+	Perks._double_weight.connect(double_weight)
 
 func extra_jump(call):
 	if call:
@@ -24,3 +25,9 @@ func speed_up(call):
 		player.speed_mult += .1
 	else:
 		player.speed_mult -= .1
+
+func double_weight(call):
+	if call:
+		player.weight += 1
+	else:
+		player.weight -= 1

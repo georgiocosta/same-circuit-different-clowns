@@ -22,6 +22,7 @@ var offroad_speed = .25
 var max_jumps = 0
 var jumps = max_jumps
 var speed_mult = 1
+var weight = 1
 
 #input variables
 var steer_direction = 0.0
@@ -109,7 +110,7 @@ func steer(steer_direction, delta):
 func jump():
 	if Input.is_action_just_pressed("jump") and (%GroundRay.is_colliding() or jumps > 0):
 		jumps -= 1
-		apply_central_force(%GroundRay.get_collision_normal() * jump_force)
+		apply_central_force(%GroundRay.get_collision_normal() * jump_force / weight)
 		[%Boing1, %Boing2].pick_random().play()
 		on_jump.emit()
 

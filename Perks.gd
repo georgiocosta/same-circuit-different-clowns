@@ -5,6 +5,8 @@ signal _extra_jump(call)
 signal _friction_down(call)
 signal _speed_up(call)
 
+signal _double_weight(call)
+
 func call_perk(perk, call):
 	var callable = Callable(self, perk)
 	callable.call(call)
@@ -33,6 +35,12 @@ func speed_up(call):
 	_speed_up.emit(call)
 
 #006 - Copy all other abilities
+
+#007
+
+#008 - Double weight
+func double_weight(call):
+	_double_weight.emit(call)
 
 #011 - Jester 1
 #012 - Jester 2
