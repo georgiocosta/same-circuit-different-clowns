@@ -54,7 +54,9 @@ func _process(delta):
 		display_game_over()
 
 func add_clown(clown_data):
-	if clownt + 1 > max_clowns:
+	clownt += 1
+	
+	if clownt > max_clowns:
 		var surplus_clown = hud_clowns.get_children().pick_random()
 		remove_clown(surplus_clown)
 		Global.discard_clown(surplus_clown.clown_data)
@@ -81,13 +83,15 @@ func add_clown(clown_data):
 	
 	Perks.call_perk(clown_data.perk_name, true)
 	
-	clownt += 1
+	if clownt <= max_clowns:
+		update_clown_thumbnails()
 	
 	if clownt > 1:
 		show_new_clown_panel(clown_data)
 
 func remove_clown(clown):
 	clownt -= 1
+	update_clown_thumbnails()
 	Perks.call_perk(clown.clown_data.copy().perk_name, false)
 	if clownt <= 0:
 		await clown.tree_exited
@@ -130,8 +134,6 @@ func _set_clownt(value):
 	var shake_rate = (float(clownt) / float(max_clowns)) * 20
 	var shake_level = (float(clownt) / float(max_clowns)) * 15
 	%ClownterLabel.text = "  [center][shake rate=" + str(shake_rate) + " level=" + str(shake_level) + "]" + str(clownt) + "/" + str(max_clowns) + "[/shake][/center]"
-	if clownt <= max_clowns:
-		update_clown_thumbnails()
 
 func update_clown_thumbnails():
 	for i in range(0, max_clowns):

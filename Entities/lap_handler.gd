@@ -32,7 +32,7 @@ func send_in_the_clowns(lap):
 		get_parent().add_child(clown)
 		var clown_data = clown_queue.pop_front()
 		clown.clown_data = clown_data.copy()
-		clown.global_position = clown_spawn.global_position + Global.random_direction() * 25
+		clown.global_position = clown_spawn.global_position + Global.random_direction() * 12.5
 
 func init_clown_queue():
 	clown_queue = ClownDB.clowns.duplicate()

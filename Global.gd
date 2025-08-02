@@ -2,19 +2,17 @@ extends Node
 
 var dragging = false
 
-var player
+
 
 const CLOWN = preload("res://Entities/Clowns/clown.tscn")
 
-# Called when the node enters the scene tree for the first time.
-func _ready():
-	player = get_tree().get_first_node_in_group("player")
-
 func discard_clown(clown_data):
+	var player = get_tree().get_first_node_in_group("player")
 	var clown = CLOWN.instantiate()
 	player.get_parent().add_child(clown)
 	clown.clown_data = clown_data.copy()
 	clown.global_position = player.global_position + random_direction() * 3
+	clown.pickup_area.monitoring = false
 	
 	clown.sprite.scale = Vector3.ZERO
 	clown.sprite.global_position = player.global_position

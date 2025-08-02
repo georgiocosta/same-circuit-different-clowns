@@ -4,6 +4,7 @@ var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 @onready var sprite = $Sprite3D
 @onready var honk = %Honk
+@onready var pickup_area = %PickupArea
 
 #clown properties
 @export var clown_name : String
@@ -53,4 +54,5 @@ func _on_pickup_area_body_entered(body):
 		await honk.finished
 		call_deferred("queue_free")
 
-
+func _on_pickup_timer_timeout():
+	pickup_area.monitoring = true

@@ -9,7 +9,7 @@
 size = Vector3(0.5, 0.75, 0.5)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ddd3x"]
-radius = 1.5
+radius = 3.0
 
 [node name="Clown" type="CharacterBody3D"]
 script = ExtResource("1_x1bro")
@@ -29,6 +29,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0540913, 0)
 shape = SubResource("BoxShape3D_f51wp")
 
 [node name="PickupArea" type="Area3D" parent="."]
+unique_name_in_owner = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PickupArea"]
 shape = SubResource("SphereShape3D_ddd3x")
@@ -44,4 +45,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.26, 0)
 axis = 1
 texture = ExtResource("4_fefoq")
 
+[node name="PickupTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
 [connection signal="body_entered" from="PickupArea" to="." method="_on_pickup_area_body_entered"]
+[connection signal="timeout" from="PickupTimer" to="." method="_on_pickup_timer_timeout"]

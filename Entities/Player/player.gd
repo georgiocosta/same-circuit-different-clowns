@@ -85,23 +85,23 @@ func steer(steer_direction, delta):
 	#print(steer_direction)
 	if steer_direction:
 		steering = move_toward(steering, steer_direction * steer_speed, steer_acceleration * delta)
-		await get_tree().create_timer(0.4).timeout
+		#await get_tree().create_timer(0.4).timeout
 		if abs(steering) > (steer_speed * .25):
 			is_shaking = true
 			shake_amount = TURN_SHAKE_AMOUNT
 			animation_player.play("turn_hard")
-		else:
+		elif abs(steering) > (steer_speed * .025):
 			animation_player.play("turn")
-			if !Input.is_action_pressed("brake"):
-				is_shaking = false
-		if steer_direction < 0:
-			sprite.flip_h = true
-		else:
-			sprite.flip_h = false
+			if steer_direction < 0:
+				sprite.flip_h = true
+			else:
+				sprite.flip_h = false
 	else:
 		steering = 0
-		await get_tree().create_timer(0.4).timeout
+		#await get_tree().create_timer(0.4).timeout
 		animation_player.play("idle")
+		if !Input.is_action_pressed("brake"):
+			is_shaking = false
 	pivot.rotation.y += steering
 	apply_central_force(-pivot.global_basis.x * steering * 500)
 	#print(pivot.rotation.y)

@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://Entities/Player/player.gd" id="1_0eppl"]
 [ext_resource type="Texture2D" uid="uid://drvg8dqmqcp1d" path="res://icon.svg" id="2_odbik"]
-[ext_resource type="Texture2D" uid="uid://dtqjg0yfe8gdg" path="res://Sprites/player.png" id="3_t8g1i"]
 [ext_resource type="Script" path="res://Entities/Player/pivot.gd" id="4_6ecxx"]
+[ext_resource type="Texture2D" uid="uid://cowtmqhrlgn2r" path="res://Sprites/car2.png" id="5_ecjaj"]
 [ext_resource type="PackedScene" uid="uid://bpmitu4i2thnm" path="res://Entities/Player/camera.tscn" id="5_riwar"]
 [ext_resource type="AudioStream" uid="uid://cxc0t6q264jyr" path="res://Audio/SFX/537060__suzenako__boing-01.mp3" id="6_2cfw1"]
 [ext_resource type="AudioStream" uid="uid://8x8wag4yel6t" path="res://Audio/SFX/537060__suzenako__boing-02.mp3" id="7_6tnw2"]
@@ -138,7 +138,7 @@ player = NodePath("../..")
 
 [node name="Sprite3D" type="Sprite3D" parent="Pivot"]
 unique_name_in_owner = true
-texture = ExtResource("3_t8g1i")
+texture = ExtResource("5_ecjaj")
 hframes = 3
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Pivot/Sprite3D"]

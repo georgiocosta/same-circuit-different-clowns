@@ -11,6 +11,7 @@ var prev_timescale = 1
 
 func _ready():
 	music = get_tree().get_first_node_in_group("music")
+	get_viewport().focus_exited.connect(focus_lost)
 	for clown_thumb in clown_thumb_container.get_children():
 		clown_thumb.clown_panel_clicked.connect(setup_clown_panel)
 
@@ -70,3 +71,7 @@ func setup_clown_panel(clown_data, origin):
 	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween.parallel().tween_property(clown_panel, "scale", Vector2.ONE, .2).set_trans(Tween.TRANS_ELASTIC)
 	tween.parallel().tween_property(clown_panel, "position", Vector2(500, 225), .2).set_trans(Tween.TRANS_ELASTIC)
+
+func focus_lost():
+	if !is_paused:
+		pause()
