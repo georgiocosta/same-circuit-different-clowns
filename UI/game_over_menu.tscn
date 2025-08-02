@@ -46,16 +46,16 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
-layout_mode = 2
-offset_left = 341.0
-offset_top = 236.0
-offset_right = 810.0
-offset_bottom = 412.0
-
-[node name="Label" type="RichTextLabel" parent="CenterContainer/VBoxContainer"]
+[node name="GameOverLabel" type="RichTextLabel" parent="CenterContainer"]
 custom_minimum_size = Vector2(0, 80)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -234.5
+offset_right = 234.5
+offset_bottom = 160.0
+grow_horizontal = 2
 size_flags_vertical = 6
 theme = ExtResource("2_a2y55")
 theme_override_constants/outline_size = 15
@@ -64,9 +64,70 @@ bbcode_enabled = true
 text = " [wave amp=5.0 freq=5.0 connected=1][center]game over[/center][/wave]"
 fit_content = true
 
-[node name="RestartButton" parent="CenterContainer/VBoxContainer" instance=ExtResource("4_2jh80")]
+[node name="Records" type="VBoxContainer" parent="CenterContainer"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -133.0
+offset_right = 100.0
+offset_bottom = 133.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RecordLabel" type="RichTextLabel" parent="CenterContainer/Records"]
+custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
+theme = ExtResource("2_a2y55")
+bbcode_enabled = true
+text = "[center]00:00:00"
+
+[node name="RecordLabel2" type="RichTextLabel" parent="CenterContainer/Records"]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme = ExtResource("2_a2y55")
+bbcode_enabled = true
+text = "[center]00:00:00"
+
+[node name="RecordLabel3" type="RichTextLabel" parent="CenterContainer/Records"]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme = ExtResource("2_a2y55")
+bbcode_enabled = true
+text = "[center]00:00:00"
+
+[node name="RecordLabel4" type="RichTextLabel" parent="CenterContainer/Records"]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme = ExtResource("2_a2y55")
+bbcode_enabled = true
+text = "[center]00:00:00"
+
+[node name="RecordLabel5" type="RichTextLabel" parent="CenterContainer/Records"]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme = ExtResource("2_a2y55")
+bbcode_enabled = true
+text = "[center]00:00:00"
+
+[node name="RestartButton" parent="CenterContainer" instance=ExtResource("4_2jh80")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -234.5
+offset_top = -72.0
+offset_right = 234.5
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 0
 text = "restart?"
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
-[connection signal="button_up" from="CenterContainer/VBoxContainer/RestartButton" to="." method="_on_restart_button_button_up"]
+[connection signal="button_up" from="CenterContainer/RestartButton" to="." method="_on_restart_button_button_up"]

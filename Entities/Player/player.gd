@@ -66,8 +66,8 @@ func accelerate(drive_direction, delta):
 	if is_off_road:
 		drive_force *= offroad_speed
 	apply_central_force(drive_force)
-	%MotorSound.volume_db = lerp(%MotorSound.volume_db, -50 + clampf(abs(drive_direction) * linear_velocity.length() * 5, 0, 20), delta)
-	%MotorSound.pitch_scale = lerp(%MotorSound.pitch_scale, clampf(linear_velocity.length() * 10 / acceleration, .5, 1.5),delta)
+	%MotorSound.volume_db = lerp(%MotorSound.volume_db, -50 + clampf(abs(drive_direction) * linear_velocity.length() * 3.75, 0, 15), delta)
+	%MotorSound.pitch_scale = lerp(%MotorSound.pitch_scale, clampf(Vector2(linear_velocity.x, linear_velocity.z).length() * 5 / acceleration, .5, 2),delta)
 
 func brake(delta):
 	if Input.is_action_just_pressed("brake"):
@@ -132,6 +132,7 @@ func update_sprite(delta):
 	else:
 		if !is_grounded:
 			on_land.emit()
+			%LandParticles.emitting = true
 		jumps = max_jumps
 		is_grounded = true
 		

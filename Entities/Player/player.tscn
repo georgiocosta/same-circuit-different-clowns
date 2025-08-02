@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://dk8tc37nspm1g"]
+[gd_scene load_steps=26 format=3 uid="uid://dk8tc37nspm1g"]
 
 [ext_resource type="Script" path="res://Entities/Player/player.gd" id="1_0eppl"]
 [ext_resource type="Texture2D" uid="uid://drvg8dqmqcp1d" path="res://icon.svg" id="2_odbik"]
@@ -39,7 +39,9 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_2fm86"]
 resource_name = "idle"
-length = 0.1
+length = 0.5
+loop_mode = 1
+step = 0.25
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -47,10 +49,10 @@ tracks/0/path = NodePath(".:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [0]
+"values": [0, 3, 0]
 }
 
 [sub_resource type="Animation" id="Animation_m3boe"]
@@ -112,6 +114,20 @@ orientation = 2
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pw82l"]
+load_path = "res://.godot/imported/particle.png-b9220a5251ac0fda38f88c50f91ea1c0.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g1bor"]
+transparency = 1
+shading_mode = 0
+albedo_texture = SubResource("CompressedTexture2D_pw82l")
+billboard_mode = 2
+billboard_keep_scale = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_hm0rg"]
+material = SubResource("StandardMaterial3D_g1bor")
+size = Vector2(0.25, 0.25)
+
 [node name="Player" type="RigidBody3D" node_paths=PackedStringArray("camera") groups=["player"]]
 mass = 2.5
 gravity_scale = 2.0
@@ -132,14 +148,16 @@ top_level = true
 script = ExtResource("4_6ecxx")
 
 [node name="Camera" parent="Pivot" node_paths=PackedStringArray("player") instance=ExtResource("5_riwar")]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0, 0)
 top_level = true
-offset = Vector3(0, 0.5, 2.5)
+offset = Vector3(0, 1, 1.5)
 player = NodePath("../..")
 
 [node name="Sprite3D" type="Sprite3D" parent="Pivot"]
 unique_name_in_owner = true
 texture = ExtResource("5_ecjaj")
 hframes = 3
+vframes = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Pivot/Sprite3D"]
 unique_name_in_owner = true
@@ -152,13 +170,32 @@ unique_name_in_owner = true
 
 [node name="CPUParticles3D" type="CPUParticles3D" parent="Pivot"]
 unique_name_in_owner = true
-transform = Transform3D(0.999436, 0, 0.0335913, 0, 1, 0, -0.0335913, 0, 0.999436, 0, -0.5, 0.75)
+transform = Transform3D(0.999436, 0, 0.0335913, 0, 1, 0, -0.0335913, 0, 0.999436, 0, -0.5, 0.25)
+emitting = false
 amount = 4
 lifetime = 0.3
 fixed_fps = 30
 local_coords = true
 mesh = SubResource("PlaneMesh_7xv34")
 direction = Vector3(1, 1, 1)
+gravity = Vector3(0, 4.9, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 2.0
+scale_amount_min = 0.0
+scale_amount_curve = SubResource("Curve_3lmv8")
+
+[node name="LandParticles" type="CPUParticles3D" parent="Pivot"]
+unique_name_in_owner = true
+transform = Transform3D(0.999436, 0, 0.0335913, 0, 1, 0, -0.0335913, 0, 0.999436, 0, -0.75, 0)
+emitting = false
+amount = 4
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 30
+local_coords = true
+mesh = SubResource("PlaneMesh_hm0rg")
+spread = 180.0
 gravity = Vector3(0, 4.9, 0)
 initial_velocity_min = 1.0
 initial_velocity_max = 2.0

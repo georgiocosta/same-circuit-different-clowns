@@ -11,7 +11,7 @@ const CLOWN = preload("res://Entities/Clowns/clown.tscn")
 
 #time variables
 var time = 90
-var time_offset
+var total_time = 0
 var last_tick
 
 var clownt = 0 : set = _set_clownt
@@ -21,7 +21,6 @@ var clown_panel_position
 
 func _ready():
 	%HUDCarAnimationPlayer.play("RESET")
-	time_offset = Time.get_ticks_msec()
 	last_tick = Time.get_ticks_msec()
 	clown_panel_position = new_clown_panel.position
 	player.on_jump.connect(jump_hud_car)
@@ -33,6 +32,8 @@ func _ready():
 func _process(delta):
 	if time >= 0:
 		time -= delta
+		total_time += delta
+		
 		var ms = fmod(time,1) * 1000
 		var seconds = fmod(time,60)
 		var minutes = fmod(time, 3600) / 60
@@ -133,7 +134,11 @@ func show_new_clown_panel(clown_data):
 		new_clown_panel.visible = false
 
 func display_game_over():
+	Global.record_times.append([total_time, "you"])
+	%GameOverMenu.record_times = Global.get_sorted_records()
+	
 	%GameOverMenu.visible = true
+	
 	get_tree().paused = true
 
 func _set_clownt(value):

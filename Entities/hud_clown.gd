@@ -44,6 +44,7 @@ func _on_area_2d_input_event(viewport, event, shape_idx):
 	#mouse drag
 	if event is InputEventMouseMotion and event.button_mask == 1 and !Global.dragging:
 		honk.play()
+		pulse_sprite()
 		dragging = true
 		global_position = event.global_position
 	elif event is InputEventMouseButton and event.button_mask == 0 and dragging:

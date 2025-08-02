@@ -2,6 +2,8 @@ extends Control
 
 @onready var center_container = %CenterContainer
 
+var record_times = []
+
 func _on_visibility_changed():
 	if visible == true:
 		modulate = Color(1,1,1,0)
@@ -10,6 +12,20 @@ func _on_visibility_changed():
 		tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 		tween.parallel().tween_property(self, "modulate", Color(1,1,1,1), .5).set_trans(Tween.TRANS_CUBIC)
 		tween.parallel().tween_property(center_container, "position", Vector2.ZERO, .5).set_trans(Tween.TRANS_CUBIC)
+		
+		var i = 0
+		
+		print(record_times)
+		
+		for record in record_times:
+			print(record)
+			var total_time = record[0]
+			var ms = fmod(total_time,1) * 1000
+			var seconds = fmod(total_time,60)
+			var minutes = fmod(total_time, 3600) / 60
+			var str_elapsed = "%02d:%02d:%03d - " % [minutes, seconds, ms]		
+			%Records.get_children()[i].text = "[center]" + str_elapsed + " - " + record[1] + "[/center]"
+			i += 1
 
 func _on_restart_button_button_up():
 	get_tree().paused = false
