@@ -53,9 +53,8 @@ func _process(delta):
 	if drive_direction > 0:
 		steer_direction *= -1
 		
-	%GroundRay.global_position = global_position
-	pivot.global_position.x = global_position.x
-	pivot.global_position.z = global_position.z
+	#%GroundRay.global_position = global_position
+	pivot.global_position = pivot.global_position.move_toward(global_position + Vector3(0, -0.166, 0), delta * 100)
 
 func _physics_process(delta):
 	brake(delta)
@@ -113,9 +112,9 @@ func steer(steer_direction, delta):
 func jump():
 	print(jumps)
 	if (Input.is_action_just_pressed("jump") or keep_jumping) and jumps > 0:
+		%GroundRay.enabled = false
 		jumps -= 1
 		%JumpCooldownTimer.start()
-		%GroundRay.enabled = false
 		apply_central_force(%GroundRay.get_collision_normal() * jump_force / weight)
 		[%Boing1, %Boing2].pick_random().play()
 		on_jump.emit()
@@ -123,7 +122,7 @@ func jump():
 func update_sprite(delta):
 	#if %GroundRay.is_colliding():
 	#	sprite.global_basis.y = %GroundRay.get_collision_normal()
-	sprite.global_position = global_position
+	sprite.global_position = global_position + Vector3(0, -.25, 0)
 	
 	if is_shaking:
 		sprite.global_position += Vector3(randf_range(-1, 1) * shake_amount, randf_range(-1, 1) * shake_amount, 0)
@@ -162,6 +161,9 @@ func update_sprite(delta):
 		
 		sprite.scale.x = lerp(sprite.scale.x, 1.0, delta * squash_speed)
 		sprite.scale.y = lerp(sprite.scale.y, 1.0, delta * squash_speed)
+		
+	if %ShadowRay.is_colliding():
+		%ShadowSprite.global_position.y = %ShadowRay.get_collision_point().y + .1
 
 func shake(time : float, amount : float):
 	shake_amount = amount
