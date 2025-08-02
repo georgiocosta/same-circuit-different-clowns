@@ -40,14 +40,14 @@ environment = SubResource("Environment_nlaij")
 [node name="UI" parent="." node_paths=PackedStringArray("player") instance=ExtResource("3_pcm04")]
 player = NodePath("../Player")
 
-[node name="LapHandler" parent="." instance=ExtResource("3_xhaqb")]
+[node name="LapHandler" parent="." groups=["lap_handler"] instance=ExtResource("3_xhaqb")]
 
 [node name="Lap1" parent="LapHandler" node_paths=PackedStringArray("clown_spawns") instance=ExtResource("4_1agw0")]
-transform = Transform3D(-0.0699074, 0, 0.999747, 0, 1, 0, -3.10921, 0, -0.0224783, 7.39958, 0.208362, -61.7228)
+transform = Transform3D(-0.0224783, 0, 0.999747, 0, 1, 0, -0.999747, 0, -0.0224783, 7.39958, 0.208362, -61.7228)
 clown_spawns = [NodePath("../../ClownSpawns/Lap1/Marker3D"), NodePath("../../ClownSpawns/Lap1/Marker3D2"), NodePath("../../ClownSpawns/Lap1/Marker3D3")]
 
 [node name="Lap2" parent="LapHandler" node_paths=PackedStringArray("clown_spawns") instance=ExtResource("4_1agw0")]
-transform = Transform3D(-0.0699074, 0, 0.999747, 0, 1, 0, -3.10921, 0, -0.0224783, 7.39958, 0.226462, 55.9478)
+transform = Transform3D(-0.0224783, 0, 0.999747, 0, 1, 0, -0.999747, 0, -0.0224783, 7.39958, 0.226462, 55.9478)
 clown_spawns = [NodePath("../../ClownSpawns/Lap2/Marker3D4"), NodePath("../../ClownSpawns/Lap2/Marker3D5"), NodePath("../../ClownSpawns/Lap2/Marker3D6")]
 
 [node name="tutorial_mesh" parent="." instance=ExtResource("7_8up5d")]

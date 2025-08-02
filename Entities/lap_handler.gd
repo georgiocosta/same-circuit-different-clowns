@@ -25,13 +25,17 @@ func switch_laps():
 	laps[0].is_active = true
 
 func send_in_the_clowns(lap):
+	for clown in lap.clowns.get_children():
+		clown.call_deferred("queue_free")
+	
 	for clown_spawn in lap.clown_spawns:
 		if clown_queue.size() <= 0:
 			init_clown_queue()
 		var clown = CLOWN.instantiate()
-		get_parent().add_child(clown)
+		lap.clowns.add_child(clown)
 		var clown_data = clown_queue.pop_front()
 		clown.clown_data = clown_data.copy()
+		#clown.connect()
 		clown.global_position = clown_spawn.global_position + Global.random_direction() * 12.5
 
 func init_clown_queue():

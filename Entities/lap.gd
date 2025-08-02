@@ -1,6 +1,7 @@
 extends Node3D
 
 @export var clown_spawns : Array[Node3D]
+@onready var clowns = $Clowns
 
 var time_extension = 30
 

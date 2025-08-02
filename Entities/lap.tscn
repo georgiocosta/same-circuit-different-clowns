@@ -5,7 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://xky4lv2hjndr" path="res://Audio/SFX/lap.mp3" id="3_ns140"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2gghp"]
-size = Vector3(25, 100, 1)
+size = Vector3(100, 100, 1)
 
 [node name="Lap" type="Node3D"]
 script = ExtResource("1_pdrjo")
@@ -17,11 +17,13 @@ shape = SubResource("BoxShape3D_2gghp")
 
 [node name="Sprite3D" type="Sprite3D" parent="."]
 unique_name_in_owner = true
-transform = Transform3D(100, 0, 0, 0, -4.37114e-07, -1, 0, 10, -4.37114e-08, 0, 0, 0)
+transform = Transform3D(600, 0, 0, 0, -4.37114e-07, -1, 0, 10, -4.37114e-08, 0, 0, 0)
 texture = ExtResource("1_iku4y")
 
 [node name="LapSound" type="AudioStreamPlayer3D" parent="."]
 unique_name_in_owner = true
 stream = ExtResource("3_ns140")
+
+[node name="Clowns" type="Node3D" parent="."]
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
