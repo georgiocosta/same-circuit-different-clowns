@@ -134,10 +134,12 @@ func _set_clownt(value):
 		update_clown_thumbnails()
 
 func update_clown_thumbnails():
-	var i = 0
-	for clown in hud_clowns.get_children():
+	for i in range(0, max_clowns):
 		#if %PauseMenu.clown_thumb_container.get_children().size() < i:
-		%PauseMenu.clown_thumb_container.get_children()[i].setup(clown.clown_data.copy())
+		if i <= hud_clowns.get_children().size() - 1 and hud_clowns.get_children()[i].queued_free != true:
+			%PauseMenu.clown_thumb_container.get_children()[i].setup(hud_clowns.get_children()[i].clown_data.copy())
+		else:
+			%PauseMenu.clown_thumb_container.get_children()[i].clear()
 		i += 1
 
 func jump_hud_car():

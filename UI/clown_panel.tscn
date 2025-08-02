@@ -1,9 +1,72 @@
-[gd_scene format=3 uid="uid://isrhqlcnxn2j"]
+[gd_scene load_steps=5 format=3 uid="uid://isrhqlcnxn2j"]
+
+[ext_resource type="Texture2D" uid="uid://b7aad4fseqd01" path="res://Sprites/textbox2.png" id="1_kllhm"]
+[ext_resource type="Script" path="res://UI/clown_panel.gd" id="1_xtp2s"]
+[ext_resource type="Texture2D" uid="uid://cqcllpfm60uf7" path="res://Sprites/clown_sheet.png" id="3_onqir"]
+[ext_resource type="Theme" uid="uid://bvsponfjm57s" path="res://UI/label_theme.tres" id="4_k13q4"]
 
 [node name="ClownPanel" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = -1002.0
+offset_bottom = -448.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(75, 100)
+mouse_filter = 1
+script = ExtResource("1_xtp2s")
+
+[node name="Panel" type="Panel" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = -501.0
+offset_top = -150.0
+offset_right = 651.0
+offset_bottom = 300.0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_kllhm")
+region_rect = Rect2(0, 0, 48, 48)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="ClownSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(75, 80)
+texture = ExtResource("3_onqir")
+hframes = 10
+vframes = 10
+
+[node name="ClownNameLabel" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 25.0
+offset_top = 5.0
+offset_right = 125.0
+offset_bottom = 55.0
+theme = ExtResource("4_k13q4")
+bbcode_enabled = true
+text = "[pulse freq=5.0 color=#ffffffCC ease=-2.0][center]clown name here[/center][/pulse]"
+
+[node name="ClownPerkLabel" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 25.0
+offset_top = 125.0
+offset_right = 125.0
+offset_bottom = 175.0
+theme = ExtResource("4_k13q4")
+bbcode_enabled = true
+text = "[center]clown perk description here[/center]"
+
+[connection signal="gui_input" from="Panel" to="." method="_on_panel_gui_input"]

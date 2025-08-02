@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://cxj8l858cwg4"]
+[gd_scene load_steps=9 format=3 uid="uid://cxj8l858cwg4"]
 
 [ext_resource type="Script" path="res://UI/pause_menu.gd" id="1_scneq"]
 [ext_resource type="Theme" uid="uid://bvsponfjm57s" path="res://UI/label_theme.tres" id="1_u7gmd"]
@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://xb63rt0gdstm" path="res://Audio/SFX/pause.wav" id="4_hnv5b"]
 [ext_resource type="PackedScene" uid="uid://b7j170o36cg7u" path="res://UI/default_button.tscn" id="4_wexo1"]
 [ext_resource type="PackedScene" uid="uid://ba8ue2eytkvp3" path="res://UI/clown_thumbnail.tscn" id="5_45nsh"]
+[ext_resource type="PackedScene" uid="uid://isrhqlcnxn2j" path="res://UI/clown_panel.tscn" id="7_svmw2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_124av"]
 shader = ExtResource("2_0cixs")
@@ -138,6 +139,15 @@ layout_mode = 2
 unique_name_in_owner = true
 stream = ExtResource("4_hnv5b")
 bus = &"SFX"
+
+[node name="ClownPanel" parent="." instance=ExtResource("7_svmw2")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+offset_left = 500.0
+offset_top = 225.0
+offset_right = -502.0
+offset_bottom = -223.0
 
 [connection signal="button_up" from="Container/HBoxContainer/ResumeButton" to="." method="_on_resume_button_button_up"]
 [connection signal="button_up" from="Container/HBoxContainer/ResumeButton" to="." method="_on_button_button_up"]

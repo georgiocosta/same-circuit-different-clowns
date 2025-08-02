@@ -1,6 +1,7 @@
 extends Control
 
 @onready var clown_thumb_container = %ClownThumbContainer
+@onready var clown_panel = %ClownPanel
 
 var is_paused = false
 
@@ -10,6 +11,8 @@ var prev_timescale = 1
 
 func _ready():
 	music = get_tree().get_first_node_in_group("music")
+	for clown_thumb in clown_thumb_container.get_children():
+		clown_thumb.clown_panel_clicked.connect(setup_clown_panel)
 
 func _process(delta):
 	if Input.is_action_just_pressed("pause"):
@@ -29,6 +32,7 @@ func pause():
 		await tween.finished
 		#quit_confirm_dialog.visible = false
 		visible = false
+		clown_panel.visible = false
 		Engine.time_scale = prev_timescale
 	#Pausing
 	else:
@@ -56,3 +60,13 @@ func _on_restart_button_button_up():
 func _on_quit_button_button_up():
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://UI/title_screen.tscn")
+
+func setup_clown_panel(clown_data, origin):
+	clown_panel.setup(clown_data)
+	clown_panel.scale = Vector2.ZERO
+	clown_panel.visible = true
+	clown_panel.position = origin
+	var tween = get_tree().create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.parallel().tween_property(clown_panel, "scale", Vector2.ONE, .2).set_trans(Tween.TRANS_ELASTIC)
+	tween.parallel().tween_property(clown_panel, "position", Vector2(500, 225), .2).set_trans(Tween.TRANS_ELASTIC)

@@ -11,6 +11,7 @@ var clown_data
 
 var dragging : set = _set_dragging
 var focus = false
+var queued_free = false
 
 var ui
 
@@ -61,6 +62,7 @@ func check_in_car():
 		if area.is_in_group("hud_car"):
 			print("hud car found")
 			return
+	queued_free = true
 	ui.remove_clown(self)
 	Global.discard_clown(clown_data)
 	if honk.playing:

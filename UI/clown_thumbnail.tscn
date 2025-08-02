@@ -42,7 +42,15 @@ offset_top = -38.0
 offset_right = 25.0
 offset_bottom = 37.0
 
+[node name="Honk" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+
+[node name="QuietHonk" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+volume_db = -20.0
+
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="gui_input" from="MouseOverArea" to="." method="_on_mouse_over_area_gui_input"]
 [connection signal="mouse_entered" from="MouseOverArea" to="." method="_on_mouse_over_area_mouse_entered"]
 [connection signal="mouse_exited" from="MouseOverArea" to="." method="_on_mouse_over_area_mouse_exited"]
