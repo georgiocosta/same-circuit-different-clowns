@@ -117,18 +117,18 @@ func show_new_clown_panel(clown_data):
 		#tween in
 		var clown_panel_tween = get_tree().create_tween()
 		clown_panel_tween.parallel().tween_property(new_clown_panel, "position", clown_panel_position, .5).set_trans(Tween.TRANS_ELASTIC)
-		clown_panel_tween.parallel().tween_property(Engine, "time_scale", 0.1, .5)
+		#clown_panel_tween.parallel().tween_property(Engine, "time_scale", 0.1, .5)
 		await clown_panel_tween.finished
 		
 		var clown_desc_tween = get_tree().create_tween()
-		clown_desc_tween.tween_property(%NewClownDesc, "visible_ratio", 1, .025)
+		clown_desc_tween.tween_property(%NewClownDesc, "visible_ratio", 1, .25)
 		
-		await get_tree().create_timer(.1).timeout
+		await get_tree().create_timer(2).timeout
 		
 		#tween out
 		var clown_panel_tween_out = get_tree().create_tween()
 		clown_panel_tween_out.parallel().tween_property(new_clown_panel, "position", clown_panel_position + Vector2(1000, 0), .5).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-		clown_panel_tween_out.parallel().tween_property(Engine, "time_scale", 1, .5)
+		#clown_panel_tween_out.parallel().tween_property(Engine, "time_scale", 1, .5)
 		await clown_panel_tween_out.finished
 		
 		new_clown_panel.visible = false

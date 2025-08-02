@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://dk8tc37nspm1g"]
+[gd_scene load_steps=28 format=3 uid="uid://dk8tc37nspm1g"]
 
 [ext_resource type="Script" path="res://Entities/Player/player.gd" id="1_0eppl"]
 [ext_resource type="Texture2D" uid="uid://drvg8dqmqcp1d" path="res://icon.svg" id="2_odbik"]
@@ -7,12 +7,15 @@
 [ext_resource type="PackedScene" uid="uid://bpmitu4i2thnm" path="res://Entities/Player/camera.tscn" id="5_riwar"]
 [ext_resource type="AudioStream" uid="uid://cxc0t6q264jyr" path="res://Audio/SFX/537060__suzenako__boing-01.mp3" id="6_2cfw1"]
 [ext_resource type="AudioStream" uid="uid://8x8wag4yel6t" path="res://Audio/SFX/537060__suzenako__boing-02.mp3" id="7_6tnw2"]
+[ext_resource type="Texture2D" uid="uid://cu32nw46maljt" path="res://Sprites/clown_shadow.png" id="7_yl32k"]
 [ext_resource type="AudioStream" uid="uid://crr7vppd0uuca" path="res://Audio/SFX/tone.mp3" id="8_eiqbc"]
 [ext_resource type="AudioStream" uid="uid://ilikov7ch276" path="res://Audio/SFX/765811__owethanjames__balloon-deflate.wav" id="9_tfgca"]
 [ext_resource type="Script" path="res://Entities/Player/player_perks.gd" id="9_wap1t"]
 [ext_resource type="Texture2D" uid="uid://dx2pn8buoyulj" path="res://Sprites/particle.png" id="11_kn5rb"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_48mol"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2x16k"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4gbxd"]
 transparency = 1
@@ -57,7 +60,9 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_m3boe"]
 resource_name = "turn"
-length = 0.1
+length = 0.5
+loop_mode = 1
+step = 0.25
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -65,10 +70,10 @@ tracks/0/path = NodePath(".:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [1]
+"values": [1, 4, 1]
 }
 
 [sub_resource type="Animation" id="Animation_5gvjc"]
@@ -138,6 +143,11 @@ camera = NodePath("Pivot/Camera")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("SphereShape3D_48mol")
 
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("SphereShape3D_2x16k")
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 visible = false
 mesh = SubResource("SphereMesh_wlaqo")
@@ -202,6 +212,13 @@ initial_velocity_max = 2.0
 scale_amount_min = 0.0
 scale_amount_curve = SubResource("Curve_3lmv8")
 
+[node name="Sprite3D2" type="Sprite3D" parent="Pivot"]
+transform = Transform3D(1.5, 0, 0, 0, 1, 0, 0, 0, 1.5, 0, -0.5, -0.1)
+sorting_offset = -1.0
+modulate = Color(1, 1, 1, 0.607843)
+axis = 1
+texture = ExtResource("7_yl32k")
+
 [node name="Sounds" type="Node" parent="."]
 
 [node name="Boing1" type="AudioStreamPlayer" parent="Sounds"]
@@ -230,5 +247,7 @@ bus = &"SFX"
 [node name="PlayerPerks" type="Node" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("9_wap1t")
 player = NodePath("..")
+
+[connection signal="area_exited" from="Area3D" to="." method="_on_area_3d_area_exited"]
 
 [editable path="Pivot/Camera"]

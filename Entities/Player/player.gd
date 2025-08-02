@@ -12,7 +12,7 @@ extends RigidBody3D
 var acceleration = 35.0
 var steering = 0
 var steer_speed = .02
-var steer_acceleration = .001
+var steer_acceleration = .004
 var jump_force = 2000.0
 var squash_speed = 5.0
 var brake_force = 0.975
@@ -36,11 +36,13 @@ var shake_amount = 0
 const TURN_SHAKE_AMOUNT = 0.01
 var is_shaking = false
 
+var last_track_position
+
 signal on_jump
 signal on_land
 
 func _ready():
-	pass
+	last_track_position = global_position
 
 func _process(delta):
 	steer_direction = Input.get_axis("right", "left")
@@ -145,6 +147,7 @@ func update_sprite(delta):
 			is_off_road = true
 		else:
 			is_off_road = false
+			last_track_position = global_position
 		#sprite.global_basis.y = %GroundRay.get_collision_normal()
 		#sprite.basis = Basis(Quaternion(sprite.basis.y, %GroundRay.get_collision_normal()) * sprite.basis.get_rotation_quaternion())
 		
@@ -161,3 +164,8 @@ func shake(time : float, amount : float):
 	is_shaking = true
 	await get_tree().create_timer(time).timeout
 	is_shaking = false
+
+
+func _on_area_3d_area_exited(area):
+	if area.is_in_group("track_area"):
+		global_position = last_track_position
