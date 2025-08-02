@@ -2,7 +2,7 @@ extends Node3D
 
 @export var clown_spawns : Array[Node3D]
 
-var time_extension = 50
+var time_extension = 30
 
 var is_active: set = _set_active
 

@@ -10,7 +10,7 @@ const CLOWN = preload("res://Entities/Clowns/clown.tscn")
 @export var player : RigidBody3D
 
 #time variables
-var time = 1000
+var time = 90
 var time_offset
 var last_tick
 
@@ -32,10 +32,11 @@ func _ready():
 
 func _process(delta):
 	if time >= 0:
-		time -= delta * 10
+		time -= delta
+		var ms = fmod(time,1) * 1000
 		var seconds = fmod(time,60)
 		var minutes = fmod(time, 3600) / 60
-		var str_elapsed = "%02d:%02d" % [minutes, seconds]
+		var str_elapsed = "%02d:%02d:%03d" % [minutes, seconds, ms]
 		
 		#var elapsed_ms = Time.get_ticks_msec() - last_tick
 		#time -= (elapsed_ms - time_offset)
