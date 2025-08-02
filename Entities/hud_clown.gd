@@ -8,6 +8,7 @@ extends RigidBody2D
 @onready var slip_sound = %SlipSound
 
 var clown_data
+var car
 
 var dragging : set = _set_dragging
 var focus = false
@@ -29,6 +30,10 @@ func _process(delta):
 		
 	if Input.is_action_just_pressed("pause"):
 		dragging = false
+		
+	if !queued_free and !dragging and (global_position.y > 1000 or global_position.y < 50):
+		var car_size = car.size / 4
+		global_position = car.global_position + car.size / 2 + Vector2(randf_range(-car_size.x, car_size.x), randf_range(-car_size.y, car_size.y))
 
 func _on_tree_entered():
 	%Sprite2D.scale = Vector2.ZERO

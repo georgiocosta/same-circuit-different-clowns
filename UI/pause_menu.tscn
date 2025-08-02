@@ -138,6 +138,8 @@ layout_mode = 2
 [node name="PauseSound" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true
 stream = ExtResource("4_hnv5b")
+volume_db = -15.0
+pitch_scale = 0.75
 bus = &"SFX"
 
 [node name="ClownPanel" parent="." instance=ExtResource("7_svmw2")]

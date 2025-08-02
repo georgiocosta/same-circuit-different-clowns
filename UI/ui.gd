@@ -66,6 +66,7 @@ func add_clown(clown_data):
 		remove_clown(surplus_clown)
 		Global.discard_clown(surplus_clown.clown_data)
 		surplus_clown.area_2d.monitoring = false
+		surplus_clown.queued_free = true
 		surplus_clown.collision_shape.disabled = true
 		surplus_clown.linear_velocity = Vector2(randf_range(-1000, 1000), randf_range(-500, -1500))
 		surplus_clown.slip_sound.play()
@@ -80,6 +81,7 @@ func add_clown(clown_data):
 	var hud_clown = HUD_CLOWN.instantiate()
 	hud_clowns.add_child(hud_clown)
 	hud_clown.clown_data = clown_data.copy()
+	hud_clown.car = %HUDCar
 	hud_clown.setup()
 	hud_clown.honk.stream = clown_data.honk
 	hud_clown.quiet_honk.stream = clown_data.honk
