@@ -40,20 +40,19 @@ func _physics_process(delta):
 
 func _on_pickup_area_body_entered(body):
 	if body.is_in_group("player"):
-		if body.is_grounded:
-			is_active = false
-			%CollisionShape3D.set_deferred("disabled", true)
-			%Shadow.visible = false
-			var tween = get_tree().create_tween()
-			tween.parallel().tween_property(sprite, "global_position", body.global_position, .1).set_trans(Tween.TRANS_ELASTIC)
-			tween.parallel().tween_property(sprite, "scale", Vector3.ZERO, .1).set_trans(Tween.TRANS_CUBIC)
-			await tween.finished
-			var ui = get_tree().get_first_node_in_group("ui")
-			ui.add_clown(clown_data)
-			ui.time += 10
-			honk.play()
-			await honk.finished
-			call_deferred("queue_free")
+		is_active = false
+		%CollisionShape3D.set_deferred("disabled", true)
+		%Shadow.visible = false
+		var tween = get_tree().create_tween()
+		tween.parallel().tween_property(sprite, "global_position", body.global_position, .1).set_trans(Tween.TRANS_ELASTIC)
+		tween.parallel().tween_property(sprite, "scale", Vector3.ZERO, .1).set_trans(Tween.TRANS_CUBIC)
+		await tween.finished
+		var ui = get_tree().get_first_node_in_group("ui")
+		ui.add_clown(clown_data)
+		ui.time += 10
+		honk.play()
+		await honk.finished
+		call_deferred("queue_free")
 
 func _on_pickup_timer_timeout():
 	pickup_area.monitoring = true

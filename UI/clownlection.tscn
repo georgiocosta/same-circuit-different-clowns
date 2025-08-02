@@ -1,0 +1,319 @@
+[gd_scene load_steps=2 format=3 uid="uid://oxcmta4v8hah"]
+
+[ext_resource type="PackedScene" uid="uid://ba8ue2eytkvp3" path="res://UI/clown_thumbnail.tscn" id="1_g2vgw"]
+
+[node name="Clownlection" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GridContainer" type="GridContainer" parent="."]
+layout_mode = 0
+offset_right = 540.0
+offset_bottom = 40.0
+theme_override_constants/h_separation = 60
+theme_override_constants/v_separation = 85
+columns = 10
+
+[node name="ClownThumbnail" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail2" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail3" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail4" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail5" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail6" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail7" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail8" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail9" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail10" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail11" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail12" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail13" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail14" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail15" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail16" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail17" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail18" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail19" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail20" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail21" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail22" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail23" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail24" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail25" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail26" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail27" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail28" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail29" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail30" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail31" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail32" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail33" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail34" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail35" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail36" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail37" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail38" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail39" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail40" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail41" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail42" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail43" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail44" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail45" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail46" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail47" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail48" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail49" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail50" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail51" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail52" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail53" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail54" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail55" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail56" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail57" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail58" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail59" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail60" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail61" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail62" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail63" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail64" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail65" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail66" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail67" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail68" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail69" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail70" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail71" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail72" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail73" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail74" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail75" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail76" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail77" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail78" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail79" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail80" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail81" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail82" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail83" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail84" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail85" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail86" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail87" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail88" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail89" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail90" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail91" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail92" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail93" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail94" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail95" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail96" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail97" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail98" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail99" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2
+
+[node name="ClownThumbnail100" parent="GridContainer" instance=ExtResource("1_g2vgw")]
+layout_mode = 2

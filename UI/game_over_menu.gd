@@ -1,5 +1,6 @@
 extends Control
 
+@onready var game_over_label = %GameOverLabel
 @onready var center_container = %CenterContainer
 
 var record_times = []

@@ -10,7 +10,7 @@ const CLOWN = preload("res://Entities/Clowns/clown.tscn")
 @export var player : RigidBody3D
 
 #time variables
-var time = 90
+var time = 10
 var total_time = 0
 var last_tick
 
@@ -103,6 +103,7 @@ func remove_clown(clown):
 	Perks.call_perk(clown.clown_data.copy().perk_name, false)
 	if clownt <= 0:
 		await clown.tree_exited
+		%GameOverMenu.game_over_label.text = " [wave amp=5.0 freq=5.0 connected=1][center]nobody was left to drive...[/center][/wave]"
 		display_game_over()
 
 func show_new_clown_panel(clown_data):

@@ -248,6 +248,12 @@ bus = &"SFX"
 script = ExtResource("9_wap1t")
 player = NodePath("..")
 
+[node name="JumpCooldownTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 0.05
+one_shot = true
+
 [connection signal="area_exited" from="Area3D" to="." method="_on_area_3d_area_exited"]
+[connection signal="timeout" from="JumpCooldownTimer" to="." method="_on_jump_cooldown_timer_timeout"]
 
 [editable path="Pivot/Camera"]

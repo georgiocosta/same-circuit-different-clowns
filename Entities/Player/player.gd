@@ -18,12 +18,6 @@ var squash_speed = 5.0
 var brake_force = 0.975
 var offroad_speed = .25
 
-#perk-based properties
-var max_jumps = 0
-var jumps = max_jumps
-var speed_mult = 1
-var weight = 1
-
 #input variables
 var steer_direction = 0.0
 var drive_direction = 0.0
@@ -37,6 +31,13 @@ const TURN_SHAKE_AMOUNT = 0.01
 var is_shaking = false
 
 var last_track_position
+
+#perk-based properties
+var max_jumps = 1
+var jumps = max_jumps
+var speed_mult = 1
+var weight = 1
+var keep_jumping = false
 
 signal on_jump
 signal on_land
@@ -110,8 +111,11 @@ func steer(steer_direction, delta):
 	#print(pivot.rotation.y)
 
 func jump():
-	if Input.is_action_just_pressed("jump") and (%GroundRay.is_colliding() or jumps > 0):
+	print(jumps)
+	if (Input.is_action_just_pressed("jump") or keep_jumping) and jumps > 0:
 		jumps -= 1
+		%JumpCooldownTimer.start()
+		%GroundRay.enabled = false
 		apply_central_force(%GroundRay.get_collision_normal() * jump_force / weight)
 		[%Boing1, %Boing2].pick_random().play()
 		on_jump.emit()
@@ -169,3 +173,7 @@ func shake(time : float, amount : float):
 func _on_area_3d_area_exited(area):
 	if area.is_in_group("track_area"):
 		global_position = last_track_position
+
+
+func _on_jump_cooldown_timer_timeout():
+	%GroundRay.enabled = true

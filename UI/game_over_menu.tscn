@@ -47,13 +47,11 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="GameOverLabel" type="RichTextLabel" parent="CenterContainer"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -234.5
-offset_right = 234.5
+anchors_preset = 10
+anchor_right = 1.0
 offset_bottom = 160.0
 grow_horizontal = 2
 size_flags_vertical = 6

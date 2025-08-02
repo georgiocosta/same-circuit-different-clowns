@@ -1,13 +1,13 @@
 extends Node
 
 var clowns = [
-	ClownData.new("bubbus", "+30 seconds every lap", 0, load("res://Audio/SFX/Honks/27882__stickinthemud__bike-horn-double-toot-01.mp3"), "lap_time_bonus"),
+	ClownData.new("bubbus", "+30 seconds every lap", 0, load("res://Audio/SFX/Honks/27882__stickinthemud__bike-horn-double-toot-01.mp3"), "keep_jumping"),
 	ClownData.new("paddy", "+1 extra jump", 1, load("res://Audio/SFX/Honks/468443__breviceps__squeaky-toy-1.wav"), "extra_jump"),
 	ClownData.new("slippy", "halves friction", 2, load("res://Audio/SFX/Honks/IMBALD.mp3"), "friction_down"),
 	ClownData.new("dylan", "does nothing", 3, load("res://Audio/SFX/Honks/dylan_honk.mp3"), "nothing"),
 	ClownData.new("popsy", "speed up", 4, load("res://Audio/SFX/Honks/popsy_honk.mp3"), "speed_up"),
-	ClownData.new("domino", "not implemented yet", 5, load("res://Audio/SFX/Honks/silence.mp3"), "nothing"),
-	ClownData.new("???", "not implemented yet", 6, load("res://Audio/SFX/Honks/27882__stickinthemud__bike-horn-double-toot-01.mp3"), "nothing"),
+	ClownData.new("domino", "silence", 5, load("res://Audio/SFX/Honks/silence.mp3"), "mute"),
+	ClownData.new("pogo", "can't stop jumping", 6, load("res://Audio/SFX/Honks/27882__stickinthemud__bike-horn-double-toot-01.mp3"), "keep_jumping"),
 	ClownData.new("???", "the horse is here.", 7, load("res://Audio/SFX/Honks/27882__stickinthemud__bike-horn-double-toot-01.mp3"), "nothing"),
 	ClownData.new("metal bubbus", "double weight", 8, load("res://Audio/SFX/Honks/metal_honk.mp3"), "double_weight"),
 	ClownData.new("jingle", "not implemented yet", 10, load("res://Audio/SFX/Honks/27882__stickinthemud__bike-horn-double-toot-01.mp3"), "nothing"),

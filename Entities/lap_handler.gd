@@ -33,7 +33,9 @@ func send_in_the_clowns(lap):
 			init_clown_queue()
 		var clown = CLOWN.instantiate()
 		lap.clowns.add_child(clown)
-		var clown_data = clown_queue.pop_front()
+		#for debug purposes
+		var clown_data = ClownDB.clowns[1]
+		#var clown_data = clown_queue.pop_front()
 		clown.clown_data = clown_data.copy()
 		#clown.connect()
 		clown.global_position = clown_spawn.global_position + Global.random_direction() * 12.5

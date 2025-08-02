@@ -6,7 +6,10 @@ func _ready():
 	Perks._extra_jump.connect(extra_jump)
 	Perks._friction_down.connect(friction_down)
 	Perks._speed_up.connect(speed_up)
+	Perks._speed_down.connect(speed_down)
 	Perks._double_weight.connect(double_weight)
+	Perks._mute.connect(mute)
+	Perks._keep_jumping.connect(keep_jumping)
 
 func extra_jump(call):
 	if call:
@@ -26,8 +29,20 @@ func speed_up(call):
 	else:
 		player.speed_mult -= .1
 
+func speed_down(call):
+	if call:
+		player.speed_mult -= .1
+	else:
+		player.speed_mult += .1
+
 func double_weight(call):
 	if call:
 		player.weight += 1
 	else:
 		player.weight -= 1
+
+func mute(call):
+	AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), call)
+
+func keep_jumping(call):
+	player.keep_jumping = call

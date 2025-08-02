@@ -4,8 +4,11 @@ signal _lap_time_bonus(call)
 signal _extra_jump(call)
 signal _friction_down(call)
 signal _speed_up(call)
-
+signal _mute(call)
+signal _keep_jumping(call)
 signal _double_weight(call)
+
+signal _speed_down(call)
 
 func call_perk(perk, call):
 	var callable = Callable(self, perk)
@@ -34,9 +37,13 @@ func nothing(call):
 func speed_up(call):
 	_speed_up.emit(call)
 
-#006 - Copy all other abilities
+#006 - mute all sound
+func mute(call):
+	_mute.emit(call)
 
-#007
+#007 - can't stop jumping
+func keep_jumping(call):
+	_keep_jumping.emit(call)
 
 #008 - Double weight
 func double_weight(call):
@@ -47,3 +54,7 @@ func double_weight(call):
 #013 - Jester 3
 #014 - Jester 4
 #015 - Jester 5
+
+#??? - 10% less speed
+func speed_down(call):
+	_speed_down.emit(call)
