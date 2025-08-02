@@ -148,20 +148,58 @@ visible = false
 unique_name_in_owner = true
 visible = false
 
-[node name="TimerLabel" type="Label" parent="."]
+[node name="TimerContainer" type="HBoxContainer" parent="."]
 unique_name_in_owner = true
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -20.5
-offset_top = 50.0
-offset_right = 20.5
-offset_bottom = 73.0
+offset_left = -37.5
+offset_top = 20.0
+offset_right = 37.5
+offset_bottom = 60.0
 grow_horizontal = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="TimerLabel" type="RichTextLabel" parent="TimerContainer"]
+custom_minimum_size = Vector2(15, 20)
+layout_mode = 2
 theme = ExtResource("1_gkhql")
-text = "00:00"
-horizontal_alignment = 1
-vertical_alignment = 1
+bbcode_enabled = true
+text = "[center]0[/center]"
+fit_content = true
+
+[node name="TimerLabel2" type="RichTextLabel" parent="TimerContainer"]
+custom_minimum_size = Vector2(15, 20)
+layout_mode = 2
+theme = ExtResource("1_gkhql")
+bbcode_enabled = true
+text = "[center]0[/center]"
+fit_content = true
+
+[node name="TimerLabel3" type="RichTextLabel" parent="TimerContainer"]
+custom_minimum_size = Vector2(15, 20)
+layout_mode = 2
+theme = ExtResource("1_gkhql")
+bbcode_enabled = true
+text = "[center]:[/center]"
+fit_content = true
+
+[node name="TimerLabel4" type="RichTextLabel" parent="TimerContainer"]
+custom_minimum_size = Vector2(15, 20)
+layout_mode = 2
+theme = ExtResource("1_gkhql")
+bbcode_enabled = true
+text = "[center]0[/center]"
+fit_content = true
+
+[node name="TimerLabel5" type="RichTextLabel" parent="TimerContainer"]
+custom_minimum_size = Vector2(15, 20)
+layout_mode = 2
+theme = ExtResource("1_gkhql")
+bbcode_enabled = true
+text = "[center]0[/center]"
+fit_content = true
 
 [node name="Clownter" type="Control" parent="."]
 layout_mode = 3
@@ -277,10 +315,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 877.0
-offset_top = 523.0
-offset_right = 1127.0
-offset_bottom = 623.0
+offset_left = -275.0
+offset_top = -125.0
+offset_right = -25.0
+offset_bottom = -25.0
 grow_horizontal = 0
 grow_vertical = 0
 pivot_offset = Vector2(125, 50)

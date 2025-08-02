@@ -35,7 +35,7 @@ func _process(delta):
 		time -= delta * 10
 		var seconds = fmod(time,60)
 		var minutes = fmod(time, 3600) / 60
-		var str_elapsed = "%02d : %02d" % [minutes, seconds]
+		var str_elapsed = "%02d:%02d" % [minutes, seconds]
 		
 		#var elapsed_ms = Time.get_ticks_msec() - last_tick
 		#time -= (elapsed_ms - time_offset)
@@ -44,7 +44,11 @@ func _process(delta):
 		#var minutes = fmod(time / 60, 60)
 		#var str_elapsed = "%02d : %02d : %02d" % [minutes, seconds, ms]
 		
-		%TimerLabel.text = str_elapsed
+		var i = 0
+		for digit in str_elapsed:
+			if %TimerContainer.get_children().size() > i:
+				%TimerContainer.get_children()[i].text = "[center]" + digit + "[/center]"
+			i += 1
 		
 		var last_tick = Time.get_ticks_msec()
 		
