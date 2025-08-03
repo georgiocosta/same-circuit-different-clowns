@@ -1,10 +1,113 @@
-[gd_scene load_steps=6 format=3 uid="uid://c1vu0ff2b8cms"]
+[gd_scene load_steps=16 format=3 uid="uid://c1vu0ff2b8cms"]
 
 [ext_resource type="Script" path="res://UI/title_screen.gd" id="1_bihea"]
-[ext_resource type="Texture2D" uid="uid://dn013k7w8dn2r" path="res://Sprites/title.png" id="2_6xfae"]
+[ext_resource type="Texture2D" uid="uid://cgeaxl20t01r2" path="res://Sprites/Title/sky.png" id="2_nmdo7"]
 [ext_resource type="Theme" uid="uid://bvsponfjm57s" path="res://UI/label_theme.tres" id="2_u2sno"]
 [ext_resource type="PackedScene" uid="uid://b7j170o36cg7u" path="res://UI/default_button.tscn" id="3_w36k6"]
+[ext_resource type="Texture2D" uid="uid://bj7i5qnl275ec" path="res://Sprites/Title/bg.png" id="3_ylpjc"]
+[ext_resource type="Texture2D" uid="uid://q4626aujawbt" path="res://Sprites/Title/car.png" id="4_qv644"]
 [ext_resource type="AudioStream" uid="uid://ccrogxagdwxf2" path="res://Audio/Music/Super Circus.mp3" id="5_1sr0u"]
+[ext_resource type="AudioStream" uid="uid://tt6nt1mphdc1" path="res://Audio/SFX/191718__adriann__drumroll.mp3" id="8_1tvuk"]
+[ext_resource type="AudioStream" uid="uid://5f2imjmnpdgq" path="res://Audio/SFX/Honks/27882__stickinthemud__bike-horn-double-toot-01.mp3" id="9_wjepr"]
+
+[sub_resource type="Animation" id="Animation_mnq7p"]
+resource_name = "pulse"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.005, 1.005), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_2gy40"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5pdog"]
+_data = {
+"RESET": SubResource("Animation_2gy40"),
+"pulse": SubResource("Animation_mnq7p")
+}
+
+[sub_resource type="Animation" id="Animation_gc4wg"]
+resource_name = "pulse"
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.01, 1.01), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.0174533, 0.0174533, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_irknt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qln02"]
+_data = {
+"RESET": SubResource("Animation_irknt"),
+"pulse": SubResource("Animation_gc4wg")
+}
 
 [node name="TitleScreen" type="Control"]
 layout_mode = 3
@@ -15,57 +118,9 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_bihea")
 
-[node name="ColorRect" type="TextureRect" parent="."]
-layout_mode = 1
-offset_right = 1152.0
-offset_bottom = 680.0
-texture = ExtResource("2_6xfae")
-
-[node name="RichTextLabel" type="RichTextLabel" parent="."]
-layout_mode = 1
-offset_left = 100.0
-offset_top = 100.0
-offset_right = 784.0
-offset_bottom = 255.0
-theme = ExtResource("2_u2sno")
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/normal_font_size = 50
-bbcode_enabled = true
-text = " [wave amp=15.0 freq=5.0 connected=1]same circuit, 
-                 different clowns[/wave]"
-
-[node name="TutorialButton" parent="." instance=ExtResource("3_w36k6")]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 677.0
-offset_top = 410.0
-offset_right = 1049.0
-offset_bottom = 482.0
-text = "how to play??!"
-
-[node name="StartButton" parent="." instance=ExtResource("3_w36k6")]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -406.0
-offset_top = -172.0
-offset_right = -200.0
-offset_bottom = -100.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_font_sizes/font_size = 40
-text = "get clowning"
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("5_1sr0u")
-autoplay = true
-
 [node name="FadeIn" type="ColorRect" parent="."]
 unique_name_in_owner = true
+z_index = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -75,5 +130,116 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[connection signal="button_up" from="TutorialButton" to="." method="_on_tutorial_button_button_up"]
-[connection signal="button_up" from="StartButton" to="." method="_on_start_button_button_up"]
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.698039, 0.498039, 1)
+
+[node name="Sky" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -300.0
+offset_bottom = -300.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_nmdo7")
+
+[node name="BG" type="TextureRect" parent="."]
+layout_mode = 1
+offset_top = 700.0
+offset_right = 1152.0
+offset_bottom = 1380.0
+pivot_offset = Vector2(576, 340)
+texture = ExtResource("3_ylpjc")
+
+[node name="BGAnimationPlayer" type="AnimationPlayer" parent="BG"]
+unique_name_in_owner = true
+libraries = {
+"": SubResource("AnimationLibrary_5pdog")
+}
+
+[node name="Car" type="TextureRect" parent="."]
+layout_mode = 1
+offset_top = 500.0
+offset_right = 1152.0
+offset_bottom = 1180.0
+pivot_offset = Vector2(576, 340)
+texture = ExtResource("4_qv644")
+
+[node name="CarAnimationPlayer" type="AnimationPlayer" parent="Car"]
+unique_name_in_owner = true
+libraries = {
+"": SubResource("AnimationLibrary_qln02")
+}
+speed_scale = 0.5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+offset_left = 7.0
+offset_top = -200.0
+offset_right = 1147.0
+offset_bottom = -83.0001
+theme = ExtResource("2_u2sno")
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/normal_font_size = 50
+bbcode_enabled = true
+text = " [wave amp=15.0 freq=5.0 connected=1]same circuit, 
+                                                  different clowns[/wave]"
+
+[node name="Buttons" type="Control" parent="."]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_top = 200.0
+offset_right = 40.0
+offset_bottom = 240.0
+
+[node name="TutorialButton" parent="Buttons" instance=ExtResource("3_w36k6")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 25.0
+offset_top = 558.0
+offset_right = 397.0
+offset_bottom = 630.0
+text = "how to play??!"
+
+[node name="StartButton" parent="Buttons" instance=ExtResource("3_w36k6")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 879.0
+offset_top = 525.0
+offset_right = 1085.0
+offset_bottom = 597.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 40
+text = "get clowning"
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("5_1sr0u")
+bus = &"Music"
+
+[node name="DrumRoll" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("8_1tvuk")
+autoplay = true
+
+[node name="Honk" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("9_wjepr")
+volume_db = -15.0
+
+[connection signal="button_up" from="Buttons/TutorialButton" to="." method="_on_tutorial_button_button_up"]
+[connection signal="button_up" from="Buttons/StartButton" to="." method="_on_start_button_button_up"]

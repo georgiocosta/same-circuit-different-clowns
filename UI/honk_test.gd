@@ -5,6 +5,7 @@ extends Control
 
 func _ready():
 	var tween = get_tree().create_tween()
+	tween.tween_property($FadeIn/RichTextLabel, "modulate", Color(1,1,1,0), 2)
 	tween.tween_property(%FadeIn, "modulate", Color(1,1,1,0), 1)
 
 func _on_button_button_up():

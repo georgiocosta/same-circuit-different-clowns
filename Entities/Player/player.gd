@@ -40,6 +40,7 @@ var jumps = max_jumps
 var speed_mult = 1
 var weight = 1
 var keep_jumping = false
+var steer_speed_modifier = 1
 
 signal on_jump
 signal on_land
@@ -94,7 +95,7 @@ func steer(steer_direction, delta):
 	#pivot.rotation.y += steer_direction * steer_speed * (linear_velocity.length() / acceleration)
 	#print(steer_direction)
 	if steer_direction:
-		steering = move_toward(steering, steer_direction * steer_speed, steer_acceleration * delta)
+		steering = move_toward(steering, steer_direction * steer_speed, (steer_acceleration * steer_speed_modifier) * delta)
 		#await get_tree().create_timer(0.4).timeout
 		if abs(steering) > (steer_speed * .25):
 			is_shaking = true

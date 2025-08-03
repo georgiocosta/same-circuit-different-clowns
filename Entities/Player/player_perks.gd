@@ -10,6 +10,7 @@ func _ready():
 	Perks._double_weight.connect(double_weight)
 	Perks._mute.connect(mute)
 	Perks._keep_jumping.connect(keep_jumping)
+	Perks._steer_speed_up.connect(steer_speed_up)
 
 func extra_jump(call):
 	if call:
@@ -19,9 +20,9 @@ func extra_jump(call):
 
 func friction_down(call):
 	if call:
-		player.linear_damp *= .75
+		player.linear_damp *= .95
 	else:
-		player.linear_damp /= .75 
+		player.linear_damp /= .95
 
 func speed_up(call):
 	if call:
@@ -46,3 +47,9 @@ func mute(call):
 
 func keep_jumping(call):
 	player.keep_jumping = call
+	
+func steer_speed_up(call):
+	if call:
+		player.steer_speed_modifier += 1
+	else:
+		player.steer_speed_modifier -= 1

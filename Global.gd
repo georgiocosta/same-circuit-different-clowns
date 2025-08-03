@@ -4,6 +4,8 @@ var dragging = false
 
 var record_times = [[20, "dlc"], [30, "elc"], [5, "flc"], [40, "glc"]]
 
+var clowns_met = []
+
 const CLOWN = preload("res://Entities/Clowns/clown.tscn")
 
 func discard_clown(clown_data):
