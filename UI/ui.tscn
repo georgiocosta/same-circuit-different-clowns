@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://do875tvsu36it"]
+[gd_scene load_steps=25 format=3 uid="uid://do875tvsu36it"]
 
 [ext_resource type="Script" path="res://UI/ui.gd" id="1_ec2qy"]
 [ext_resource type="Theme" uid="uid://bvsponfjm57s" path="res://UI/label_theme.tres" id="1_gkhql"]
@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://b7c8lqvk7i1gp" path="res://Sprites/car_hud.png" id="6_v1agk"]
 [ext_resource type="Texture2D" uid="uid://cqcllpfm60uf7" path="res://Sprites/clown_sheet.png" id="7_yyq32"]
 [ext_resource type="PackedScene" uid="uid://oxcmta4v8hah" path="res://UI/clownlection.tscn" id="9_8kek5"]
+[ext_resource type="PackedScene" uid="uid://isrhqlcnxn2j" path="res://UI/clown_panel.tscn" id="11_xbn7r"]
+[ext_resource type="PackedScene" uid="uid://b7j170o36cg7u" path="res://UI/default_button.tscn" id="12_ejbf3"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_do2l3"]
 frequency = 0.2
@@ -450,11 +452,63 @@ shape = SubResource("RectangleShape2D_s7mrg")
 [node name="HUDClowns" type="Node2D" parent="."]
 unique_name_in_owner = true
 
-[node name="Clownlection" parent="." instance=ExtResource("9_8kek5")]
-visible = false
+[node name="ClownlectionContainer" type="Control" parent="."]
+unique_name_in_owner = true
+process_mode = 2
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Clownlection" parent="ClownlectionContainer" instance=ExtResource("9_8kek5")]
+unique_name_in_owner = true
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
+offset_left = 556.0
+offset_top = 304.0
+offset_right = 556.0
+offset_bottom = 304.0
 scale = Vector2(0.75, 0.75)
+
+[node name="ClownPanel" parent="ClownlectionContainer" instance=ExtResource("11_xbn7r")]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 501.0
+offset_top = 229.0
+offset_right = 651.0
+offset_bottom = 429.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ClownlectionContainer"]
+layout_mode = 1
+offset_left = 436.0
+offset_top = 50.0
+offset_right = 717.0
+offset_bottom = 90.0
+theme = ExtResource("1_gkhql")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = " [wave amp=15.0 freq=5.0 connected=1]who's driving the car?[/wave]"
+
+[node name="StartButton" parent="ClownlectionContainer" instance=ExtResource("12_ejbf3")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 544.0
+offset_top = 556.0
+offset_right = 608.0
+offset_bottom = 628.0
+text = "ok"
+
+[connection signal="visibility_changed" from="ClownlectionContainer/ClownPanel" to="." method="_on_clown_panel_visibility_changed"]
+
+[editable path="ClownlectionContainer/ClownPanel"]

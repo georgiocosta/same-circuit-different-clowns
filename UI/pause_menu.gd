@@ -23,6 +23,8 @@ func pause():
 	%PauseSound.play()
 	#Unpausing
 	if is_paused:
+		if get_tree().paused == false:
+			return
 		get_tree().paused = false
 		is_paused = false
 		music.volume_db = 0
@@ -37,6 +39,8 @@ func pause():
 		Engine.time_scale = prev_timescale
 	#Pausing
 	else:
+		if get_tree().paused == true:
+			return
 		prev_timescale = Engine.time_scale
 		Engine.time_scale = 1
 		get_tree().paused = true

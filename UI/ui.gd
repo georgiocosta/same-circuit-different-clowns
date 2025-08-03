@@ -7,6 +7,10 @@ const CLOWN = preload("res://Entities/Clowns/clown.tscn")
 @onready var hud_clowns = %HUDClowns
 @onready var new_clown_panel = %NewClownPanel
 
+@onready var clownlection_container = %ClownlectionContainer
+@onready var clownlection = %Clownlection
+@onready var clown_panel = $ClownlectionContainer/ClownPanel
+
 @export var player : RigidBody3D
 
 #time variables
@@ -26,8 +30,18 @@ func _ready():
 	player.on_jump.connect(jump_hud_car)
 	player.on_jump.connect(quiet_honk)
 	player.on_land.connect(quiet_honk)
+	
+	for clown_thumb in clownlection.grid_container.get_children():
+		clown_thumb.clown_panel_clicked.connect(setup_clown_panel)
+	get_tree().paused = true
+	
+	await %StartButton.button_up
+	get_tree().paused = false
+	clownlection_container.visible = false
+	var clown_data = clown_panel.clown_data.copy()
+	
 	await get_tree().create_timer(.1).timeout
-	add_clown(ClownDB.clowns[0])
+	add_clown(clown_data)
 
 func _process(delta):
 	if time >= 0:
@@ -171,3 +185,17 @@ func eject_random_clown():
 	
 	if is_instance_valid(surplus_clown):
 		surplus_clown.call_deferred("queue_free")
+
+func setup_clown_panel(clown_data, origin):
+	clown_panel.setup(clown_data)
+	clown_panel.scale = Vector2.ZERO
+	clown_panel.visible = true
+	#clownlection.visible = false
+	clown_panel.position = origin
+	var tween = get_tree().create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.parallel().tween_property(clown_panel, "scale", Vector2.ONE, .2).set_trans(Tween.TRANS_ELASTIC)
+	tween.parallel().tween_property(clown_panel, "position", Vector2(500, 225), .2).set_trans(Tween.TRANS_ELASTIC)
+
+func _on_clown_panel_visibility_changed():
+	%StartButton.visible = clown_panel.visible

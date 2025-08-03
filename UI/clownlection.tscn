@@ -323,3 +323,12 @@ layout_mode = 2
 
 [node name="ClownThumbnail100" parent="GridContainer" instance=ExtResource("1_g2vgw")]
 layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+offset_left = -1000.0
+offset_top = -500.0
+offset_right = 1000.0
+offset_bottom = 500.0
+mouse_filter = 2
+color = Color(0.94902, 0.254902, 0.133333, 0.784314)
