@@ -54,12 +54,12 @@ player = NodePath("../Player")
 [node name="LapHandler" parent="." groups=["lap_handler"] instance=ExtResource("3_xhaqb")]
 
 [node name="Lap1" parent="LapHandler" node_paths=PackedStringArray("clown_spawns") instance=ExtResource("4_1agw0")]
-transform = Transform3D(-0.0224783, 0, 0.999747, 0, 1, 0, -0.999747, 0, -0.0224783, 7.39958, 0.817348, -59.2431)
-clown_spawns = [NodePath("../../ClownSpawns/Lap1/Marker3D"), NodePath("../../ClownSpawns/Lap1/Marker3D2"), NodePath("../../ClownSpawns/Lap1/Marker3D3")]
-
-[node name="Lap2" parent="LapHandler" node_paths=PackedStringArray("clown_spawns") instance=ExtResource("4_1agw0")]
 transform = Transform3D(-0.0224783, 0, 0.999747, -0.0156336, 0.999878, -0.000351505, -0.999625, -0.0156375, -0.0224755, 7.39958, 2.24924, 162.279)
 clown_spawns = [NodePath("../../ClownSpawns/Lap2/Marker3D4"), NodePath("../../ClownSpawns/Lap2/Marker3D5"), NodePath("../../ClownSpawns/Lap2/Marker3D6")]
+
+[node name="Lap2" parent="LapHandler" node_paths=PackedStringArray("clown_spawns") instance=ExtResource("4_1agw0")]
+transform = Transform3D(-0.0224783, 0, 0.999747, 0, 1, 0, -0.999747, 0, -0.0224783, 7.39958, 0.817348, -59.2431)
+clown_spawns = [NodePath("../../ClownSpawns/Lap1/Marker3D"), NodePath("../../ClownSpawns/Lap1/Marker3D2"), NodePath("../../ClownSpawns/Lap1/Marker3D3")]
 
 [node name="Music" type="AudioStreamPlayer" parent="." groups=["music"]]
 process_mode = 3
@@ -127,13 +127,13 @@ shape = SubResource("ConcavePolygonShape3D_mccx7")
 [node name="TrackArea" type="Area3D" parent="." groups=["track_area"]]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TrackArea"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.79827, 0, -0.307003)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.798, 45, -0.307)
 shape = SubResource("CylinderShape3D_miaf3")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="TrackArea"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.79827, 0, 110.752)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.798, 45, 110.752)
 shape = SubResource("CylinderShape3D_miaf3")
 
-[editable path="LapHandler/Lap1"]
+[editable path="LapHandler/Lap2"]
 [editable path="tutorial_mesh"]
 [editable path="loop"]

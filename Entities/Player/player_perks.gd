@@ -19,9 +19,9 @@ func extra_jump(call):
 
 func friction_down(call):
 	if call:
-		player.linear_damp /= 2
+		player.linear_damp *= .75
 	else:
-		player.linear_damp *= 2
+		player.linear_damp /= .75 
 
 func speed_up(call):
 	if call:

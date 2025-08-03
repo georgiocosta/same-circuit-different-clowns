@@ -8,6 +8,8 @@ extends RigidBody3D
 @onready var animation_player = %AnimationPlayer
 @onready var dust_particles = %CPUParticles3D
 
+const SPEED_THRESHOLD = 100
+
 #car properties
 var acceleration = 35.0
 var steering = 0
@@ -62,12 +64,17 @@ func _physics_process(delta):
 	steer(steer_direction, delta)
 	jump()
 	update_sprite(delta)
+	
+	if linear_velocity.length() > SPEED_THRESHOLD:
+		linear_velocity /= SPEED_THRESHOLD
+		global_position = last_track_position
 
 func accelerate(drive_direction, delta):
 	drive_force = pivot.global_basis.z * drive_direction * acceleration * speed_mult
 	if is_off_road:
 		drive_force *= offroad_speed
 	apply_central_force(drive_force)
+	#print(linear_velocity.length())
 	%MotorSound.volume_db = lerp(%MotorSound.volume_db, -50 + clampf(abs(drive_direction) * linear_velocity.length() * 3.75, 0, 15), delta)
 	%MotorSound.pitch_scale = lerp(%MotorSound.pitch_scale, clampf(Vector2(linear_velocity.x, linear_velocity.z).length() * 5 / acceleration, .5, 2),delta)
 

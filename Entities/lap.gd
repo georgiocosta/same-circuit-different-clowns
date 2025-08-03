@@ -4,6 +4,7 @@ extends Node3D
 @onready var clowns = $Clowns
 
 var time_extension = 30
+var time_bonus = 0
 
 var is_active: set = _set_active
 
@@ -14,9 +15,9 @@ func _ready():
 
 func lap_time_bonus(call):
 	if call:
-		time_extension += 15
+		time_bonus += 15
 	else:
-		time_extension -= 15
+		time_bonus -= 15
 
 func _set_active(value):
 	is_active = value
@@ -27,6 +28,6 @@ func _set_active(value):
 
 func _on_area_3d_body_entered(body):
 	if body.is_in_group("player") and is_active:
-		get_tree().get_first_node_in_group("ui").time += time_extension
+		get_tree().get_first_node_in_group("ui").add_time(time_extension + time_bonus)
 		%LapSound.play()
 		on_cleared.emit()

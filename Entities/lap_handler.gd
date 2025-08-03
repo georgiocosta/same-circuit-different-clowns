@@ -16,6 +16,9 @@ func _ready():
 func switch_laps():
 	var i = 0
 	for lap in laps:
+		if lap.time_extension > 15:
+			lap.time_extension -= 5
+		
 		if lap.is_active:
 			lap.is_active = false
 			laps.remove_at(i)
@@ -34,8 +37,8 @@ func send_in_the_clowns(lap):
 		var clown = CLOWN.instantiate()
 		lap.clowns.add_child(clown)
 		#for debug purposes
-		var clown_data = ClownDB.clowns[1]
-		#var clown_data = clown_queue.pop_front()
+		#var clown_data = ClownDB.clowns[1]
+		var clown_data = clown_queue.pop_front()
 		clown.clown_data = clown_data.copy()
 		#clown.connect()
 		clown.global_position = clown_spawn.global_position + Global.random_direction() * 12.5

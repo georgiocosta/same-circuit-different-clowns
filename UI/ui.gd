@@ -11,6 +11,8 @@ const CLOWN = preload("res://Entities/Clowns/clown.tscn")
 @onready var clownlection = %Clownlection
 @onready var clown_panel = $ClownlectionContainer/ClownPanel
 
+@onready var time_added_label = %TimeAddedLabel
+
 @export var player : RigidBody3D
 
 #time variables
@@ -199,3 +201,21 @@ func setup_clown_panel(clown_data, origin):
 
 func _on_clown_panel_visibility_changed():
 	%StartButton.visible = clown_panel.visible
+
+func add_time(seconds_added):
+	time += seconds_added
+	time_added_label.visible = true
+	time_added_label.modulate = Color(1,1,1,1)
+	time_added_label.scale = Vector2.ZERO
+	
+	var seconds = fmod(seconds_added,60)
+	var minutes = fmod(seconds_added, 3600) / 60
+	var str_time_added = "%02d:%02d" % [minutes, seconds]
+	
+	time_added_label.text = "[center]+"  + str_time_added + "[/center]"
+	
+	var tween = get_tree().create_tween()
+	tween.tween_property(time_added_label, "scale", Vector2.ONE, .2).set_trans(Tween.TRANS_ELASTIC)
+	#await get_tree().create_timer(1).timeout
+	tween.tween_property(time_added_label, "modulate", Color(1,1,1,0), 2)
+	await tween.finished
