@@ -5,6 +5,9 @@ var clown_data
 
 signal clown_panel_clicked()
 
+func _ready():
+	%Sprite2D.visible = false
+
 func setup(_clown_data):
 	is_setup = true
 	clown_data = _clown_data

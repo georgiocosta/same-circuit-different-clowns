@@ -102,6 +102,7 @@ _data = {
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_43rbf"]
 transparency = 1
+no_depth_test = true
 shading_mode = 0
 albedo_texture = ExtResource("11_kn5rb")
 billboard_mode = 3
@@ -124,6 +125,7 @@ load_path = "res://.godot/imported/particle.png-b9220a5251ac0fda38f88c50f91ea1c0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g1bor"]
 transparency = 1
+no_depth_test = true
 shading_mode = 0
 albedo_texture = SubResource("CompressedTexture2D_pw82l")
 billboard_mode = 2
@@ -158,19 +160,21 @@ top_level = true
 script = ExtResource("4_6ecxx")
 
 [node name="Camera" parent="Pivot" node_paths=PackedStringArray("player") instance=ExtResource("5_riwar")]
-transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0, 0)
 top_level = true
 offset = Vector3(0, 1, 1.5)
 player = NodePath("../..")
 
-[node name="Sprite3D" type="Sprite3D" parent="Pivot"]
+[node name="SpriteJoint" type="Node3D" parent="Pivot"]
+unique_name_in_owner = true
+
+[node name="Sprite3D" type="Sprite3D" parent="Pivot/SpriteJoint"]
 unique_name_in_owner = true
 no_depth_test = true
 texture = ExtResource("5_ecjaj")
 hframes = 3
 vframes = 2
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Pivot/Sprite3D"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Pivot/SpriteJoint/Sprite3D"]
 unique_name_in_owner = true
 libraries = {
 "": SubResource("AnimationLibrary_irv0k")
@@ -224,6 +228,7 @@ transform = Transform3D(1.5, 0, 0, 0, 1, 0, 0, 0, 1.5, 0, -0.25, -0.1)
 sorting_offset = -1.0
 modulate = Color(1, 1, 1, 0.607843)
 axis = 1
+no_depth_test = true
 texture = ExtResource("7_yl32k")
 
 [node name="Sounds" type="Node" parent="."]

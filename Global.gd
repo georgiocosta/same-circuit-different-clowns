@@ -2,7 +2,7 @@ extends Node
 
 var dragging = false
 
-var record_times = [[20, "dlc"], [30, "elc"], [10, "flc"], [40, "glc"]]
+var record_times = [[20, "dlc"], [30, "elc"], [5, "flc"], [40, "glc"]]
 
 const CLOWN = preload("res://Entities/Clowns/clown.tscn")
 
@@ -32,9 +32,8 @@ func random_direction():
 	return Vector3(x, 0, z).normalized()
 
 func get_sorted_records():
-	var sorted_records = record_times.duplicate()
-	sorted_records.sort_custom(func(a, b): return a[0] > b[0])
-	if sorted_records.size() >= 5:
-		sorted_records = sorted_records.slice(0, 5)
+	record_times.sort_custom(func(a, b): return a[0] > b[0])
+	if record_times.size() >= 5:
+		record_times = record_times.slice(0, 5)
 	#print(sorted_records)
-	return sorted_records
+	return record_times

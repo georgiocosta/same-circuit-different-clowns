@@ -1,0 +1,12 @@
+extends Control
+
+@onready var grid_container = $GridContainer
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	var clowns = grid_container.get_children()
+	
+	var i = 0
+	for clown in ClownDB.clowns:
+		clowns[i].setup(clown.copy())
+		i += 1

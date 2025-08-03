@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://oxcmta4v8hah"]
+[gd_scene load_steps=3 format=3 uid="uid://oxcmta4v8hah"]
 
 [ext_resource type="PackedScene" uid="uid://ba8ue2eytkvp3" path="res://UI/clown_thumbnail.tscn" id="1_g2vgw"]
+[ext_resource type="Script" path="res://UI/clownlection.gd" id="1_u8klf"]
 
 [node name="Clownlection" type="Control"]
 layout_mode = 3
@@ -9,14 +10,19 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_u8klf")
 
 [node name="GridContainer" type="GridContainer" parent="."]
-layout_mode = 0
-offset_right = 540.0
-offset_bottom = 40.0
+layout_direction = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/h_separation = 60
 theme_override_constants/v_separation = 85
-columns = 10
+columns = 20
 
 [node name="ClownThumbnail" parent="GridContainer" instance=ExtResource("1_g2vgw")]
 layout_mode = 2

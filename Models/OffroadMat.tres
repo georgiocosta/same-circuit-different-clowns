@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://n0lcjlyvul1h"]
+
+[ext_resource type="Texture2D" uid="uid://v64rhtflft6s" path="res://Sprites/ground.png" id="1_xueio"]
+
+[resource]
+resource_name = "OffroadMat"
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.906332, 0.906332, 0.906332, 1)
+albedo_texture = ExtResource("1_xueio")
+uv1_scale = Vector3(100, 100, 100)
+texture_filter = 0

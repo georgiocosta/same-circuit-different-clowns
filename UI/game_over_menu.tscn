@@ -127,5 +127,21 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "restart?"
 
+[node name="LineEdit" type="LineEdit" parent="CenterContainer"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 39.0
+offset_right = 164.0
+offset_bottom = 16.0
+grow_horizontal = 2
+theme = ExtResource("2_a2y55")
+placeholder_text = "enter your initials"
+max_length = 3
+flat = true
+
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="button_up" from="CenterContainer/RestartButton" to="." method="_on_restart_button_button_up"]
+[connection signal="focus_exited" from="CenterContainer/LineEdit" to="." method="_on_line_edit_focus_exited"]

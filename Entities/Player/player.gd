@@ -110,7 +110,7 @@ func steer(steer_direction, delta):
 	#print(pivot.rotation.y)
 
 func jump():
-	print(jumps)
+	#print(jumps)
 	if (Input.is_action_just_pressed("jump") or keep_jumping) and jumps > 0:
 		%GroundRay.enabled = false
 		jumps -= 1
@@ -155,9 +155,8 @@ func update_sprite(delta):
 		#sprite.basis = Basis(Quaternion(sprite.basis.y, %GroundRay.get_collision_normal()) * sprite.basis.get_rotation_quaternion())
 		
 		#sprite.basis.y = %GroundRay.get_collision_normal()
-		#sprite.basis.x = -sprite.basis.z.cross(%GroundRay.get_collision_normal())
-		#sprite.basis.z = pivot.basis.z
-		#sprite.basis = sprite.basis.orthonormalized()
+		sprite.global_basis.x = -pivot.basis.z.cross(%GroundRay.get_collision_normal())
+		sprite.global_basis = sprite.global_basis.orthonormalized()
 		
 		sprite.scale.x = lerp(sprite.scale.x, 1.0, delta * squash_speed)
 		sprite.scale.y = lerp(sprite.scale.y, 1.0, delta * squash_speed)

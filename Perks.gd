@@ -14,7 +14,7 @@ func call_perk(perk, call):
 	var callable = Callable(self, perk)
 	callable.call(call)
 	
-#001 - extra 30 sec per lap
+#001 - extra 15 sec per lap
 func lap_time_bonus(call):
 	_lap_time_bonus.emit(call)
 	#print("lap_time_bonus")

@@ -10,7 +10,7 @@ const CLOWN = preload("res://Entities/Clowns/clown.tscn")
 @export var player : RigidBody3D
 
 #time variables
-var time = 10
+var time = 60
 var total_time = 0
 var last_tick
 
@@ -56,6 +56,9 @@ func _process(delta):
 		
 		%HUDCar.scale.x = player.sprite.scale.x
 		%HUDCar.scale.y = player.sprite.scale.y
+		
+		if Input.is_action_just_pressed("eject"):
+			eject_random_clown()
 	else:
 		display_game_over()
 
@@ -63,21 +66,7 @@ func add_clown(clown_data):
 	clownt += 1
 	
 	if clownt > max_clowns:
-		var surplus_clown = hud_clowns.get_children().pick_random()
-		remove_clown(surplus_clown)
-		Global.discard_clown(surplus_clown.clown_data)
-		surplus_clown.area_2d.monitoring = false
-		surplus_clown.queued_free = true
-		surplus_clown.collision_shape.disabled = true
-		surplus_clown.linear_velocity = Vector2(randf_range(-1000, 1000), randf_range(-500, -1500))
-		surplus_clown.slip_sound.play()
-		
-		var tween = get_tree().create_tween()
-		tween.tween_property(surplus_clown.sprite, "scale", Vector2.ZERO, .2).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_IN)
-		await tween.finished
-		
-		if is_instance_valid(surplus_clown):
-			surplus_clown.call_deferred("queue_free")
+		eject_random_clown()
 	
 	var hud_clown = HUD_CLOWN.instantiate()
 	hud_clowns.add_child(hud_clown)
@@ -135,7 +124,7 @@ func show_new_clown_panel(clown_data):
 		new_clown_panel.visible = false
 
 func display_game_over():
-	Global.record_times.append([total_time, "you"])
+	Global.record_times.append([total_time, "you."])
 	%GameOverMenu.record_times = Global.get_sorted_records()
 	
 	%GameOverMenu.visible = true
@@ -166,3 +155,19 @@ func quiet_honk():
 	for clown in hud_clowns.get_children():
 		clown.quiet_honk.play()
 		clown.pulse_sprite()
+
+func eject_random_clown():
+	var surplus_clown = hud_clowns.get_children().pick_random()
+	remove_clown(surplus_clown)
+	Global.discard_clown(surplus_clown.clown_data)
+	surplus_clown.area_2d.monitoring = false
+	surplus_clown.queued_free = true
+	surplus_clown.collision_shape.disabled = true
+	surplus_clown.linear_velocity = Vector2(randf_range(-1000, 1000), randf_range(-500, -1500))
+	surplus_clown.slip_sound.play()
+	var tween = get_tree().create_tween()
+	tween.tween_property(surplus_clown.sprite, "scale", Vector2.ZERO, .2).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_IN)
+	await tween.finished
+	
+	if is_instance_valid(surplus_clown):
+		surplus_clown.call_deferred("queue_free")

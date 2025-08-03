@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://do875tvsu36it"]
+[gd_scene load_steps=19 format=3 uid="uid://do875tvsu36it"]
 
 [ext_resource type="Script" path="res://UI/ui.gd" id="1_ec2qy"]
 [ext_resource type="Theme" uid="uid://bvsponfjm57s" path="res://UI/label_theme.tres" id="1_gkhql"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://b7aad4fseqd01" path="res://Sprites/textbox2.png" id="6_pdb4a"]
 [ext_resource type="Texture2D" uid="uid://b7c8lqvk7i1gp" path="res://Sprites/car_hud.png" id="6_v1agk"]
 [ext_resource type="Texture2D" uid="uid://cqcllpfm60uf7" path="res://Sprites/clown_sheet.png" id="7_yyq32"]
+[ext_resource type="PackedScene" uid="uid://oxcmta4v8hah" path="res://UI/clownlection.tscn" id="9_8kek5"]
 
 [sub_resource type="Animation" id="Animation_lkqwi"]
 length = 0.001
@@ -420,3 +421,12 @@ shape = SubResource("RectangleShape2D_s7mrg")
 
 [node name="HUDClowns" type="Node2D" parent="."]
 unique_name_in_owner = true
+
+[node name="Clownlection" parent="." instance=ExtResource("9_8kek5")]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+scale = Vector2(0.75, 0.75)
