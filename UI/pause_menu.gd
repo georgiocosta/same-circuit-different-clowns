@@ -7,8 +7,6 @@ var is_paused = false
 
 var music
 
-var prev_timescale = 1
-
 func _ready():
 	music = get_tree().get_first_node_in_group("music")
 	get_viewport().focus_exited.connect(focus_lost)
@@ -21,13 +19,13 @@ func _process(delta):
 
 func pause():
 	%PauseSound.play()
+	music.pause(is_paused)
 	#Unpausing
 	if is_paused:
 		if get_tree().paused == false:
 			return
 		get_tree().paused = false
 		is_paused = false
-		music.volume_db = 0
 		var tween = get_tree().create_tween()
 		tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 		tween.parallel().tween_property(self, "modulate", Color(1,1,1,0), .1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
@@ -36,16 +34,12 @@ func pause():
 		#quit_confirm_dialog.visible = false
 		visible = false
 		clown_panel.visible = false
-		Engine.time_scale = prev_timescale
 	#Pausing
 	else:
 		if get_tree().paused == true:
 			return
-		prev_timescale = Engine.time_scale
-		Engine.time_scale = 1
 		get_tree().paused = true
 		is_paused = true
-		music.volume_db = -10
 		visible = true
 		modulate = Color(1,1,1,0)
 		%Container.position = Vector2(0, 1000)

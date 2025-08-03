@@ -138,6 +138,7 @@ size = Vector2(0.25, 0.25)
 [node name="Player" type="RigidBody3D" node_paths=PackedStringArray("camera") groups=["player"]]
 mass = 2.5
 gravity_scale = 2.0
+continuous_cd = true
 linear_damp = 1.0
 script = ExtResource("1_0eppl")
 camera = NodePath("Pivot/Camera")

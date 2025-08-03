@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://cus7ut4pp2310"]
+[gd_scene load_steps=7 format=3 uid="uid://cus7ut4pp2310"]
 
 [ext_resource type="Script" path="res://UI/game_over_menu.gd" id="1_ckp4r"]
 [ext_resource type="Shader" path="res://Shaders/posterize.gdshader" id="1_e31yr"]
 [ext_resource type="Theme" uid="uid://bvsponfjm57s" path="res://UI/label_theme.tres" id="2_a2y55"]
+[ext_resource type="Texture2D" uid="uid://b3r716wh5c5p1" path="res://Sprites/textbox1.png" id="3_iscdf"]
 [ext_resource type="PackedScene" uid="uid://b7j170o36cg7u" path="res://UI/default_button.tscn" id="4_2jh80"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7anys"]
@@ -64,6 +65,7 @@ fit_content = true
 
 [node name="Records" type="VBoxContainer" parent="CenterContainer"]
 unique_name_in_owner = true
+z_index = 1
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -81,36 +83,56 @@ grow_vertical = 2
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
 theme = ExtResource("2_a2y55")
+theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
 text = "[center]00:00:00"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
 
 [node name="RecordLabel2" type="RichTextLabel" parent="CenterContainer/Records"]
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
 theme = ExtResource("2_a2y55")
+theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
 text = "[center]00:00:00"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
 
 [node name="RecordLabel3" type="RichTextLabel" parent="CenterContainer/Records"]
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
 theme = ExtResource("2_a2y55")
+theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
 text = "[center]00:00:00"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
 
 [node name="RecordLabel4" type="RichTextLabel" parent="CenterContainer/Records"]
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
 theme = ExtResource("2_a2y55")
+theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
 text = "[center]00:00:00"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
 
 [node name="RecordLabel5" type="RichTextLabel" parent="CenterContainer/Records"]
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
 theme = ExtResource("2_a2y55")
+theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
 text = "[center]00:00:00"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
 
 [node name="RestartButton" parent="CenterContainer" instance=ExtResource("4_2jh80")]
 layout_mode = 1
@@ -120,9 +142,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -234.5
-offset_top = -72.0
+offset_top = -92.0
 offset_right = 234.5
-offset_bottom = 0.0
+offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "restart?"
@@ -133,15 +155,38 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = 39.0
-offset_right = 164.0
-offset_bottom = 16.0
+offset_left = 74.0
+offset_right = 304.0
+offset_bottom = 31.0
 grow_horizontal = 2
 theme = ExtResource("2_a2y55")
+theme_override_font_sizes/font_size = 30
 placeholder_text = "enter your initials"
 max_length = 3
 flat = true
 
+[node name="NinePatchRect" type="NinePatchRect" parent="CenterContainer"]
+modulate = Color(1, 1, 1, 0.607843)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -150.0
+offset_right = 300.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_iscdf")
+region_rect = Rect2(0, 0, 48, 48)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="button_up" from="CenterContainer/RestartButton" to="." method="_on_restart_button_button_up"]
 [connection signal="focus_exited" from="CenterContainer/LineEdit" to="." method="_on_line_edit_focus_exited"]
+[connection signal="text_submitted" from="CenterContainer/LineEdit" to="." method="_on_line_edit_text_submitted"]

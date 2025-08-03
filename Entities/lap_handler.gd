@@ -10,13 +10,14 @@ func _ready():
 	init_clown_queue()
 	laps = get_children()
 	laps[0].is_active = true
+	send_in_the_clowns(laps.back())
 	for lap in laps:
 		lap.on_cleared.connect(switch_laps)
 
 func switch_laps():
 	var i = 0
 	for lap in laps:
-		if lap.time_extension > 15:
+		if lap.time_extension > 5:
 			lap.time_extension -= 5
 		
 		if lap.is_active:

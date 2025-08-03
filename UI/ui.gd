@@ -33,6 +33,10 @@ func _ready():
 	player.on_jump.connect(quiet_honk)
 	player.on_land.connect(quiet_honk)
 	
+	var tween = get_tree().create_tween()
+	tween.tween_property(%FadeIn, "modulate", Color(1,1,1,0), 1)
+	await tween.finished
+	
 	for clown_thumb in clownlection.grid_container.get_children():
 		clown_thumb.clown_panel_clicked.connect(setup_clown_panel)
 	get_tree().paused = true

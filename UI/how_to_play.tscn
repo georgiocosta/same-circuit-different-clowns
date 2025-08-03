@@ -1,0 +1,146 @@
+[gd_scene load_steps=9 format=3 uid="uid://ckrs4olhkfac0"]
+
+[ext_resource type="Script" path="res://UI/how_to_play.gd" id="1_7uy3w"]
+[ext_resource type="Theme" uid="uid://bvsponfjm57s" path="res://UI/label_theme.tres" id="1_ok7c3"]
+[ext_resource type="Texture2D" uid="uid://b3r716wh5c5p1" path="res://Sprites/textbox1.png" id="2_ua0ay"]
+[ext_resource type="Texture2D" uid="uid://cvbbq4y5ik526" path="res://Sprites/gif_frames.png" id="2_v6g2b"]
+[ext_resource type="PackedScene" uid="uid://b7j170o36cg7u" path="res://UI/default_button.tscn" id="4_7i5tm"]
+
+[sub_resource type="Animation" id="Animation_q44ra"]
+resource_name = "disposal"
+loop_mode = 1
+step = 0.04
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68]
+}
+
+[sub_resource type="Animation" id="Animation_vyqho"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mbep6"]
+_data = {
+"RESET": SubResource("Animation_vyqho"),
+"disposal": SubResource("Animation_q44ra")
+}
+
+[node name="HowToPlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7uy3w")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -550.0
+offset_top = -300.0
+offset_right = 550.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ua0ay")
+region_rect = Rect2(0, 0, 48, 48)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_ok7c3")
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "[center]
+
+use WASD to move
+
+brake with SHIFT
+
+jump with SPACE
+
+drive past  [wave amp=15.0 freq=5.0 connected=1][rainbow freq=1.0 sat=0.8 val=0.8 speed=1.0]clowns[/rainbow][/wave] to pick them up
+
+every [wave amp=15.0 freq=5.0 connected=1][rainbow freq=1.0 sat=0.8 val=0.8 speed=1.0]clown[/rainbow][/wave] has a unique ability. you can carry up to 10. 
+manage them wisely
+
+you can [color=red]dispose[/color] of [wave amp=15.0 freq=5.0 connected=1][rainbow freq=1.0 sat=0.8 val=0.8 speed=1.0]clowns[/rainbow][/wave] you don't want with the mouse like this ==>
+
+
+aim for a record time!
+
+good luck!!!"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1025, 316)
+scale = Vector2(0.822626, 0.822626)
+texture = ExtResource("2_v6g2b")
+hframes = 5
+vframes = 18
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D"]
+unique_name_in_owner = true
+libraries = {
+"": SubResource("AnimationLibrary_mbep6")
+}
+
+[node name="Button" parent="." instance=ExtResource("4_7i5tm")]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -394.0
+offset_top = -97.0
+offset_right = -50.0
+offset_bottom = -25.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 40
+text = "i understand now"
+
+[node name="FadeIn" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="button_up" from="Button" to="." method="_on_button_button_up"]

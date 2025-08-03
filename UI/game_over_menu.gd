@@ -6,6 +6,8 @@ extends Control
 
 var record_times = []
 
+var record_index = -1
+
 func _on_visibility_changed():
 	if visible == true:
 		modulate = Color(1,1,1,0)
@@ -29,6 +31,8 @@ func _on_visibility_changed():
 			
 			if record[1] == "you." :
 				record[1] = ""
+				record_index = i
+				line_edit.visible = true
 				print("pos: " + str(%Records.get_children()[i].global_position))
 				#4 is the default BoxContainer separation
 				%LineEdit.global_position.y = %Records.get_children()[i].global_position.y + i * (%Records.get_children()[i].custom_minimum_size.y + 4)
@@ -46,3 +50,10 @@ func _on_restart_button_button_up():
 
 func _on_line_edit_focus_exited():
 	line_edit.grab_focus()
+
+
+func _on_line_edit_text_submitted(new_text):
+	if record_index != -1:
+		record_times[record_index][1] = new_text
+		line_edit.visible = false
+		%Records.get_children()[record_index].text += new_text

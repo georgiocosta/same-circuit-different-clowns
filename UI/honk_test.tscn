@@ -1,0 +1,115 @@
+[gd_scene load_steps=11 format=3 uid="uid://6wehwkyu5mi5"]
+
+[ext_resource type="Theme" uid="uid://bvsponfjm57s" path="res://UI/label_theme.tres" id="1_kmcad"]
+[ext_resource type="Script" path="res://UI/honk_test.gd" id="1_q0k1m"]
+[ext_resource type="Texture2D" uid="uid://b2yauqxum6hxi" path="res://Sprites/honk_button.png" id="2_b2sb4"]
+[ext_resource type="AudioStream" uid="uid://5f2imjmnpdgq" path="res://Audio/SFX/Honks/27882__stickinthemud__bike-horn-double-toot-01.mp3" id="4_miubk"]
+[ext_resource type="PackedScene" uid="uid://b7j170o36cg7u" path="res://UI/default_button.tscn" id="5_2qtlp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4fvvp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0qh23"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qfrpv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ttqhj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hgfc1"]
+
+[node name="HonkTest" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_q0k1m")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -153.0
+offset_top = 250.0
+offset_right = 153.0
+offset_bottom = 278.0
+grow_horizontal = 2
+theme = ExtResource("1_kmcad")
+bbcode_enabled = true
+text = " [wave amp=5.0 freq=5.0 connected=1]adjust your volume until the honk is tolerable[/wave]"
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -33.5
+offset_top = -33.0
+offset_right = 33.5
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_4fvvp")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_0qh23")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_qfrpv")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ttqhj")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hgfc1")
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="Button"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(33, 33)
+texture = ExtResource("2_b2sb4")
+
+[node name="Honk" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("4_miubk")
+
+[node name="OkButton" parent="." instance=ExtResource("5_2qtlp")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -32.0
+offset_top = -92.0
+offset_right = 32.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "ok"
+
+[node name="FadeIn" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="button_up" from="Button" to="." method="_on_button_button_up"]
+[connection signal="button_up" from="OkButton" to="." method="_on_ok_button_button_up"]

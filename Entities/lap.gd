@@ -15,9 +15,9 @@ func _ready():
 
 func lap_time_bonus(call):
 	if call:
-		time_bonus += 15
+		time_bonus += 5
 	else:
-		time_bonus -= 15
+		time_bonus -= 5
 
 func _set_active(value):
 	is_active = value

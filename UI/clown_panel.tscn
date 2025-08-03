@@ -70,5 +70,6 @@ offset_bottom = 175.0
 theme = ExtResource("4_k13q4")
 bbcode_enabled = true
 text = "[center]clown perk description here[/center]"
+scroll_active = false
 
 [connection signal="gui_input" from="Panel" to="." method="_on_panel_gui_input"]

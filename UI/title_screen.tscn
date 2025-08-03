@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://c1vu0ff2b8cms"]
+[gd_scene load_steps=6 format=3 uid="uid://c1vu0ff2b8cms"]
 
 [ext_resource type="Script" path="res://UI/title_screen.gd" id="1_bihea"]
 [ext_resource type="Texture2D" uid="uid://dn013k7w8dn2r" path="res://Sprites/title.png" id="2_6xfae"]
 [ext_resource type="Theme" uid="uid://bvsponfjm57s" path="res://UI/label_theme.tres" id="2_u2sno"]
 [ext_resource type="PackedScene" uid="uid://b7j170o36cg7u" path="res://UI/default_button.tscn" id="3_w36k6"]
+[ext_resource type="AudioStream" uid="uid://ccrogxagdwxf2" path="res://Audio/Music/Super Circus.mp3" id="5_1sr0u"]
 
 [node name="TitleScreen" type="Control"]
 layout_mode = 3
@@ -33,6 +34,15 @@ bbcode_enabled = true
 text = " [wave amp=15.0 freq=5.0 connected=1]same circuit, 
                  different clowns[/wave]"
 
+[node name="TutorialButton" parent="." instance=ExtResource("3_w36k6")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 677.0
+offset_top = 410.0
+offset_right = 1049.0
+offset_bottom = 482.0
+text = "how to play??!"
+
 [node name="StartButton" parent="." instance=ExtResource("3_w36k6")]
 unique_name_in_owner = true
 layout_mode = 1
@@ -50,4 +60,20 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 40
 text = "get clowning"
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_1sr0u")
+autoplay = true
+
+[node name="FadeIn" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="button_up" from="TutorialButton" to="." method="_on_tutorial_button_button_up"]
 [connection signal="button_up" from="StartButton" to="." method="_on_start_button_button_up"]

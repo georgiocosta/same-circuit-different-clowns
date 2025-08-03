@@ -528,6 +528,17 @@ offset_right = 608.0
 offset_bottom = 628.0
 text = "ok"
 
+[node name="FadeIn" type="ColorRect" parent="."]
+unique_name_in_owner = true
+z_index = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [connection signal="visibility_changed" from="ClownlectionContainer/ClownPanel" to="." method="_on_clown_panel_visibility_changed"]
 
 [editable path="ClownlectionContainer/ClownPanel"]

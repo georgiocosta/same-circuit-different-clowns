@@ -49,7 +49,7 @@ func _on_pickup_area_body_entered(body):
 		await tween.finished
 		var ui = get_tree().get_first_node_in_group("ui")
 		ui.add_clown(clown_data)
-		ui.add_time(10)
+		ui.add_time(2)
 		honk.play()
 		await honk.finished
 		call_deferred("queue_free")
