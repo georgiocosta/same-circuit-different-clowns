@@ -100,6 +100,8 @@ func add_clown(clown_data):
 	if clownt > max_clowns:
 		eject_random_clown()
 	
+	Global.meet_clown(clown_data)
+	
 	var hud_clown = HUD_CLOWN.instantiate()
 	hud_clowns.add_child(hud_clown)
 	hud_clown.clown_data = clown_data.copy()

@@ -8,6 +8,7 @@ func _ready():
 	var clowns = grid_container.get_children()
 	
 	var i = 0
-	for clown in ClownDB.clowns:
+	#for clown in ClownDB.clowns:
+	for clown in Global.clowns_met:
 		clowns[i].setup(clown.copy())
 		i += 1

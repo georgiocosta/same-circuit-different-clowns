@@ -4,9 +4,12 @@ var dragging = false
 
 var record_times = [[20, "dlc"], [30, "elc"], [5, "flc"], [40, "glc"]]
 
-var clowns_met = []
+var clowns_met
 
 const CLOWN = preload("res://Entities/Clowns/clown.tscn")
+
+func _ready():
+	clowns_met = [ClownDB.clowns[0]]
 
 func discard_clown(clown_data):
 	var player = get_tree().get_first_node_in_group("player")
@@ -39,3 +42,9 @@ func get_sorted_records():
 		record_times = record_times.slice(0, 5)
 	#print(sorted_records)
 	return record_times
+
+func meet_clown(new_clown):
+	for clown in clowns_met:
+		if clown.sprite_atlas == new_clown.sprite_atlas:
+			return
+	clowns_met.append(new_clown.copy())

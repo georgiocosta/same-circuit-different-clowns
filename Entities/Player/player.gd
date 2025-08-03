@@ -43,6 +43,8 @@ var weight = 1
 var keep_jumping = false
 var steer_speed_modifier = 1
 @onready var horse_sprite = %HorseSprite
+var steer_flip = 1
+var driving_flip = 1
 
 signal on_jump
 signal on_land
@@ -51,8 +53,8 @@ func _ready():
 	last_track_position = global_position
 
 func _process(delta):
-	steer_direction = Input.get_axis("right", "left")
-	drive_direction = Input.get_axis("accelerate", "reverse")
+	steer_direction = Input.get_axis("right", "left") * steer_flip
+	drive_direction = Input.get_axis("accelerate", "reverse") * driving_flip
 	
 	#steer the opposite way in reverse
 	if drive_direction > 0:
@@ -127,7 +129,7 @@ func jump():
 		%GroundRay.enabled = false
 		jumps -= 1
 		%JumpCooldownTimer.start()
-		apply_central_force(%GroundRay.get_collision_normal() * jump_force / weight)
+		apply_central_force(%GroundRay.get_collision_normal() * jump_force / clampf(weight, .1, 1))
 		[%Boing1, %Boing2].pick_random().play()
 		on_jump.emit()
 

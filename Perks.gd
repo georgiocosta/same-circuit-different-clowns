@@ -11,6 +11,11 @@ signal _double_weight(call)
 signal _speed_down(call)
 signal _steer_speed_up(call)
 signal _less_jump(call)
+signal _steer_speed_down(call)
+signal _flip_driving(call)
+
+signal _weight_down(call)
+signal _flip_steering(call)
 
 func call_perk(perk, call):
 	var callable = Callable(self, perk)
@@ -67,6 +72,21 @@ func steer_speed_up(call):
 func less_jump(call):
 	_less_jump.emit(call)
 	
-#013 - Jester 3
+#013 - steering speed down
+func steer_speed_down(call):
+	_steer_speed_down.emit(call)
+
 #014 - Jester 4
 #015 - Jester 5
+
+#016 - flip driving
+func flip_driving(call):
+	_flip_driving.emit(call)
+
+#021 - weight down
+func weight_down(call):
+	_weight_down.emit(call)
+
+#022 - flip steering
+func flip_steering(call):
+	_flip_steering.emit(call)
