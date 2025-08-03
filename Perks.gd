@@ -6,10 +6,11 @@ signal _friction_down(call)
 signal _speed_up(call)
 signal _mute(call)
 signal _keep_jumping(call)
-#horse here
+signal _horse(call)
 signal _double_weight(call)
 signal _speed_down(call)
 signal _steer_speed_up(call)
+signal _less_jump(call)
 
 func call_perk(perk, call):
 	var callable = Callable(self, perk)
@@ -47,7 +48,8 @@ func keep_jumping(call):
 	_keep_jumping.emit(call)
 
 #008 - horse
-#not yet
+func horse(call):
+	_horse.emit(call)
 
 #009 - double weight
 func double_weight(call):
@@ -61,7 +63,10 @@ func speed_down(call):
 func steer_speed_up(call):
 	_steer_speed_up.emit(call)
 
-#012 - Jester 2
+#012 - one less jump
+func less_jump(call):
+	_less_jump.emit(call)
+	
 #013 - Jester 3
 #014 - Jester 4
 #015 - Jester 5

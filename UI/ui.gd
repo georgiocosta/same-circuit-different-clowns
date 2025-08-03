@@ -15,6 +15,8 @@ const CLOWN = preload("res://Entities/Clowns/clown.tscn")
 
 @export var player : RigidBody3D
 
+var music
+
 #time variables
 var time = 60
 var total_time = 0
@@ -32,7 +34,7 @@ func _ready():
 	player.on_jump.connect(jump_hud_car)
 	player.on_jump.connect(quiet_honk)
 	player.on_land.connect(quiet_honk)
-	
+	music = get_tree().get_first_node_in_group("music")
 	var tween = get_tree().create_tween()
 	tween.tween_property(%FadeIn, "modulate", Color(1,1,1,0), 1)
 	await tween.finished
@@ -42,12 +44,22 @@ func _ready():
 	get_tree().paused = true
 	
 	await %StartButton.button_up
+
+	clownlection.grid_container.visible = false
+	clown_panel.visible = false
+	$ClownlectionContainer/RichTextLabel.visible = false
+	%StartButton.visible = false
+	%ReadyAnimationPlayer.play("ready")
+	%ReadySound.play()
+	await %ReadyAnimationPlayer.animation_finished
+	
 	get_tree().paused = false
 	clownlection_container.visible = false
 	var clown_data = clown_panel.clown_data.copy()
 	
 	await get_tree().create_timer(.1).timeout
 	add_clown(clown_data)
+	music.play_next_song()
 
 func _process(delta):
 	if time >= 0:
@@ -148,7 +160,7 @@ func display_game_over():
 	%GameOverMenu.record_times = Global.get_sorted_records()
 	
 	%GameOverMenu.visible = true
-	
+	music.stop()
 	get_tree().paused = true
 
 func _set_clownt(value):

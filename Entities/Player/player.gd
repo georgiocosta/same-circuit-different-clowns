@@ -7,6 +7,7 @@ extends RigidBody3D
 @onready var sprite = %Sprite3D
 @onready var animation_player = %AnimationPlayer
 @onready var dust_particles = %CPUParticles3D
+@onready var sprite_joint = %SpriteJoint
 
 const SPEED_THRESHOLD = 100
 
@@ -41,6 +42,7 @@ var speed_mult = 1
 var weight = 1
 var keep_jumping = false
 var steer_speed_modifier = 1
+@onready var horse_sprite = %HorseSprite
 
 signal on_jump
 signal on_land
@@ -105,8 +107,10 @@ func steer(steer_direction, delta):
 			animation_player.play("turn")
 			if steer_direction < 0:
 				sprite.flip_h = true
+				horse_sprite.flip_h = true
 			else:
 				sprite.flip_h = false
+				horse_sprite.flip_h = false
 	else:
 		steering = 0
 		#await get_tree().create_timer(0.4).timeout
@@ -130,18 +134,18 @@ func jump():
 func update_sprite(delta):
 	#if %GroundRay.is_colliding():
 	#	sprite.global_basis.y = %GroundRay.get_collision_normal()
-	sprite.global_position = global_position + Vector3(0, -.25, 0)
+	sprite_joint.global_position = global_position + Vector3(0, -.25, 0)
 	
 	if is_shaking:
-		sprite.global_position += Vector3(randf_range(-1, 1) * shake_amount, randf_range(-1, 1) * shake_amount, 0)
+		sprite_joint.global_position += Vector3(randf_range(-1, 1) * shake_amount, randf_range(-1, 1) * shake_amount, 0)
 		dust_particles.emitting = true
 	else:
 		dust_particles.emitting = false
 	
 	if !%GroundRay.is_colliding():
 		is_grounded = false
-		sprite.scale.x = lerp(sprite.scale.x, 1 / clampf(abs(linear_velocity.y), .8, 1.5), delta * squash_speed)
-		sprite.scale.y = lerp(sprite.scale.y, 1 * clampf(abs(linear_velocity.y), .8, 1.5), delta * squash_speed)
+		sprite_joint.scale.x = lerp(sprite_joint.scale.x, 1 / clampf(abs(linear_velocity.y), .8, 1.5), delta * squash_speed)
+		sprite_joint.scale.y = lerp(sprite_joint.scale.y, 1 * clampf(abs(linear_velocity.y), .8, 1.5), delta * squash_speed)
 	else:
 		if !is_grounded:
 			on_land.emit()
@@ -163,11 +167,11 @@ func update_sprite(delta):
 		#sprite.basis = Basis(Quaternion(sprite.basis.y, %GroundRay.get_collision_normal()) * sprite.basis.get_rotation_quaternion())
 		
 		#sprite.basis.y = %GroundRay.get_collision_normal()
-		sprite.global_basis.x = -pivot.basis.z.cross(%GroundRay.get_collision_normal())
-		sprite.global_basis = sprite.global_basis.orthonormalized()
+		sprite_joint.global_basis.x = -pivot.basis.z.cross(%GroundRay.get_collision_normal())
+		sprite_joint.global_basis = sprite_joint.global_basis.orthonormalized()
 		
-		sprite.scale.x = lerp(sprite.scale.x, 1.0, delta * squash_speed)
-		sprite.scale.y = lerp(sprite.scale.y, 1.0, delta * squash_speed)
+		sprite_joint.scale.x = lerp(sprite_joint.scale.x, 1.0, delta * squash_speed)
+		sprite_joint.scale.y = lerp(sprite_joint.scale.y, 1.0, delta * squash_speed)
 		
 	if %ShadowRay.is_colliding():
 		%ShadowSprite.global_position.y = %ShadowRay.get_collision_point().y + .1

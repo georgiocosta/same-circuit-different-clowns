@@ -11,6 +11,8 @@ func _ready():
 	Perks._mute.connect(mute)
 	Perks._keep_jumping.connect(keep_jumping)
 	Perks._steer_speed_up.connect(steer_speed_up)
+	Perks._less_jump.connect(less_jump)
+	Perks._horse.connect(horse)
 
 func extra_jump(call):
 	if call:
@@ -53,3 +55,13 @@ func steer_speed_up(call):
 		player.steer_speed_modifier += 1
 	else:
 		player.steer_speed_modifier -= 1
+
+func less_jump(call):
+	if call and player.max_jumps > 0:
+		player.max_jumps -= 1
+	else:
+		player.max_jumps += 1
+
+func horse(call):
+	player.sprite.visible = !call
+	player.horse_sprite.visible = call

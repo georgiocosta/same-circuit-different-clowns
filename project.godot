@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Same Circuit, Different Clowns"
-run/main_scene="res://Scenes/world.tscn"
+run/main_scene="res://UI/honk_test.tscn"
 config/features=PackedStringArray("4.2", "GL Compatibility")
 run/max_fps=60
 config/icon="res://Sprites/clown_icon.png"

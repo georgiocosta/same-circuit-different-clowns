@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://cus7ut4pp2310"]
+[gd_scene load_steps=8 format=3 uid="uid://cus7ut4pp2310"]
 
 [ext_resource type="Script" path="res://UI/game_over_menu.gd" id="1_ckp4r"]
 [ext_resource type="Shader" path="res://Shaders/posterize.gdshader" id="1_e31yr"]
 [ext_resource type="Theme" uid="uid://bvsponfjm57s" path="res://UI/label_theme.tres" id="2_a2y55"]
 [ext_resource type="Texture2D" uid="uid://b3r716wh5c5p1" path="res://Sprites/textbox1.png" id="3_iscdf"]
 [ext_resource type="PackedScene" uid="uid://b7j170o36cg7u" path="res://UI/default_button.tscn" id="4_2jh80"]
+[ext_resource type="AudioStream" uid="uid://da1u5o183ospu" path="res://Audio/Music/cort_circocomica1_dm-290837.mp3" id="6_q8snu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7anys"]
 shader = ExtResource("1_e31yr")
@@ -185,6 +186,10 @@ patch_margin_left = 16
 patch_margin_top = 16
 patch_margin_right = 16
 patch_margin_bottom = 16
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("6_q8snu")
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="button_up" from="CenterContainer/RestartButton" to="." method="_on_restart_button_button_up"]

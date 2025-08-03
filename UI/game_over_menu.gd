@@ -10,6 +10,8 @@ var record_index = -1
 
 func _on_visibility_changed():
 	if visible == true:
+		%Music.play()
+		
 		modulate = Color(1,1,1,0)
 		center_container.position = Vector2(0, 1000)
 		var tween = get_tree().create_tween()
