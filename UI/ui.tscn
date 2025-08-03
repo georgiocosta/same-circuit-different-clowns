@@ -1,7 +1,8 @@
-[gd_scene load_steps=19 format=3 uid="uid://do875tvsu36it"]
+[gd_scene load_steps=23 format=3 uid="uid://do875tvsu36it"]
 
 [ext_resource type="Script" path="res://UI/ui.gd" id="1_ec2qy"]
 [ext_resource type="Theme" uid="uid://bvsponfjm57s" path="res://UI/label_theme.tres" id="1_gkhql"]
+[ext_resource type="Shader" path="res://Shaders/speed_lines.gdshader" id="2_k1cpu"]
 [ext_resource type="PackedScene" uid="uid://cus7ut4pp2310" path="res://UI/game_over_menu.tscn" id="3_5wfdr"]
 [ext_resource type="PackedScene" uid="uid://cxj8l858cwg4" path="res://UI/pause_menu.tscn" id="3_v5n2t"]
 [ext_resource type="Texture2D" uid="uid://b4qmumxtc8dng" path="res://Sprites/clown_icon.png" id="4_lh8nl"]
@@ -9,6 +10,23 @@
 [ext_resource type="Texture2D" uid="uid://b7c8lqvk7i1gp" path="res://Sprites/car_hud.png" id="6_v1agk"]
 [ext_resource type="Texture2D" uid="uid://cqcllpfm60uf7" path="res://Sprites/clown_sheet.png" id="7_yyq32"]
 [ext_resource type="PackedScene" uid="uid://oxcmta4v8hah" path="res://UI/clownlection.tscn" id="9_8kek5"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_do2l3"]
+frequency = 0.2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6fi2w"]
+noise = SubResource("FastNoiseLite_do2l3")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wkpnj"]
+shader = ExtResource("2_k1cpu")
+shader_parameter/line_color = Color(1, 1, 1, 0.392157)
+shader_parameter/line_count = 1.0
+shader_parameter/line_density = 0.0
+shader_parameter/line_faloff = 0.005
+shader_parameter/mask_size = 0.0
+shader_parameter/mask_edge = 0.75
+shader_parameter/animation_speed = 10.0
+shader_parameter/noise = SubResource("NoiseTexture2D_6fi2w")
 
 [sub_resource type="Animation" id="Animation_lkqwi"]
 length = 0.001
@@ -140,6 +158,16 @@ size = Vector2(81.9337, 20)
 
 [node name="UI" type="CanvasLayer" groups=["ui"]]
 script = ExtResource("1_ec2qy")
+
+[node name="SpeedLines" type="ColorRect" parent="."]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_wkpnj")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="PauseMenu" parent="." instance=ExtResource("3_v5n2t")]
 unique_name_in_owner = true
@@ -348,10 +376,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 877.0
-offset_top = 523.0
-offset_right = 1127.0
-offset_bottom = 623.0
+offset_left = -275.0
+offset_top = -125.0
+offset_right = -25.0
+offset_bottom = -25.0
 grow_horizontal = 0
 grow_vertical = 0
 pivot_offset = Vector2(125, 50)

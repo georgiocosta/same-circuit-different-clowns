@@ -56,7 +56,7 @@ func _process(delta):
 		
 		%HUDCar.scale.x = player.sprite.scale.x
 		%HUDCar.scale.y = player.sprite.scale.y
-		
+		%SpeedLines.material.set("shader_parameter/line_density", clampf((Vector2(player.linear_velocity.x, player.linear_velocity.z).length() / (player.acceleration * 1.25)), 0, .5))
 		if Input.is_action_just_pressed("eject"):
 			eject_random_clown()
 	else:
