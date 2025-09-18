@@ -1,0 +1,15 @@
+Node3D
+AudioStreamPlayer
+Sprite3D
+AnimationPlayer
+AnimationTree
+Label
+Panel
+ColorRect
+Control
+TextureRect
+Button
+RichTextLabel
+Sprite2D
+AnimatedSprite2D
+Node

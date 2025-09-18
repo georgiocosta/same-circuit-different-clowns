@@ -190,6 +190,7 @@ patch_margin_bottom = 16
 [node name="Music" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true
 stream = ExtResource("6_q8snu")
+bus = &"Music"
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="button_up" from="CenterContainer/RestartButton" to="." method="_on_restart_button_button_up"]

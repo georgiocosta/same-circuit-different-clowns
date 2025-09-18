@@ -1,10 +1,11 @@
-[gd_scene load_steps=11 format=3 uid="uid://6wehwkyu5mi5"]
+[gd_scene load_steps=12 format=3 uid="uid://6wehwkyu5mi5"]
 
 [ext_resource type="Theme" uid="uid://bvsponfjm57s" path="res://UI/label_theme.tres" id="1_kmcad"]
 [ext_resource type="Script" path="res://UI/honk_test.gd" id="1_q0k1m"]
 [ext_resource type="Texture2D" uid="uid://b2yauqxum6hxi" path="res://Sprites/honk_button.png" id="2_b2sb4"]
 [ext_resource type="AudioStream" uid="uid://5f2imjmnpdgq" path="res://Audio/SFX/Honks/27882__stickinthemud__bike-horn-double-toot-01.mp3" id="4_miubk"]
 [ext_resource type="PackedScene" uid="uid://b7j170o36cg7u" path="res://UI/default_button.tscn" id="5_2qtlp"]
+[ext_resource type="PackedScene" uid="uid://b1a4i77tn8h0w" path="res://UI/fade.tscn" id="6_lhqrs"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4fvvp"]
 
@@ -100,18 +101,13 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "ok"
 
-[node name="FadeIn" type="ColorRect" parent="."]
+[node name="Fade" parent="." instance=ExtResource("6_lhqrs")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0, 0, 0, 1)
 
-[node name="RichTextLabel" type="RichTextLabel" parent="FadeIn"]
+[node name="IntroLabel" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

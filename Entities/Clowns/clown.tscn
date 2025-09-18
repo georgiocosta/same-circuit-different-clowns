@@ -13,12 +13,12 @@ radius = 3.0
 
 [node name="Clown" type="CharacterBody3D"]
 script = ExtResource("1_x1bro")
-clown_name = "Clown"
-perk_description = "no special effect!"
 
 [node name="Sprite3D" type="Sprite3D" parent="."]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 billboard = 2
+texture_filter = 0
 texture = ExtResource("2_vjh68")
 hframes = 10
 vframes = 10

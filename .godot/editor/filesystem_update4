@@ -1,0 +1,10 @@
+res://UI/clownlection.tscn
+res://UI/label_theme.tres
+res://Shaders/speed_lines.gdshader
+res://Shaders/posterize.gdshader
+res://UI/default_button.tres
+res://Models/RoadMat.tres
+res://Models/OffroadMat.tres
+res://Models/OuterRoadMat.tres
+res://Autoload/Perks.gd
+res://UI/timer.gd

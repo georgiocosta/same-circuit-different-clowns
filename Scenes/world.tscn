@@ -43,10 +43,12 @@ transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.4934
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_nlaij")
 
-[node name="UI" parent="." node_paths=PackedStringArray("player") instance=ExtResource("3_pcm04")]
+[node name="UI" parent="." node_paths=PackedStringArray("player", "lap_handler", "music") instance=ExtResource("3_pcm04")]
 player = NodePath("../Player")
+lap_handler = NodePath("../LapHandler")
+music = NodePath("../MusicHandler")
 
-[node name="LapHandler" parent="." groups=["lap_handler"] instance=ExtResource("3_xhaqb")]
+[node name="LapHandler" parent="." instance=ExtResource("3_xhaqb")]
 
 [node name="Lap1" parent="LapHandler" node_paths=PackedStringArray("clown_spawns") instance=ExtResource("4_1agw0")]
 transform = Transform3D(-0.0224783, 0, 0.999747, -0.0156336, 0.999878, -0.000351505, -0.999625, -0.0156375, -0.0224755, 7.39958, 2.24924, 160.364)

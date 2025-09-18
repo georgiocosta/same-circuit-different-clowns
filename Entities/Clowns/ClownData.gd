@@ -7,12 +7,12 @@ class_name ClownData
 @export var honk : AudioStream
 @export var perk_name : String
 
-func _init(_clown_name, _perk_description, _sprite_atlas, _honk, _perk_name):
+func _init(_clown_name : String, _perk_description : String, _sprite_atlas : int, _honk : AudioStream, _perk_name : String) -> void:
 	clown_name = _clown_name
 	perk_description = _perk_description
 	sprite_atlas = _sprite_atlas
 	honk = _honk
 	perk_name = _perk_name
 
-func copy():
+func copy() -> ClownData:
 	return ClownData.new(clown_name, perk_description, sprite_atlas, honk, perk_name)

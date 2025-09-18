@@ -1,0 +1,62 @@
+[gd_scene load_steps=7 format=3 uid="uid://0oysts0ny0tl"]
+
+[ext_resource type="Script" path="res://Entities/Clowns/hud_clown.gd" id="1_e6fcx"]
+[ext_resource type="Texture2D" uid="uid://cqcllpfm60uf7" path="res://Sprites/clown_sheet.png" id="2_d50xu"]
+[ext_resource type="AudioStream" uid="uid://5f2imjmnpdgq" path="res://Audio/SFX/Honks/27882__stickinthemud__bike-horn-double-toot-01.mp3" id="3_81x4t"]
+[ext_resource type="AudioStream" uid="uid://bpc7vhp46qqts" path="res://Audio/SFX/110390__soundscalpelcom__cartoon_siren_whistle_001.mp3" id="4_2mbip"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f2w5n"]
+radius = 11.0
+height = 46.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gjou4"]
+size = Vector2(49, 74)
+
+[node name="HUDClown" type="RigidBody2D"]
+script = ExtResource("1_e6fcx")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -4)
+texture = ExtResource("2_d50xu")
+hframes = 10
+vframes = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+unique_name_in_owner = true
+shape = SubResource("CapsuleShape2D_f2w5n")
+
+[node name="Honk" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("3_81x4t")
+bus = &"SFX"
+
+[node name="QuietHonk" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("3_81x4t")
+volume_db = -40.0
+bus = &"SFX"
+
+[node name="SlipSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("4_2mbip")
+
+[node name="Area2D" type="Area2D" parent="."]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-0.5, -4)
+shape = SubResource("RectangleShape2D_gjou4")
+
+[node name="Panel" type="Panel" parent="."]
+modulate = Color(1, 1, 1, 0)
+offset_left = -25.0
+offset_top = -37.0
+offset_right = 25.0
+offset_bottom = 38.0
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+
+[connection signal="tree_entered" from="." to="." method="_on_tree_entered"]
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

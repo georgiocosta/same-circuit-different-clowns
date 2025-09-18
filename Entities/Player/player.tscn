@@ -1,15 +1,17 @@
-[gd_scene load_steps=29 format=3 uid="uid://dk8tc37nspm1g"]
+[gd_scene load_steps=31 format=3 uid="uid://dk8tc37nspm1g"]
 
 [ext_resource type="Script" path="res://Entities/Player/player.gd" id="1_0eppl"]
-[ext_resource type="Texture2D" uid="uid://drvg8dqmqcp1d" path="res://icon.svg" id="2_odbik"]
-[ext_resource type="Script" path="res://Entities/Player/pivot.gd" id="4_6ecxx"]
+[ext_resource type="Texture2D" uid="uid://byi3n31n3dkwq" path="res://Sprites/clown_base.png" id="2_j3gm0"]
+[ext_resource type="Script" path="res://Entities/Player/player_sprites.gd" id="4_og07u"]
 [ext_resource type="Texture2D" uid="uid://cowtmqhrlgn2r" path="res://Sprites/car2.png" id="5_ecjaj"]
 [ext_resource type="PackedScene" uid="uid://bpmitu4i2thnm" path="res://Entities/Player/camera.tscn" id="5_riwar"]
 [ext_resource type="AudioStream" uid="uid://cxc0t6q264jyr" path="res://Audio/SFX/537060__suzenako__boing-01.mp3" id="6_2cfw1"]
 [ext_resource type="Texture2D" uid="uid://cqcllpfm60uf7" path="res://Sprites/clown_sheet.png" id="6_a8xx2"]
 [ext_resource type="AudioStream" uid="uid://8x8wag4yel6t" path="res://Audio/SFX/537060__suzenako__boing-02.mp3" id="7_6tnw2"]
+[ext_resource type="Script" path="res://Entities/Player/player_particles.gd" id="7_vy41i"]
 [ext_resource type="Texture2D" uid="uid://cu32nw46maljt" path="res://Sprites/clown_shadow.png" id="7_yl32k"]
 [ext_resource type="AudioStream" uid="uid://crr7vppd0uuca" path="res://Audio/SFX/tone.mp3" id="8_eiqbc"]
+[ext_resource type="Script" path="res://Entities/Player/player_sounds.gd" id="9_nuiio"]
 [ext_resource type="AudioStream" uid="uid://ilikov7ch276" path="res://Audio/SFX/765811__owethanjames__balloon-deflate.wav" id="9_tfgca"]
 [ext_resource type="Script" path="res://Entities/Player/player_perks.gd" id="9_wap1t"]
 [ext_resource type="Texture2D" uid="uid://dx2pn8buoyulj" path="res://Sprites/particle.png" id="11_kn5rb"]
@@ -21,7 +23,7 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4gbxd"]
 transparency = 1
 albedo_color = Color(1, 1, 1, 0.392157)
-albedo_texture = ExtResource("2_odbik")
+albedo_texture = ExtResource("2_j3gm0")
 
 [sub_resource type="SphereMesh" id="SphereMesh_wlaqo"]
 material = SubResource("StandardMaterial3D_4gbxd")
@@ -106,6 +108,7 @@ transparency = 1
 no_depth_test = true
 shading_mode = 0
 albedo_texture = ExtResource("11_kn5rb")
+texture_filter = 0
 billboard_mode = 3
 billboard_keep_scale = true
 particles_anim_h_frames = 1
@@ -129,6 +132,7 @@ transparency = 1
 no_depth_test = true
 shading_mode = 0
 albedo_texture = SubResource("CompressedTexture2D_pw82l")
+texture_filter = 0
 billboard_mode = 2
 billboard_keep_scale = true
 
@@ -157,35 +161,39 @@ visible = false
 mesh = SubResource("SphereMesh_wlaqo")
 
 [node name="Pivot" type="Node3D" parent="."]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.166275, 0)
 top_level = true
-script = ExtResource("4_6ecxx")
 
 [node name="Camera" parent="Pivot" node_paths=PackedStringArray("player") instance=ExtResource("5_riwar")]
 top_level = true
 offset = Vector3(0, 1, 1.5)
 player = NodePath("../..")
 
-[node name="SpriteJoint" type="Node3D" parent="Pivot"]
+[node name="Sprites" type="Node3D" parent="Pivot" node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
+script = ExtResource("4_og07u")
+player = NodePath("../..")
 
-[node name="HorseSprite" type="Sprite3D" parent="Pivot/SpriteJoint"]
+[node name="HorseSprite" type="Sprite3D" parent="Pivot/Sprites"]
 unique_name_in_owner = true
 visible = false
 no_depth_test = true
+texture_filter = 0
 texture = ExtResource("6_a8xx2")
 hframes = 10
 vframes = 10
 frame = 7
 
-[node name="Sprite3D" type="Sprite3D" parent="Pivot/SpriteJoint"]
+[node name="CarSprite" type="Sprite3D" parent="Pivot/Sprites"]
 unique_name_in_owner = true
 no_depth_test = true
+texture_filter = 0
 texture = ExtResource("5_ecjaj")
 hframes = 3
 vframes = 2
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Pivot/SpriteJoint/Sprite3D"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Pivot/Sprites/CarSprite"]
 unique_name_in_owner = true
 libraries = {
 "": SubResource("AnimationLibrary_irv0k")
@@ -199,7 +207,11 @@ target_position = Vector3(0, -0.75, 0)
 unique_name_in_owner = true
 target_position = Vector3(0, -10, 0)
 
-[node name="CPUParticles3D" type="CPUParticles3D" parent="Pivot"]
+[node name="Particles" type="Node3D" parent="Pivot" node_paths=PackedStringArray("player")]
+script = ExtResource("7_vy41i")
+player = NodePath("../..")
+
+[node name="DustParticles" type="CPUParticles3D" parent="Pivot/Particles"]
 unique_name_in_owner = true
 transform = Transform3D(0.999436, 0, 0.0335913, 0, 1, 0, -0.0335913, 0, 0.999436, 0, -0.5, 0.1)
 emitting = false
@@ -215,7 +227,7 @@ initial_velocity_max = 2.0
 scale_amount_min = 0.0
 scale_amount_curve = SubResource("Curve_3lmv8")
 
-[node name="LandParticles" type="CPUParticles3D" parent="Pivot"]
+[node name="LandParticles" type="CPUParticles3D" parent="Pivot/Particles"]
 unique_name_in_owner = true
 transform = Transform3D(0.999436, 0, 0.0335913, 0, 1, 0, -0.0335913, 0, 0.999436, 0, -0.75, 0)
 emitting = false
@@ -243,6 +255,8 @@ no_depth_test = true
 texture = ExtResource("7_yl32k")
 
 [node name="Sounds" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("9_nuiio")
 
 [node name="Boing1" type="AudioStreamPlayer" parent="Sounds"]
 unique_name_in_owner = true
@@ -273,7 +287,7 @@ player = NodePath("..")
 
 [node name="JumpCooldownTimer" type="Timer" parent="."]
 unique_name_in_owner = true
-wait_time = 0.05
+wait_time = 0.1
 one_shot = true
 
 [connection signal="area_exited" from="Area3D" to="." method="_on_area_3d_area_exited"]

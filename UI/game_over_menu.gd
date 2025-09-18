@@ -1,16 +1,18 @@
 extends Control
 
-@onready var game_over_label = %GameOverLabel
-@onready var center_container = %CenterContainer
-@onready var line_edit = %LineEdit
+@onready var game_over_label : RichTextLabel = %GameOverLabel
+@onready var center_container : Control = %CenterContainer
+@onready var line_edit : LineEdit = %LineEdit
+@onready var music : AudioStreamPlayer = %Music
+@onready var records : VBoxContainer = %Records
 
-var record_times = []
+var record_times : Array[Array] = []
 
-var record_index = -1
+var record_index : int = -1
 
-func _on_visibility_changed():
+func _on_visibility_changed() -> void:
 	if visible == true:
-		%Music.play()
+		music.play()
 		
 		modulate = Color(1,1,1,0)
 		center_container.position = Vector2(0, 1000)
@@ -21,10 +23,10 @@ func _on_visibility_changed():
 		
 		var i = 0
 		
-		print(record_times)
+		#print(record_times)
 		
 		for record in record_times:
-			print(record)
+			#print(record)
 			var total_time = record[0]
 			var ms = fmod(total_time,1) * 1000
 			var seconds = fmod(total_time,60)
@@ -35,27 +37,23 @@ func _on_visibility_changed():
 				record[1] = ""
 				record_index = i
 				line_edit.visible = true
-				print("pos: " + str(%Records.get_children()[i].global_position))
+				#print("pos: " + str(records.get_children()[i].global_position))
 				#4 is the default BoxContainer separation
-				%LineEdit.global_position.y = %Records.get_children()[i].global_position.y + i * (%Records.get_children()[i].custom_minimum_size.y + 4)
-				#%LineEdit.set_deferred("global_position", %Records.get_children()[i].global_position + %Records.get_children()[i].size / 2)
-			
-			%Records.get_children()[i].text = "[center]" + str(i + 1) + ". " + str_elapsed + " - " + record[1] + "[/center]"
+				line_edit.global_position.y = records.get_children()[i].global_position.y + i * (records.get_children()[i].custom_minimum_size.y + 4)
+			records.get_children()[i].text = "[center]" + str(i + 1) + ". " + str_elapsed + " - " + record[1] + "[/center]"
 			i += 1
 			
 		line_edit.grab_focus()
 
-func _on_restart_button_button_up():
+func _on_restart_button_button_up() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 
-
-func _on_line_edit_focus_exited():
+func _on_line_edit_focus_exited() -> void:
 	line_edit.grab_focus()
 
-
-func _on_line_edit_text_submitted(new_text):
+func _on_line_edit_text_submitted(new_text : String) -> void:
 	if record_index != -1:
 		record_times[record_index][1] = new_text
 		line_edit.visible = false
-		%Records.get_children()[record_index].text += new_text
+		records.get_children()[record_index].text += new_text

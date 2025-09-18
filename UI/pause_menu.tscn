@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://cxj8l858cwg4"]
+[gd_scene load_steps=10 format=3 uid="uid://cxj8l858cwg4"]
 
 [ext_resource type="Script" path="res://UI/pause_menu.gd" id="1_scneq"]
 [ext_resource type="Theme" uid="uid://bvsponfjm57s" path="res://UI/label_theme.tres" id="1_u7gmd"]
@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://xb63rt0gdstm" path="res://Audio/SFX/pause.wav" id="4_hnv5b"]
 [ext_resource type="PackedScene" uid="uid://b7j170o36cg7u" path="res://UI/default_button.tscn" id="4_wexo1"]
 [ext_resource type="PackedScene" uid="uid://ba8ue2eytkvp3" path="res://UI/clown_thumbnail.tscn" id="5_45nsh"]
+[ext_resource type="Script" path="res://UI/clown_thumb_container.gd" id="5_d8qnj"]
 [ext_resource type="PackedScene" uid="uid://isrhqlcnxn2j" path="res://UI/clown_panel.tscn" id="7_svmw2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_124av"]
@@ -104,6 +105,7 @@ grow_vertical = 2
 theme_override_constants/h_separation = 60
 theme_override_constants/v_separation = 85
 columns = 5
+script = ExtResource("5_d8qnj")
 
 [node name="ClownThumbnail" parent="Container/ClownThumbContainer" instance=ExtResource("5_45nsh")]
 layout_mode = 2

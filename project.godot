@@ -14,13 +14,14 @@ config/name="Same Circuit, Different Clowns"
 run/main_scene="res://UI/honk_test.tscn"
 config/features=PackedStringArray("4.2", "GL Compatibility")
 run/max_fps=60
+boot_splash/bg_color=Color(0, 0, 0, 1)
 config/icon="res://Sprites/clown_icon.png"
 
 [autoload]
 
-Global="*res://Global.gd"
+Global="*res://Autoload/Global.gd"
 ClownDB="*res://Entities/Clowns/ClownDB.gd"
-Perks="*res://Perks.gd"
+Perks="*res://Autoload/Perks.gd"
 
 [display]
 
@@ -80,4 +81,5 @@ eject={
 textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)
 2d/snap/snap_2d_vertices_to_pixel=true

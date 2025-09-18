@@ -1,10 +1,26 @@
-[gd_scene load_steps=9 format=3 uid="uid://ckrs4olhkfac0"]
+[gd_scene load_steps=10 format=3 uid="uid://ckrs4olhkfac0"]
 
 [ext_resource type="Script" path="res://UI/how_to_play.gd" id="1_7uy3w"]
 [ext_resource type="Theme" uid="uid://bvsponfjm57s" path="res://UI/label_theme.tres" id="1_ok7c3"]
 [ext_resource type="Texture2D" uid="uid://b3r716wh5c5p1" path="res://Sprites/textbox1.png" id="2_ua0ay"]
 [ext_resource type="Texture2D" uid="uid://cvbbq4y5ik526" path="res://Sprites/gif_frames.png" id="2_v6g2b"]
 [ext_resource type="PackedScene" uid="uid://b7j170o36cg7u" path="res://UI/default_button.tscn" id="4_7i5tm"]
+[ext_resource type="PackedScene" uid="uid://b1a4i77tn8h0w" path="res://UI/fade.tscn" id="6_2sslj"]
+
+[sub_resource type="Animation" id="Animation_vyqho"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
 
 [sub_resource type="Animation" id="Animation_q44ra"]
 resource_name = "disposal"
@@ -21,21 +37,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68]
-}
-
-[sub_resource type="Animation" id="Animation_vyqho"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_mbep6"]
@@ -110,7 +111,7 @@ texture = ExtResource("2_v6g2b")
 hframes = 5
 vframes = 18
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D"]
+[node name="GifAnimationPlayer" type="AnimationPlayer" parent="Sprite2D"]
 unique_name_in_owner = true
 libraries = {
 "": SubResource("AnimationLibrary_mbep6")
@@ -132,15 +133,8 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 40
 text = "i understand now"
 
-[node name="FadeIn" type="ColorRect" parent="."]
+[node name="Fade" parent="." instance=ExtResource("6_2sslj")]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0, 0, 0, 1)
 
 [connection signal="button_up" from="Button" to="." method="_on_button_button_up"]

@@ -10,19 +10,18 @@ extends Node
 var target : Control
 var default_scale : Vector2
 
-# Called when the node enters the scene tree for the first time.
-func _ready():
+func _ready() -> void:
 	target = get_parent()
 	print(target.name)
 	#call_deferred("setup")
 	connect_signals()
 	setup()
 
-func connect_signals():
+func connect_signals() -> void:
 	target.mouse_entered.connect(on_hover)
 	target.mouse_exited.connect(on_hover_end)
 
-func setup():
+func setup() -> void:
 	if from_center:
 		target.pivot_offset = target.size / 2
 	default_scale = target.scale

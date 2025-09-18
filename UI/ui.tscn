@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://do875tvsu36it"]
+[gd_scene load_steps=33 format=3 uid="uid://do875tvsu36it"]
 
 [ext_resource type="Script" path="res://UI/ui.gd" id="1_ec2qy"]
 [ext_resource type="Theme" uid="uid://bvsponfjm57s" path="res://UI/label_theme.tres" id="1_gkhql"]
@@ -6,13 +6,17 @@
 [ext_resource type="PackedScene" uid="uid://cus7ut4pp2310" path="res://UI/game_over_menu.tscn" id="3_5wfdr"]
 [ext_resource type="PackedScene" uid="uid://cxj8l858cwg4" path="res://UI/pause_menu.tscn" id="3_v5n2t"]
 [ext_resource type="Texture2D" uid="uid://b4qmumxtc8dng" path="res://Sprites/clown_icon.png" id="4_lh8nl"]
+[ext_resource type="Script" path="res://UI/timer.gd" id="5_1slqi"]
 [ext_resource type="Texture2D" uid="uid://b7aad4fseqd01" path="res://Sprites/textbox2.png" id="6_pdb4a"]
 [ext_resource type="Texture2D" uid="uid://b7c8lqvk7i1gp" path="res://Sprites/car_hud.png" id="6_v1agk"]
+[ext_resource type="Script" path="res://UI/new_clown_panel.gd" id="7_f4yq1"]
 [ext_resource type="Texture2D" uid="uid://cqcllpfm60uf7" path="res://Sprites/clown_sheet.png" id="7_yyq32"]
 [ext_resource type="PackedScene" uid="uid://oxcmta4v8hah" path="res://UI/clownlection.tscn" id="9_8kek5"]
 [ext_resource type="PackedScene" uid="uid://isrhqlcnxn2j" path="res://UI/clown_panel.tscn" id="11_xbn7r"]
 [ext_resource type="PackedScene" uid="uid://b7j170o36cg7u" path="res://UI/default_button.tscn" id="12_ejbf3"]
+[ext_resource type="Script" path="res://UI/hud_car.gd" id="12_g1h1e"]
 [ext_resource type="AudioStream" uid="uid://o7gnirdyr4a7" path="res://Audio/SFX/ready.mp3" id="13_rc8na"]
+[ext_resource type="PackedScene" uid="uid://b1a4i77tn8h0w" path="res://UI/fade.tscn" id="14_xkjji"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_do2l3"]
 frequency = 0.2
@@ -159,34 +163,6 @@ size = Vector2(38.1424, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s7mrg"]
 size = Vector2(81.9337, 20)
 
-[sub_resource type="Animation" id="Animation_cpcwr"]
-resource_name = "ready"
-length = 3.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:text")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1, 2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": ["", "ready?", "go!!!"]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 2, 3),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-
 [sub_resource type="Animation" id="Animation_cfawe"]
 length = 0.001
 tracks/0/type = "value"
@@ -215,14 +191,43 @@ tracks/1/keys = {
 "values": [Color(1, 1, 1, 1)]
 }
 
+[sub_resource type="Animation" id="Animation_cpcwr"]
+resource_name = "ready"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": ["", "ready?", "go!!!"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_n7bmx"]
 _data = {
 "RESET": SubResource("Animation_cfawe"),
 "ready": SubResource("Animation_cpcwr")
 }
 
-[node name="UI" type="CanvasLayer" groups=["ui"]]
+[node name="UI" type="CanvasLayer" node_paths=PackedStringArray("timer") groups=["ui"]]
 script = ExtResource("1_ec2qy")
+timer = NodePath("Timer")
 
 [node name="SpeedLines" type="ColorRect" parent="."]
 unique_name_in_owner = true
@@ -242,7 +247,7 @@ visible = false
 unique_name_in_owner = true
 visible = false
 
-[node name="TimerContainer" type="HBoxContainer" parent="."]
+[node name="Timer" type="HBoxContainer" parent="."]
 unique_name_in_owner = true
 anchors_preset = 5
 anchor_left = 0.5
@@ -254,8 +259,9 @@ offset_bottom = 60.0
 grow_horizontal = 2
 theme_override_constants/separation = 0
 alignment = 1
+script = ExtResource("5_1slqi")
 
-[node name="TimerLabel" type="RichTextLabel" parent="TimerContainer"]
+[node name="TimerLabel" type="RichTextLabel" parent="Timer"]
 custom_minimum_size = Vector2(15, 20)
 layout_mode = 2
 theme = ExtResource("1_gkhql")
@@ -263,7 +269,7 @@ bbcode_enabled = true
 text = "[center]0[/center]"
 fit_content = true
 
-[node name="TimerLabel2" type="RichTextLabel" parent="TimerContainer"]
+[node name="TimerLabel2" type="RichTextLabel" parent="Timer"]
 custom_minimum_size = Vector2(15, 20)
 layout_mode = 2
 theme = ExtResource("1_gkhql")
@@ -271,7 +277,7 @@ bbcode_enabled = true
 text = "[center]0[/center]"
 fit_content = true
 
-[node name="TimerLabel3" type="RichTextLabel" parent="TimerContainer"]
+[node name="TimerLabel3" type="RichTextLabel" parent="Timer"]
 custom_minimum_size = Vector2(15, 20)
 layout_mode = 2
 theme = ExtResource("1_gkhql")
@@ -279,7 +285,7 @@ bbcode_enabled = true
 text = "[center]:[/center]"
 fit_content = true
 
-[node name="TimerLabel4" type="RichTextLabel" parent="TimerContainer"]
+[node name="TimerLabel4" type="RichTextLabel" parent="Timer"]
 custom_minimum_size = Vector2(15, 20)
 layout_mode = 2
 theme = ExtResource("1_gkhql")
@@ -287,7 +293,7 @@ bbcode_enabled = true
 text = "[center]0[/center]"
 fit_content = true
 
-[node name="TimerLabel5" type="RichTextLabel" parent="TimerContainer"]
+[node name="TimerLabel5" type="RichTextLabel" parent="Timer"]
 custom_minimum_size = Vector2(15, 20)
 layout_mode = 2
 theme = ExtResource("1_gkhql")
@@ -295,7 +301,7 @@ bbcode_enabled = true
 text = "[center]0[/center]"
 fit_content = true
 
-[node name="TimerLabel6" type="RichTextLabel" parent="TimerContainer"]
+[node name="TimerLabel6" type="RichTextLabel" parent="Timer"]
 custom_minimum_size = Vector2(15, 20)
 layout_mode = 2
 theme = ExtResource("1_gkhql")
@@ -303,7 +309,7 @@ bbcode_enabled = true
 text = "[center]:[/center]"
 fit_content = true
 
-[node name="TimerLabel7" type="RichTextLabel" parent="TimerContainer"]
+[node name="TimerLabel7" type="RichTextLabel" parent="Timer"]
 custom_minimum_size = Vector2(15, 20)
 layout_mode = 2
 theme = ExtResource("1_gkhql")
@@ -311,7 +317,7 @@ bbcode_enabled = true
 text = "[center]0[/center]"
 fit_content = true
 
-[node name="TimerLabel8" type="RichTextLabel" parent="TimerContainer"]
+[node name="TimerLabel8" type="RichTextLabel" parent="Timer"]
 custom_minimum_size = Vector2(15, 20)
 layout_mode = 2
 theme = ExtResource("1_gkhql")
@@ -319,7 +325,7 @@ bbcode_enabled = true
 text = "[center]0[/center]"
 fit_content = true
 
-[node name="TimerLabel9" type="RichTextLabel" parent="TimerContainer"]
+[node name="TimerLabel9" type="RichTextLabel" parent="Timer"]
 custom_minimum_size = Vector2(15, 20)
 layout_mode = 2
 theme = ExtResource("1_gkhql")
@@ -397,6 +403,7 @@ offset_top = 20.0
 offset_right = -52.0
 offset_bottom = 100.0
 grow_horizontal = 0
+script = ExtResource("7_f4yq1")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="NewClownPanel"]
 layout_mode = 1
@@ -460,14 +467,15 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 877.0
-offset_top = 523.0
-offset_right = 1127.0
-offset_bottom = 623.0
+offset_left = -275.0
+offset_top = -125.0
+offset_right = -25.0
+offset_bottom = -25.0
 grow_horizontal = 0
 grow_vertical = 0
 pivot_offset = Vector2(125, 50)
 texture = ExtResource("6_v1agk")
+script = ExtResource("12_g1h1e")
 
 [node name="Area2D" type="Area2D" parent="HUDCar" groups=["hud_car"]]
 
@@ -557,6 +565,7 @@ offset_bottom = 304.0
 scale = Vector2(0.75, 0.75)
 
 [node name="ClownPanel" parent="ClownlectionContainer" instance=ExtResource("11_xbn7r")]
+unique_name_in_owner = true
 visible = false
 z_index = 1
 layout_mode = 1
@@ -570,7 +579,8 @@ offset_bottom = 429.0
 grow_horizontal = 1
 grow_vertical = 1
 
-[node name="RichTextLabel" type="RichTextLabel" parent="ClownlectionContainer"]
+[node name="ClownlectionLabel" type="RichTextLabel" parent="ClownlectionContainer"]
+unique_name_in_owner = true
 layout_mode = 1
 offset_left = 436.0
 offset_top = 50.0
@@ -590,18 +600,6 @@ offset_top = 556.0
 offset_right = 608.0
 offset_bottom = 628.0
 text = "ok"
-
-[node name="FadeIn" type="ColorRect" parent="."]
-unique_name_in_owner = true
-visible = false
-z_index = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0, 0, 0, 1)
 
 [node name="ReadyLabel" type="Label" parent="."]
 process_mode = 3
@@ -632,6 +630,11 @@ libraries = {
 [node name="ReadySound" type="AudioStreamPlayer" parent="ReadyLabel"]
 unique_name_in_owner = true
 stream = ExtResource("13_rc8na")
+
+[node name="Fade" parent="." instance=ExtResource("14_xkjji")]
+unique_name_in_owner = true
+visible = false
+z_index = 1
 
 [connection signal="visibility_changed" from="ClownlectionContainer/ClownPanel" to="." method="_on_clown_panel_visibility_changed"]
 

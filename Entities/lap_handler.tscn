@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" path="res://Entities/lap_handler.gd" id="1_uq2gn"]
 
-[node name="LapHandler" type="Node3D"]
+[node name="LapHandler" type="Node3D" groups=["lap_handler"]]
 script = ExtResource("1_uq2gn")
